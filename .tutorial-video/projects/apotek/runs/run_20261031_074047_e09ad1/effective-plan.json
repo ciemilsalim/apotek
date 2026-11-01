@@ -1,0 +1,325 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Transaksi Kasir Penjualan oleh Kasir — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login_kasir",
+      "narration": "Halo Rekan-Rekan Kasir dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari alur lengkap transaksi kasir penjualan melalui layar tablet, mulai dari pemilihan obat, penyesuaian jumlah, hingga pembayaran tunai dan cetak struk termal.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Kasir dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita akan mempelajari alur lengkap transaksi kasir penjualan melalui layar tablet, mulai dari pemilihan obat, penyesuaian jumlah, hingga pembayaran tunai dan cetak struk termal.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Kasir')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Rian Pratama (Kasir)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "main a[href*='pos']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "input[data-tour='pos-search-input']"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_pos_interface_overview",
+      "narration": "Antarmuka kasir pada layar tablet dirancang dengan tata letak ganda yang ergonomis. Sisi kiri menyajikan katalog obat dan pencarian barcode cepat, sedangkan sisi kanan menampilkan keranjang belanja serta kalkulator pembayaran langsung.",
+      "narration_segments": [
+        {
+          "text": "Antarmuka kasir pada layar tablet dirancang dengan tata letak ganda yang ergonomis.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Sisi kiri menyajikan katalog obat dan pencarian barcode cepat, sedangkan sisi kanan menampilkan keranjang belanja serta kalkulator pembayaran langsung.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "wait_for",
+          "selector": "input[data-tour='pos-search-input']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Scanner Siap"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Total Tagihan"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_03_search_and_add_paracetamol",
+      "narration": "Untuk menambahkan obat, kasir dapat mengetikkan nama obat pada kolom pencarian atau langsung memilih kartu obat. Mari kita ketik Paracetamol, lalu tambahkan ke keranjang dan tambah jumlahnya menjadi dua strip.",
+      "narration_segments": [
+        {
+          "text": "Untuk menambahkan obat, kasir dapat mengetikkan nama obat pada kolom pencarian atau langsung memilih kartu obat.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Mari kita ketik Paracetamol, lalu tambahkan ke keranjang dan tambah jumlahnya menjadi dua strip.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "type",
+          "target": "input[data-tour='pos-search-input']",
+          "text": "Paracetamol"
+        },
+        {
+          "do": "hold",
+          "ms": 500
+        },
+        {
+          "do": "tap",
+          "target": "h3:has-text('Paracetamol')"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "button[title='Tambah 1']"
+        },
+        {
+          "do": "hold",
+          "ms": 900
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_04_add_obh_and_customer_name",
+      "narration": "Selanjutnya, bersihkan pencarian dan tambahkan sirup OBH Tropica Plus Anak. Pada panel kanan, kasir juga dapat mengisi nama pelanggan seperti Ibu Ratna Dewi agar tercetak pada struk penjualan.",
+      "narration_segments": [
+        {
+          "text": "Selanjutnya, bersihkan pencarian dan tambahkan sirup OBH Tropica Plus Anak.",
+          "pause_after_ms": 240
+        },
+        {
+          "text": "Pada panel kanan, kasir juga dapat mengisi nama pelanggan seperti Ibu Ratna Dewi agar tercetak pada struk penjualan.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button[title='Hapus pencarian']"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "type",
+          "target": "input[data-tour='pos-search-input']",
+          "text": "OBH"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=OBH Tropica Plus Anak 60ml"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "h3:has-text('OBH')"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "type",
+          "target": "#customer_name",
+          "text": "Ibu Ratna Dewi"
+        },
+        {
+          "do": "hold",
+          "ms": 900
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_05_payment_cash_quick_nominal",
+      "narration": "Sistem mendukung pembayaran Tunai, QRIS, maupun Transfer Bank. Pilih metode Tunai, lalu ketuk tombol pecahan uang lima puluh ribu rupiah. Nilai uang kembalian delapan belas ribu rupiah langsung terhitung secara otomatis.",
+      "narration_segments": [
+        {
+          "text": "Sistem mendukung pembayaran Tunai, QRIS, maupun Transfer Bank.",
+          "pause_after_ms": 220
+        },
+        {
+          "text": "Pilih metode Tunai, lalu ketuk tombol pecahan uang lima puluh ribu rupiah.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Nilai uang kembalian delapan belas ribu rupiah langsung terhitung secara otomatis.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Tunai')"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('50rb')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Uang Kembalian:"
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_06_checkout_and_receipt_thermal",
+      "narration": "Ketuk tombol Bayar dan Selesaikan untuk memproses transaksi. Stok obat otomatis dipotong sesuai sistem FEFO, dan nota struk pembayaran resmi apotek langsung tampil siap dicetak dalam format termal standar delapan puluh milimeter.",
+      "narration_segments": [
+        {
+          "text": "Ketuk tombol Bayar dan Selesaikan untuk memproses transaksi.",
+          "pause_after_ms": 240
+        },
+        {
+          "text": "Stok obat otomatis dipotong sesuai sistem FEFO, dan nota struk pembayaran resmi apotek langsung tampil siap dicetak dalam format termal standar delapan puluh milimeter.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "#btn_checkout_pos"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Transaksi Berhasil!"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Format Kertas Termal:"
+        },
+        {
+          "do": "wait_for",
+          "selector": "#thermal-receipt"
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('80 mm (Standar)')"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Transaksi Baru')"
+        },
+        {
+          "do": "hold",
+          "ms": 1500
+        }
+      ],
+      "result_hold_ms": 1400
+    }
+  ]
+}

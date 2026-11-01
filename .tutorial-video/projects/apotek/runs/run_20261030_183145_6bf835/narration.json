@@ -1,0 +1,1108 @@
+{
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "scenes": {
+    "scene_01_intro_login": {
+      "text": "Halo Rekan-Rekan Operator dan Apoteker, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari cara menambahkan data obat baru beserta stok masuk dan nomor batch melalui tampilan layar tablet.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 12880.0,
+      "words": [
+        {
+          "w": "Halo",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "Rekan-Rekan",
+          "s": 337.5,
+          "e": 762.5
+        },
+        {
+          "w": "Operator",
+          "s": 762.5,
+          "e": 1200.0
+        },
+        {
+          "w": "dan",
+          "s": 1200.0,
+          "e": 1362.5
+        },
+        {
+          "w": "Apoteker",
+          "s": 1362.5,
+          "e": 2025.0
+        },
+        {
+          "w": "selamat",
+          "s": 2300.0,
+          "e": 2650.0
+        },
+        {
+          "w": "datang",
+          "s": 2650.0,
+          "e": 2962.5
+        },
+        {
+          "w": "di",
+          "s": 2962.5,
+          "e": 3037.5
+        },
+        {
+          "w": "panduan",
+          "s": 3037.5,
+          "e": 3375.0
+        },
+        {
+          "w": "aplikasi",
+          "s": 3375.0,
+          "e": 3875.0
+        },
+        {
+          "w": "Apotek",
+          "s": 3875.0,
+          "e": 4237.5
+        },
+        {
+          "w": "Sehat",
+          "s": 4237.5,
+          "e": 4700.0
+        },
+        {
+          "w": "Hari",
+          "s": 5924.0,
+          "e": 6161.5
+        },
+        {
+          "w": "ini",
+          "s": 6161.5,
+          "e": 6461.5
+        },
+        {
+          "w": "kita",
+          "s": 6461.5,
+          "e": 6661.5
+        },
+        {
+          "w": "akan",
+          "s": 6661.5,
+          "e": 6836.5
+        },
+        {
+          "w": "mempelajari",
+          "s": 6836.5,
+          "e": 7324.0
+        },
+        {
+          "w": "cara",
+          "s": 7324.0,
+          "e": 7536.5
+        },
+        {
+          "w": "menambahkan",
+          "s": 7536.5,
+          "e": 8049.0
+        },
+        {
+          "w": "data",
+          "s": 8049.0,
+          "e": 8236.5
+        },
+        {
+          "w": "obat",
+          "s": 8236.5,
+          "e": 8474.0
+        },
+        {
+          "w": "baru",
+          "s": 8474.0,
+          "e": 8749.0
+        },
+        {
+          "w": "beserta",
+          "s": 8749.0,
+          "e": 9124.0
+        },
+        {
+          "w": "stok",
+          "s": 9124.0,
+          "e": 9361.5
+        },
+        {
+          "w": "masuk",
+          "s": 9361.5,
+          "e": 9724.0
+        },
+        {
+          "w": "dan",
+          "s": 9724.0,
+          "e": 9886.5
+        },
+        {
+          "w": "nomor",
+          "s": 9886.5,
+          "e": 10111.5
+        },
+        {
+          "w": "batch",
+          "s": 10111.5,
+          "e": 10499.0
+        },
+        {
+          "w": "melalui",
+          "s": 10499.0,
+          "e": 10811.5
+        },
+        {
+          "w": "tampilan",
+          "s": 10811.5,
+          "e": 11211.5
+        },
+        {
+          "w": "layar",
+          "s": 11211.5,
+          "e": 11474.0
+        },
+        {
+          "w": "tablet",
+          "s": 11474.0,
+          "e": 12036.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "d1635849792c121dd6eb228cca5b3c4fd4f33cfa305343ea33036620276cbf7c"
+    },
+    "scene_02_nav_medicines": {
+      "text": "Setelah masuk ke Beranda Operator, ketuk kartu menu Katalog Obat dan Stok. Di halaman ini, petugas dapat memantau daftar persediaan obat, lokasi rak penyimpanan, jumlah batch aktif, serta status kedaluwarsa secara langsung.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_02_nav_medicines.wav",
+      "duration_ms": 14612.0,
+      "words": [
+        {
+          "w": "Setelah",
+          "s": 112.5,
+          "e": 425.0
+        },
+        {
+          "w": "masuk",
+          "s": 425.0,
+          "e": 700.0
+        },
+        {
+          "w": "ke",
+          "s": 700.0,
+          "e": 762.5
+        },
+        {
+          "w": "Beranda",
+          "s": 762.5,
+          "e": 1050.0
+        },
+        {
+          "w": "Operator",
+          "s": 1050.0,
+          "e": 1687.5
+        },
+        {
+          "w": "ketuk",
+          "s": 1962.5,
+          "e": 2200.0
+        },
+        {
+          "w": "kartu",
+          "s": 2200.0,
+          "e": 2437.5
+        },
+        {
+          "w": "menu",
+          "s": 2437.5,
+          "e": 2637.5
+        },
+        {
+          "w": "Katalog",
+          "s": 2637.5,
+          "e": 2962.5
+        },
+        {
+          "w": "Obat",
+          "s": 2962.5,
+          "e": 3287.5
+        },
+        {
+          "w": "dan",
+          "s": 3287.5,
+          "e": 3487.5
+        },
+        {
+          "w": "Stok",
+          "s": 3487.5,
+          "e": 3887.5
+        },
+        {
+          "w": "Di",
+          "s": 5100.5,
+          "e": 5238.0
+        },
+        {
+          "w": "halaman",
+          "s": 5238.0,
+          "e": 5525.5
+        },
+        {
+          "w": "ini",
+          "s": 5525.5,
+          "e": 5975.5
+        },
+        {
+          "w": "petugas",
+          "s": 6263.0,
+          "e": 6688.0
+        },
+        {
+          "w": "dapat",
+          "s": 6688.0,
+          "e": 6938.0
+        },
+        {
+          "w": "memantau",
+          "s": 6938.0,
+          "e": 7300.5
+        },
+        {
+          "w": "daftar",
+          "s": 7300.5,
+          "e": 7638.0
+        },
+        {
+          "w": "persediaan",
+          "s": 7638.0,
+          "e": 8138.0
+        },
+        {
+          "w": "obat",
+          "s": 8138.0,
+          "e": 8613.0
+        },
+        {
+          "w": "lokasi",
+          "s": 8875.5,
+          "e": 9275.5
+        },
+        {
+          "w": "rak",
+          "s": 9275.5,
+          "e": 9425.5
+        },
+        {
+          "w": "penyimpanan",
+          "s": 9425.5,
+          "e": 10100.5
+        },
+        {
+          "w": "jumlah",
+          "s": 10363.0,
+          "e": 10700.5
+        },
+        {
+          "w": "batch",
+          "s": 10700.5,
+          "e": 10925.5
+        },
+        {
+          "w": "aktif",
+          "s": 10925.5,
+          "e": 11438.0
+        },
+        {
+          "w": "serta",
+          "s": 11663.0,
+          "e": 11988.0
+        },
+        {
+          "w": "status",
+          "s": 11988.0,
+          "e": 12325.5
+        },
+        {
+          "w": "kedaluwarsa",
+          "s": 12325.5,
+          "e": 12863.0
+        },
+        {
+          "w": "secara",
+          "s": 12863.0,
+          "e": 13188.0
+        },
+        {
+          "w": "langsung",
+          "s": 13188.0,
+          "e": 13775.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "56bbea107114aba231b04e62f78e71c1e512dbce2461e950707f0ab191ad20ee"
+    },
+    "scene_03_add_new_medicine_stock": {
+      "text": "Pertama, untuk mendaftarkan produk obat baru beserta stok awalnya, ketuk tombol Tambah Obat di sudut kanan atas. Isi nama obat Cetirizine sepuluh miligram, lengkapi harga beli, harga jual, serta stok awal tiga puluh strip, lalu ketuk Simpan Data Obat.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_03_add_new_medicine_stock.wav",
+      "duration_ms": 16460.0,
+      "words": [
+        {
+          "w": "Pertama",
+          "s": 112.5,
+          "e": 750.0
+        },
+        {
+          "w": "untuk",
+          "s": 1025.0,
+          "e": 1275.0
+        },
+        {
+          "w": "mendaftarkan",
+          "s": 1275.0,
+          "e": 1812.5
+        },
+        {
+          "w": "produk",
+          "s": 1812.5,
+          "e": 2062.5
+        },
+        {
+          "w": "obat",
+          "s": 2062.5,
+          "e": 2312.5
+        },
+        {
+          "w": "baru",
+          "s": 2312.5,
+          "e": 2537.5
+        },
+        {
+          "w": "beserta",
+          "s": 2537.5,
+          "e": 2912.5
+        },
+        {
+          "w": "stok",
+          "s": 2912.5,
+          "e": 3137.5
+        },
+        {
+          "w": "awalnya",
+          "s": 3137.5,
+          "e": 3775.0
+        },
+        {
+          "w": "ketuk",
+          "s": 4062.5,
+          "e": 4300.0
+        },
+        {
+          "w": "tombol",
+          "s": 4300.0,
+          "e": 4600.0
+        },
+        {
+          "w": "Tambah",
+          "s": 4600.0,
+          "e": 4850.0
+        },
+        {
+          "w": "Obat",
+          "s": 4850.0,
+          "e": 5175.0
+        },
+        {
+          "w": "di",
+          "s": 5175.0,
+          "e": 5250.0
+        },
+        {
+          "w": "sudut",
+          "s": 5250.0,
+          "e": 5525.0
+        },
+        {
+          "w": "kanan",
+          "s": 5525.0,
+          "e": 5762.5
+        },
+        {
+          "w": "atas",
+          "s": 5762.5,
+          "e": 6300.0
+        },
+        {
+          "w": "Isi",
+          "s": 7524.5,
+          "e": 7749.5
+        },
+        {
+          "w": "nama",
+          "s": 7749.5,
+          "e": 7949.5
+        },
+        {
+          "w": "obat",
+          "s": 7949.5,
+          "e": 8212.0
+        },
+        {
+          "w": "Cetirizine",
+          "s": 8212.0,
+          "e": 8787.0
+        },
+        {
+          "w": "sepuluh",
+          "s": 8787.0,
+          "e": 9099.5
+        },
+        {
+          "w": "miligram",
+          "s": 9099.5,
+          "e": 9737.0
+        },
+        {
+          "w": "lengkapi",
+          "s": 10012.0,
+          "e": 10387.0
+        },
+        {
+          "w": "harga",
+          "s": 10387.0,
+          "e": 10637.0
+        },
+        {
+          "w": "beli",
+          "s": 10637.0,
+          "e": 11049.5
+        },
+        {
+          "w": "harga",
+          "s": 11299.5,
+          "e": 11599.5
+        },
+        {
+          "w": "jual",
+          "s": 11599.5,
+          "e": 12087.0
+        },
+        {
+          "w": "serta",
+          "s": 12349.5,
+          "e": 12674.5
+        },
+        {
+          "w": "stok",
+          "s": 12674.5,
+          "e": 12899.5
+        },
+        {
+          "w": "awal",
+          "s": 12899.5,
+          "e": 13149.5
+        },
+        {
+          "w": "tiga",
+          "s": 13149.5,
+          "e": 13374.5
+        },
+        {
+          "w": "puluh",
+          "s": 13374.5,
+          "e": 13549.5
+        },
+        {
+          "w": "strip",
+          "s": 13549.5,
+          "e": 13937.0
+        },
+        {
+          "w": "lalu",
+          "s": 14199.5,
+          "e": 14449.5
+        },
+        {
+          "w": "ketuk",
+          "s": 14449.5,
+          "e": 14662.0
+        },
+        {
+          "w": "Simpan",
+          "s": 14662.0,
+          "e": 14999.5
+        },
+        {
+          "w": "Data",
+          "s": 14999.5,
+          "e": 15187.0
+        },
+        {
+          "w": "Obat",
+          "s": 15187.0,
+          "e": 15624.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "bfdb7fe5cafa5fdefc7f794d2917a7c6e1b1bc4561871d886e3e5e6c208d9433"
+    },
+    "scene_04_restock_existing_medicine": {
+      "text": "Kedua, saat apotek menerima kiriman stok tambahan dari distributor, ketuk tombol Mutasi pada baris obat terkait. Pilih Buat Batch Baru, masukkan nomor batch pengiriman, isi jumlah kuantitas masuk dua puluh lima strip beserta catatan penerimaan, kemudian ketuk Simpan Mutasi.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_04_restock_existing_medicine.wav",
+      "duration_ms": 17012.0,
+      "words": [
+        {
+          "w": "Kedua",
+          "s": 112.5,
+          "e": 687.5
+        },
+        {
+          "w": "saat",
+          "s": 962.5,
+          "e": 1237.5
+        },
+        {
+          "w": "apotek",
+          "s": 1237.5,
+          "e": 1587.5
+        },
+        {
+          "w": "menerima",
+          "s": 1587.5,
+          "e": 1912.5
+        },
+        {
+          "w": "kiriman",
+          "s": 1912.5,
+          "e": 2225.0
+        },
+        {
+          "w": "stok",
+          "s": 2225.0,
+          "e": 2450.0
+        },
+        {
+          "w": "tambahan",
+          "s": 2450.0,
+          "e": 2850.0
+        },
+        {
+          "w": "dari",
+          "s": 2850.0,
+          "e": 3012.5
+        },
+        {
+          "w": "distributor",
+          "s": 3012.5,
+          "e": 3825.0
+        },
+        {
+          "w": "ketuk",
+          "s": 4112.5,
+          "e": 4337.5
+        },
+        {
+          "w": "tombol",
+          "s": 4337.5,
+          "e": 4587.5
+        },
+        {
+          "w": "Mutasi",
+          "s": 4587.5,
+          "e": 5000.0
+        },
+        {
+          "w": "pada",
+          "s": 5000.0,
+          "e": 5187.5
+        },
+        {
+          "w": "baris",
+          "s": 5187.5,
+          "e": 5462.5
+        },
+        {
+          "w": "obat",
+          "s": 5462.5,
+          "e": 5725.0
+        },
+        {
+          "w": "terkait",
+          "s": 5725.0,
+          "e": 6287.5
+        },
+        {
+          "w": "Pilih",
+          "s": 7500.5,
+          "e": 7738.0
+        },
+        {
+          "w": "Buat",
+          "s": 7738.0,
+          "e": 7925.5
+        },
+        {
+          "w": "Batch",
+          "s": 7925.5,
+          "e": 8175.5
+        },
+        {
+          "w": "Baru",
+          "s": 8175.5,
+          "e": 8663.0
+        },
+        {
+          "w": "masukkan",
+          "s": 8938.0,
+          "e": 9363.0
+        },
+        {
+          "w": "nomor",
+          "s": 9363.0,
+          "e": 9588.0
+        },
+        {
+          "w": "batch",
+          "s": 9588.0,
+          "e": 9838.0
+        },
+        {
+          "w": "pengiriman",
+          "s": 9838.0,
+          "e": 10475.5
+        },
+        {
+          "w": "isi",
+          "s": 10775.5,
+          "e": 11013.0
+        },
+        {
+          "w": "jumlah",
+          "s": 11013.0,
+          "e": 11288.0
+        },
+        {
+          "w": "kuantitas",
+          "s": 11288.0,
+          "e": 11750.5
+        },
+        {
+          "w": "masuk",
+          "s": 11750.5,
+          "e": 12038.0
+        },
+        {
+          "w": "dua",
+          "s": 12038.0,
+          "e": 12200.5
+        },
+        {
+          "w": "puluh",
+          "s": 12200.5,
+          "e": 12388.0
+        },
+        {
+          "w": "lima",
+          "s": 12388.0,
+          "e": 12550.5
+        },
+        {
+          "w": "strip",
+          "s": 12550.5,
+          "e": 12838.0
+        },
+        {
+          "w": "beserta",
+          "s": 12838.0,
+          "e": 13213.0
+        },
+        {
+          "w": "catatan",
+          "s": 13213.0,
+          "e": 13613.0
+        },
+        {
+          "w": "penerimaan",
+          "s": 13613.0,
+          "e": 14363.0
+        },
+        {
+          "w": "kemudian",
+          "s": 14600.5,
+          "e": 15025.5
+        },
+        {
+          "w": "ketuk",
+          "s": 15025.5,
+          "e": 15263.0
+        },
+        {
+          "w": "Simpan",
+          "s": 15263.0,
+          "e": 15588.0
+        },
+        {
+          "w": "Mutasi",
+          "s": 15588.0,
+          "e": 16163.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "889e94ce0c2025458f4c5f22ba9baf9d746c89a5adcd7b56b9c48fbe89b176bb"
+    },
+    "scene_05_inspect_batches": {
+      "text": "Total persediaan Cetirizine kini bertambah otomatis menjadi lima puluh lima strip yang terbagi dalam dua batch. Kita dapat mengetuk tombol Batch pada tabel untuk memeriksa rincian nomor batch, tanggal kedaluwarsa, serta sisa stok masing-masing lot secara akurat.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_05_inspect_batches.wav",
+      "duration_ms": 14804.0,
+      "words": [
+        {
+          "w": "Total",
+          "s": 100.0,
+          "e": 387.5
+        },
+        {
+          "w": "persediaan",
+          "s": 387.5,
+          "e": 887.5
+        },
+        {
+          "w": "Cetirizine",
+          "s": 887.5,
+          "e": 1387.5
+        },
+        {
+          "w": "kini",
+          "s": 1387.5,
+          "e": 1687.5
+        },
+        {
+          "w": "bertambah",
+          "s": 1687.5,
+          "e": 2075.0
+        },
+        {
+          "w": "otomatis",
+          "s": 2075.0,
+          "e": 2625.0
+        },
+        {
+          "w": "menjadi",
+          "s": 2625.0,
+          "e": 2962.5
+        },
+        {
+          "w": "lima",
+          "s": 2962.5,
+          "e": 3162.5
+        },
+        {
+          "w": "puluh",
+          "s": 3162.5,
+          "e": 3350.0
+        },
+        {
+          "w": "lima",
+          "s": 3350.0,
+          "e": 3512.5
+        },
+        {
+          "w": "strip",
+          "s": 3512.5,
+          "e": 3812.5
+        },
+        {
+          "w": "yang",
+          "s": 3812.5,
+          "e": 3950.0
+        },
+        {
+          "w": "terbagi",
+          "s": 3950.0,
+          "e": 4387.5
+        },
+        {
+          "w": "dalam",
+          "s": 4387.5,
+          "e": 4675.0
+        },
+        {
+          "w": "dua",
+          "s": 4675.0,
+          "e": 4862.5
+        },
+        {
+          "w": "batch",
+          "s": 4862.5,
+          "e": 5362.5
+        },
+        {
+          "w": "Kita",
+          "s": 6588.5,
+          "e": 6826.0
+        },
+        {
+          "w": "dapat",
+          "s": 6826.0,
+          "e": 7063.5
+        },
+        {
+          "w": "mengetuk",
+          "s": 7063.5,
+          "e": 7338.5
+        },
+        {
+          "w": "tombol",
+          "s": 7338.5,
+          "e": 7613.5
+        },
+        {
+          "w": "Batch",
+          "s": 7613.5,
+          "e": 7901.0
+        },
+        {
+          "w": "pada",
+          "s": 7901.0,
+          "e": 8076.0
+        },
+        {
+          "w": "tabel",
+          "s": 8076.0,
+          "e": 8426.0
+        },
+        {
+          "w": "untuk",
+          "s": 8426.0,
+          "e": 8638.5
+        },
+        {
+          "w": "memeriksa",
+          "s": 8638.5,
+          "e": 9013.5
+        },
+        {
+          "w": "rincian",
+          "s": 9013.5,
+          "e": 9338.5
+        },
+        {
+          "w": "nomor",
+          "s": 9338.5,
+          "e": 9551.0
+        },
+        {
+          "w": "batch",
+          "s": 9551.0,
+          "e": 9988.5
+        },
+        {
+          "w": "tanggal",
+          "s": 10213.5,
+          "e": 10538.5
+        },
+        {
+          "w": "kedaluwarsa",
+          "s": 10538.5,
+          "e": 11326.0
+        },
+        {
+          "w": "serta",
+          "s": 11588.5,
+          "e": 11926.0
+        },
+        {
+          "w": "sisa",
+          "s": 11926.0,
+          "e": 12201.0
+        },
+        {
+          "w": "stok",
+          "s": 12201.0,
+          "e": 12451.0
+        },
+        {
+          "w": "masing-masing",
+          "s": 12451.0,
+          "e": 12976.0
+        },
+        {
+          "w": "lot",
+          "s": 12976.0,
+          "e": 13151.0
+        },
+        {
+          "w": "secara",
+          "s": 13151.0,
+          "e": 13451.0
+        },
+        {
+          "w": "akurat",
+          "s": 13451.0,
+          "e": 13951.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "2fca9869fa0e4df13c334c3db4a78d2f019390d7006f9b9bc3af09088357994d"
+    },
+    "scene_06_closing": {
+      "text": "Pencatatan stok masuk dan nomor batch yang tertib akan menjaga ketersediaan obat serta akurasi penyaluran FEFO setiap hari. Terima kasih telah mengikuti panduan ini, dan selamat bertugas melayani kesehatan masyarakat.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_06_closing.wav",
+      "duration_ms": 12760.0,
+      "words": [
+        {
+          "w": "Pencatatan",
+          "s": 100.0,
+          "e": 637.5
+        },
+        {
+          "w": "stok",
+          "s": 637.5,
+          "e": 862.5
+        },
+        {
+          "w": "masuk",
+          "s": 862.5,
+          "e": 1187.5
+        },
+        {
+          "w": "dan",
+          "s": 1187.5,
+          "e": 1337.5
+        },
+        {
+          "w": "nomor",
+          "s": 1337.5,
+          "e": 1550.0
+        },
+        {
+          "w": "batch",
+          "s": 1550.0,
+          "e": 1850.0
+        },
+        {
+          "w": "yang",
+          "s": 1850.0,
+          "e": 1975.0
+        },
+        {
+          "w": "tertib",
+          "s": 1975.0,
+          "e": 2325.0
+        },
+        {
+          "w": "akan",
+          "s": 2325.0,
+          "e": 2525.0
+        },
+        {
+          "w": "menjaga",
+          "s": 2525.0,
+          "e": 2900.0
+        },
+        {
+          "w": "ketersediaan",
+          "s": 2900.0,
+          "e": 3475.0
+        },
+        {
+          "w": "obat",
+          "s": 3475.0,
+          "e": 3837.5
+        },
+        {
+          "w": "serta",
+          "s": 3837.5,
+          "e": 4100.0
+        },
+        {
+          "w": "akurasi",
+          "s": 4100.0,
+          "e": 4500.0
+        },
+        {
+          "w": "penyaluran",
+          "s": 4500.0,
+          "e": 4937.5
+        },
+        {
+          "w": "FEFO",
+          "s": 4937.5,
+          "e": 5287.5
+        },
+        {
+          "w": "setiap",
+          "s": 5287.5,
+          "e": 5637.5
+        },
+        {
+          "w": "hari",
+          "s": 5637.5,
+          "e": 6075.0
+        },
+        {
+          "w": "Terima",
+          "s": 7304.5,
+          "e": 7529.5
+        },
+        {
+          "w": "kasih",
+          "s": 7529.5,
+          "e": 7842.0
+        },
+        {
+          "w": "telah",
+          "s": 7842.0,
+          "e": 8017.0
+        },
+        {
+          "w": "mengikuti",
+          "s": 8017.0,
+          "e": 8379.5
+        },
+        {
+          "w": "panduan",
+          "s": 8379.5,
+          "e": 8704.5
+        },
+        {
+          "w": "ini",
+          "s": 8704.5,
+          "e": 9142.0
+        },
+        {
+          "w": "dan",
+          "s": 9454.5,
+          "e": 9667.0
+        },
+        {
+          "w": "selamat",
+          "s": 9667.0,
+          "e": 10004.5
+        },
+        {
+          "w": "bertugas",
+          "s": 10004.5,
+          "e": 10454.5
+        },
+        {
+          "w": "melayani",
+          "s": 10454.5,
+          "e": 10829.5
+        },
+        {
+          "w": "kesehatan",
+          "s": 10829.5,
+          "e": 11292.0
+        },
+        {
+          "w": "masyarakat",
+          "s": 11292.0,
+          "e": 11917.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "06744f10d612461f574940712b3ad30e4b92fb1f2af7e5f9200d6b4af9029fc8"
+    }
+  }
+}

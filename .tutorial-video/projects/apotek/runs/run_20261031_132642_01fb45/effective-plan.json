@@ -1,0 +1,323 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Buku Kas & Manajemen Keuangan — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login_and_navigate",
+      "narration": "Halo Rekan-Rekan Manajemen dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari pengelolaan Buku Kas dan Manajemen Keuangan apotek pada tampilan tablet, mulai dari pemantauan arus kas hingga pencatatan transaksi operasional.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Manajemen dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita akan mempelajari pengelolaan Buku Kas dan Manajemen Keuangan apotek pada tampilan tablet, mulai dari pemantauan arus kas hingga pencatatan transaksi operasional.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Admin Apotek')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Budi Santoso (Admin)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "main a[href*='finance']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Buku Kas & Manajemen Keuangan"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_overview_cash_flow_cards",
+      "narration": "Pada bagian atas halaman, terdapat empat kartu ringkasan keuangan utama. Anda dapat memantau pendapatan penjualan kasir apotek, pemasukan kas lain di luar kasir, akumulasi pengeluaran operasional, serta saldo arus kas bersih atau surplus apotek secara aktual.",
+      "narration_segments": [
+        {
+          "text": "Pada bagian atas halaman, terdapat empat kartu ringkasan keuangan utama.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Anda dapat memantau pendapatan penjualan kasir apotek, pemasukan kas lain di luar kasir, akumulasi pengeluaran operasional, serta saldo arus kas bersih atau surplus apotek secara aktual.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "text=Penjualan Apotek (POS)",
+          "hold_ms": 600
+        },
+        {
+          "do": "move",
+          "target": "text=Pemasukan Kas Lain",
+          "hold_ms": 600
+        },
+        {
+          "do": "move",
+          "target": "text=Total Pengeluaran",
+          "hold_ms": 600
+        },
+        {
+          "do": "move",
+          "target": "text=Arus Kas Bersih (Surplus)",
+          "hold_ms": 800
+        }
+      ],
+      "result_hold_ms": 800
+    },
+    {
+      "scene_id": "scene_03_open_create_modal",
+      "narration": "Untuk mencatat pengeluaran operasional atau penerimaan kas baru, sentuh tombol Catat Kas Baru di bagian atas layar.",
+      "narration_segments": [
+        {
+          "text": "Untuk mencatat pengeluaran operasional atau penerimaan kas baru, sentuh tombol Catat Kas Baru di bagian atas layar.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Catat Kas Baru')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Catat Transaksi Kas Baru"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 700
+    },
+    {
+      "scene_id": "scene_04_fill_expense_transaction",
+      "narration": "Pilih jenis pengeluaran kas keluar, kemudian tentukan kategori transaksi seperti listrik, air, dan internet. Masukkan nominal transaksi sebesar dua ratus lima puluh ribu rupiah, lengkapi nomor referensi atau nota faktur, serta catatan keperluan transaksi.",
+      "narration_segments": [
+        {
+          "text": "Pilih jenis pengeluaran kas keluar, kemudian tentukan kategori transaksi seperti listrik, air, dan internet.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Masukkan nominal transaksi sebesar dua ratus lima puluh ribu rupiah, lengkapi nomor referensi atau nota faktur, serta catatan keperluan transaksi.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('PENGELUARAN (KAS KELUAR)')"
+        },
+        {
+          "do": "hold",
+          "ms": 300
+        },
+        {
+          "do": "select",
+          "target": "#category",
+          "value": "listrik_air"
+        },
+        {
+          "do": "hold",
+          "ms": 300
+        },
+        {
+          "do": "type",
+          "target": "#amount",
+          "text": "250000"
+        },
+        {
+          "do": "hold",
+          "ms": 300
+        },
+        {
+          "do": "type",
+          "target": "#reference_number",
+          "text": "NOTA-PLN-1026"
+        },
+        {
+          "do": "hold",
+          "ms": 300
+        },
+        {
+          "do": "type",
+          "target": "#description",
+          "text": "Biaya operasional listrik dan internet WiFi apotek."
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        }
+      ],
+      "result_hold_ms": 800
+    },
+    {
+      "scene_id": "scene_05_submit_and_verify_table",
+      "narration": "Setelah data terisi lengkap, sentuh tombol Simpan Transaksi Kas. Transaksi pengeluaran berhasil disimpan dan langsung tercatat pada tabel buku kas operasional beserta nomor bukti transaksi resmi.",
+      "narration_segments": [
+        {
+          "text": "Setelah data terisi lengkap, sentuh tombol Simpan Transaksi Kas.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Transaksi pengeluaran berhasil disimpan dan langsung tercatat pada tabel buku kas operasional beserta nomor bukti transaksi resmi.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Simpan Transaksi Kas')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Catatan Transaksi Arus Kas Operasional"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        },
+        {
+          "do": "move",
+          "target": "text=NOTA-PLN-1026",
+          "hold_ms": 1200
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_06_filter_and_export_reports",
+      "narration": "Anda dapat menyesuaikan periode laporan melalui filter harian, bulanan, atau rentang tanggal kustom, serta mengunduh rekapitulasi buku kas secara instan dalam format PDF maupun dokumen Excel CSV.",
+      "narration_segments": [
+        {
+          "text": "Anda dapat menyesuaikan periode laporan melalui filter harian, bulanan, atau rentang tanggal kustom.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Serta mengunduh rekapitulasi buku kas secara instan dalam format PDF maupun dokumen Excel CSV.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Harian')"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Bulanan')"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "move",
+          "target": "a:has-text('PDF')",
+          "hold_ms": 600
+        },
+        {
+          "do": "move",
+          "target": "a:has-text('Excel (CSV)')",
+          "hold_ms": 800
+        }
+      ],
+      "result_hold_ms": 800
+    },
+    {
+      "scene_id": "scene_07_closing",
+      "narration": "Dengan fitur Buku Kas dan Manajemen Keuangan Apotek Sehat, seluruh arus kas apotek tercatat transparan, akurat, dan siap diaudit setiap saat. Terima kasih telah menyaksikan panduan ini.",
+      "narration_segments": [
+        {
+          "text": "Dengan fitur Buku Kas dan Manajemen Keuangan Apotek Sehat, seluruh arus kas apotek tercatat transparan, akurat, dan siap diaudit setiap saat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Terima kasih telah menyaksikan panduan ini.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "text=Buku Kas & Manajemen Keuangan",
+          "hold_ms": 1500
+        }
+      ],
+      "result_hold_ms": 1200
+    }
+  ]
+}

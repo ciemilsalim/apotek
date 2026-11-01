@@ -588,15 +588,15 @@ export default function FinanceIndex({
                         <table className="min-w-full text-left text-xs">
                             <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                                 <tr>
-                                    <th className="px-5 py-3.5">No. Transaksi</th>
-                                    <th className="px-5 py-3.5">Tanggal</th>
-                                    <th className="px-5 py-3.5">Jenis</th>
-                                    <th className="px-5 py-3.5">Kategori</th>
-                                    <th className="px-5 py-3.5">Keterangan & Ref</th>
-                                    <th className="px-5 py-3.5 text-right">Nominal (Rp)</th>
-                                    <th className="px-5 py-3.5 text-center">Metode</th>
-                                    <th className="px-5 py-3.5">Petugas</th>
-                                    {isAdmin && <th className="px-5 py-3.5 text-center">Aksi</th>}
+                                    <th className="px-3 lg:px-4 py-3.5">No. Transaksi</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5">Tanggal</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5">Jenis</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5">Kategori</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5">Keterangan & Ref</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5 text-right">Nominal (Rp)</th>
+                                    <th className="hidden lg:table-cell px-4 py-3.5 text-center">Metode</th>
+                                    <th className="hidden lg:table-cell px-4 py-3.5">Petugas</th>
+                                    {isAdmin && <th className="px-3 lg:px-4 py-3.5 text-center">Aksi</th>}
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
@@ -613,13 +613,13 @@ export default function FinanceIndex({
                                 ) : (
                                     transactions.data.map((trx) => (
                                         <tr key={trx.id} className="hover:bg-slate-50/70 transition">
-                                            <td className="px-4 py-3 font-mono font-bold text-slate-700">
+                                            <td className="px-3 lg:px-4 py-3 font-mono font-bold text-slate-700">
                                                 {trx.transaction_number}
                                             </td>
-                                            <td className="px-4 py-3 text-slate-600 whitespace-nowrap">
+                                            <td className="px-2.5 lg:px-4 py-3 text-slate-600 whitespace-nowrap">
                                                 {trx.transaction_date}
                                             </td>
-                                            <td className="px-4 py-3">
+                                            <td className="px-2.5 lg:px-4 py-3">
                                                 <span
                                                     className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                                                         trx.type === 'income'
@@ -635,34 +635,37 @@ export default function FinanceIndex({
                                                     <span>{trx.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}</span>
                                                 </span>
                                             </td>
-                                            <td className="px-4 py-3 font-semibold text-slate-800">
-                                                {trx.category_label}
+                                            <td className="px-2.5 lg:px-4 py-3 font-semibold text-slate-800">
+                                                <div>{trx.category_label}</div>
+                                                <div className="lg:hidden text-[10px] uppercase font-bold text-slate-400 mt-0.5">
+                                                    {trx.payment_method}
+                                                </div>
                                             </td>
-                                            <td className="px-4 py-3 text-slate-600 max-w-xs">
-                                                <div>{trx.description || '-'}</div>
+                                            <td className="px-2.5 lg:px-4 py-3 text-slate-600 max-w-[150px] lg:max-w-xs">
+                                                <div className="truncate">{trx.description || '-'}</div>
                                                 {trx.reference_number && (
-                                                    <div className="text-[10px] font-mono text-slate-400">
-                                                        No. Ref/Nota: {trx.reference_number}
+                                                    <div className="text-[10px] font-mono text-slate-400 truncate">
+                                                        Ref: {trx.reference_number}
                                                     </div>
                                                 )}
                                             </td>
                                             <td
-                                                className={`px-4 py-3 text-right font-black whitespace-nowrap ${
+                                                className={`px-2.5 lg:px-4 py-3 text-right font-black whitespace-nowrap ${
                                                     trx.type === 'income' ? 'text-green-600' : 'text-rose-600'
                                                 }`}
                                             >
                                                 {trx.type === 'income' ? '+' : '-'} {formatCurrency(trx.amount)}
                                             </td>
-                                            <td className="px-4 py-3 text-center">
+                                            <td className="hidden lg:table-cell px-4 py-3 text-center">
                                                 <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-600">
                                                     {trx.payment_method}
                                                 </span>
                                             </td>
-                                            <td className="px-4 py-3 text-slate-600 whitespace-nowrap">
+                                            <td className="hidden lg:table-cell px-4 py-3 text-slate-600 whitespace-nowrap">
                                                 {trx.user?.name || '-'}
                                             </td>
                                             {isAdmin && (
-                                                <td className="px-4 py-3 text-center whitespace-nowrap">
+                                                <td className="px-3 lg:px-4 py-3 text-center whitespace-nowrap">
                                                     <button
                                                         onClick={() => setDeleteTransaction(trx)}
                                                         className="rounded p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"

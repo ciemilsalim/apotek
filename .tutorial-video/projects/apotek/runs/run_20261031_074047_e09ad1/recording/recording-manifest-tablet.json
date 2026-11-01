@@ -1,0 +1,42 @@
+{
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "mode": "tablet",
+  "capture_method": "Per-virtual-frame CDP Page.captureScreenshot of the live Chromium compositor; fake clock + virtual animation timeline",
+  "video_pipeline": "B (continuous browser capture) -> libx264 CFR",
+  "evidence_pipeline": "A (clean screenshots in evidence/, never used as video frames)",
+  "fps": 60,
+  "frames": 8017,
+  "duration_ms": 133616.667,
+  "frame_sources": {
+    "cdp_live_capture": 8017,
+    "still_image": 0,
+    "repeated": 0,
+    "interpolated": 0
+  },
+  "mobile": false,
+  "tablet": true,
+  "touch": true,
+  "viewport": [
+    800,
+    1280
+  ],
+  "dsf": 1.5,
+  "output": [
+    1200,
+    1920
+  ],
+  "video": "recording/continuous-tablet-60fps.mp4",
+  "video_sha256": "6596a9c2fc8b9c42c6f2817b7250fc78ab21502cc6911f2c2737bc18d0b794f2",
+  "wall_clock_capture_s": 473.1,
+  "capture_speed_x_realtime": 0.282,
+  "scenes": [
+    "scene_01_intro_login_kasir",
+    "scene_02_pos_interface_overview",
+    "scene_03_search_and_add_paracetamol",
+    "scene_04_add_obh_and_customer_name",
+    "scene_05_payment_cash_quick_nominal",
+    "scene_06_checkout_and_receipt_thermal"
+  ],
+  "warnings": [],
+  "created_at": "2026-10-30T23:48:57.911Z"
+}

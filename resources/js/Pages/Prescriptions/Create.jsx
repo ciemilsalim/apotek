@@ -320,6 +320,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
                                 <div className="sm:col-span-2">
                                     <InputLabel value="Nama Racikan *" />
                                     <TextInput
+                                        id={`racikan_name_${itemIdx}`}
                                         type="text"
                                         value={item.racikan_name}
                                         onChange={(e) => updateItemField(itemIdx, 'racikan_name', e.target.value)}
@@ -332,6 +333,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
                                 <div>
                                     <InputLabel value="Bentuk Sediaan" />
                                     <select
+                                        id={`racikan_type_${itemIdx}`}
                                         value={item.racikan_type}
                                         onChange={(e) => updateItemField(itemIdx, 'racikan_type', e.target.value)}
                                         className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-red-500 focus:ring-1 focus:ring-red-500"
@@ -347,6 +349,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
                                     <InputLabel value="Jumlah Dibuat & Satuan" />
                                     <div className="flex gap-2 mt-1">
                                         <TextInput
+                                            id={`racikan_qty_${itemIdx}`}
                                             type="number"
                                             min="1"
                                             value={item.quantity}
@@ -355,6 +358,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
                                             required
                                         />
                                         <TextInput
+                                            id={`racikan_unit_${itemIdx}`}
                                             type="text"
                                             value={item.unit}
                                             onChange={(e) => updateItemField(itemIdx, 'unit', e.target.value)}
@@ -368,6 +372,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
                                 <div className="sm:col-span-2 lg:col-span-3">
                                     <InputLabel value="Aturan Pakai / Signa *" />
                                     <TextInput
+                                        id={`racikan_signa_${itemIdx}`}
                                         type="text"
                                         value={item.signa}
                                         onChange={(e) => updateItemField(itemIdx, 'signa', e.target.value)}
@@ -380,6 +385,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
                                 <div>
                                     <InputLabel value="Jasa Racik / Embalase (Rp)" />
                                     <TextInput
+                                        id={`racikan_fee_${itemIdx}`}
                                         type="number"
                                         min="0"
                                         step="500"
@@ -398,6 +404,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
                                     </span>
                                     <button
                                         type="button"
+                                        id={`btn_add_ingredient_${itemIdx}`}
                                         onClick={() => addIngredient(itemIdx)}
                                         className="text-xs font-bold text-red-700 hover:text-red-800 flex items-center gap-1"
                                     >
@@ -419,6 +426,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
                                                 {/* Medicine Selector */}
                                                 <div className="flex-1">
                                                     <select
+                                                        id={`med_select_${itemIdx}_${ingIdx}`}
                                                         value={ing.medicine_id}
                                                         onChange={(e) =>
                                                             updateIngredientField(itemIdx, ingIdx, 'medicine_id', e.target.value)
@@ -437,6 +445,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
                                                 {/* Dosage input */}
                                                 <div className="w-full sm:w-36">
                                                     <TextInput
+                                                        id={`med_dosage_${itemIdx}_${ingIdx}`}
                                                         type="text"
                                                         value={ing.dosage}
                                                         onChange={(e) =>
@@ -450,6 +459,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
                                                 {/* Quantity Taken From Stock */}
                                                 <div className="flex items-center gap-1 w-full sm:w-32">
                                                     <TextInput
+                                                        id={`med_qty_${itemIdx}_${ingIdx}`}
                                                         type="number"
                                                         min="1"
                                                         value={ing.quantity}
@@ -516,6 +526,7 @@ export default function PrescriptionCreate({ medicines = [] }) {
 
                             <button
                                 type="submit"
+                                id="btn_submit_prescription"
                                 disabled={processing}
                                 className="rounded-xl bg-red-600 px-6 py-2.5 text-xs font-black text-white shadow-sm hover:bg-red-700 transition active:scale-[0.98] disabled:opacity-50"
                             >

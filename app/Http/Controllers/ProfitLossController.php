@@ -75,13 +75,13 @@ class ProfitLossController extends Controller
         $grossProfitMargin = $netSales > 0 ? round(($grossProfit / $netSales) * 100, 1) : 0;
 
         // 4. Other Operating Incomes (excluding capital injection)
-        $otherIncome = (float) FinancialTransaction::whereBetween('transaction_date', [$start->format('Y-m-d'), $end->format('Y-m-d')])
+        $otherIncome = (float) FinancialTransaction::whereDate('transaction_date', '>=', $start->toDateString())->whereDate('transaction_date', '<=', $end->toDateString())
             ->where('type', 'income')
             ->where('category', '!=', 'modal_awal')
             ->sum('amount');
 
         // 5. Operating Expenses (OPEX - excluding inventory purchase which is an asset)
-        $opexBaseQuery = FinancialTransaction::whereBetween('transaction_date', [$start->format('Y-m-d'), $end->format('Y-m-d')])
+        $opexBaseQuery = FinancialTransaction::whereDate('transaction_date', '>=', $start->toDateString())->whereDate('transaction_date', '<=', $end->toDateString())
             ->where('type', 'expense')
             ->where('category', '!=', 'pembelian_obat');
 
@@ -104,7 +104,7 @@ class ProfitLossController extends Controller
         }
 
         // Inventory Restock Purchases (for financial transparency info)
-        $inventoryPurchases = (float) FinancialTransaction::whereBetween('transaction_date', [$start->format('Y-m-d'), $end->format('Y-m-d')])
+        $inventoryPurchases = (float) FinancialTransaction::whereDate('transaction_date', '>=', $start->toDateString())->whereDate('transaction_date', '<=', $end->toDateString())
             ->where('type', 'expense')
             ->where('category', 'pembelian_obat')
             ->sum('amount');

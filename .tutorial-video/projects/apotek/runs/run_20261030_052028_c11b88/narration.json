@@ -1,0 +1,1242 @@
+{
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "scenes": {
+    "scene_01_intro_login": {
+      "text": "Halo Rekan-Rekan Administrator dan Pengelola Apotek, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita bersama-sama akan mempelajari cara mengatur profil apotek, legalitas SIPA dan SIA, serta kustomisasi struk kasir melalui perangkat tablet.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 15352.0,
+      "words": [
+        {
+          "w": "Halo",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "Rekan-Rekan",
+          "s": 337.5,
+          "e": 800.0
+        },
+        {
+          "w": "Administrator",
+          "s": 800.0,
+          "e": 1550.0
+        },
+        {
+          "w": "dan",
+          "s": 1550.0,
+          "e": 1737.5
+        },
+        {
+          "w": "Pengelola",
+          "s": 1737.5,
+          "e": 2075.0
+        },
+        {
+          "w": "Apotek",
+          "s": 2075.0,
+          "e": 2625.0
+        },
+        {
+          "w": "selamat",
+          "s": 2900.0,
+          "e": 3250.0
+        },
+        {
+          "w": "datang",
+          "s": 3250.0,
+          "e": 3587.5
+        },
+        {
+          "w": "di",
+          "s": 3587.5,
+          "e": 3662.5
+        },
+        {
+          "w": "panduan",
+          "s": 3662.5,
+          "e": 3987.5
+        },
+        {
+          "w": "aplikasi",
+          "s": 3987.5,
+          "e": 4487.5
+        },
+        {
+          "w": "Apotek",
+          "s": 4487.5,
+          "e": 4850.0
+        },
+        {
+          "w": "Sehat",
+          "s": 4850.0,
+          "e": 5337.5
+        },
+        {
+          "w": "Hari",
+          "s": 6584.5,
+          "e": 6772.0
+        },
+        {
+          "w": "ini",
+          "s": 6772.0,
+          "e": 7059.5
+        },
+        {
+          "w": "kita",
+          "s": 7059.5,
+          "e": 7259.5
+        },
+        {
+          "w": "bersama-sama",
+          "s": 7259.5,
+          "e": 7884.5
+        },
+        {
+          "w": "akan",
+          "s": 7884.5,
+          "e": 8084.5
+        },
+        {
+          "w": "mempelajari",
+          "s": 8084.5,
+          "e": 8547.0
+        },
+        {
+          "w": "cara",
+          "s": 8547.0,
+          "e": 8772.0
+        },
+        {
+          "w": "mengatur",
+          "s": 8772.0,
+          "e": 9109.5
+        },
+        {
+          "w": "profil",
+          "s": 9109.5,
+          "e": 9409.5
+        },
+        {
+          "w": "apotek",
+          "s": 9409.5,
+          "e": 9884.5
+        },
+        {
+          "w": "legalitas",
+          "s": 10147.0,
+          "e": 10622.0
+        },
+        {
+          "w": "SIPA",
+          "s": 10622.0,
+          "e": 10884.5
+        },
+        {
+          "w": "dan",
+          "s": 10884.5,
+          "e": 11047.0
+        },
+        {
+          "w": "SIA",
+          "s": 11047.0,
+          "e": 11534.5
+        },
+        {
+          "w": "serta",
+          "s": 11809.5,
+          "e": 12134.5
+        },
+        {
+          "w": "kustomisasi",
+          "s": 12134.5,
+          "e": 12759.5
+        },
+        {
+          "w": "struk",
+          "s": 12759.5,
+          "e": 12997.0
+        },
+        {
+          "w": "kasir",
+          "s": 12997.0,
+          "e": 13322.0
+        },
+        {
+          "w": "melalui",
+          "s": 13322.0,
+          "e": 13647.0
+        },
+        {
+          "w": "perangkat",
+          "s": 13647.0,
+          "e": 13997.0
+        },
+        {
+          "w": "tablet",
+          "s": 13997.0,
+          "e": 14509.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "66db62173b781c8cce5f2cb0f3bbdda1602c47a98b4ad7be4abb303a2d20664e"
+    },
+    "scene_02_nav_settings": {
+      "text": "Setelah berhasil masuk sebagai Admin, kita berada di Beranda Utama dengan tata letak optimal untuk layar tablet. Silakan ketuk kartu Profil dan Identitas Apotek untuk membuka halaman pengaturan resmi apotek kita.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_02_nav_settings.wav",
+      "duration_ms": 12452.0,
+      "words": [
+        {
+          "w": "Setelah",
+          "s": 112.5,
+          "e": 437.5
+        },
+        {
+          "w": "berhasil",
+          "s": 437.5,
+          "e": 812.5
+        },
+        {
+          "w": "masuk",
+          "s": 812.5,
+          "e": 1100.0
+        },
+        {
+          "w": "sebagai",
+          "s": 1100.0,
+          "e": 1400.0
+        },
+        {
+          "w": "Admin",
+          "s": 1400.0,
+          "e": 1912.5
+        },
+        {
+          "w": "kita",
+          "s": 2225.0,
+          "e": 2450.0
+        },
+        {
+          "w": "berada",
+          "s": 2450.0,
+          "e": 2750.0
+        },
+        {
+          "w": "di",
+          "s": 2750.0,
+          "e": 2825.0
+        },
+        {
+          "w": "Beranda",
+          "s": 2825.0,
+          "e": 3062.5
+        },
+        {
+          "w": "Utama",
+          "s": 3062.5,
+          "e": 3450.0
+        },
+        {
+          "w": "dengan",
+          "s": 3450.0,
+          "e": 3687.5
+        },
+        {
+          "w": "tata",
+          "s": 3687.5,
+          "e": 3912.5
+        },
+        {
+          "w": "letak",
+          "s": 3912.5,
+          "e": 4112.5
+        },
+        {
+          "w": "optimal",
+          "s": 4112.5,
+          "e": 4587.5
+        },
+        {
+          "w": "untuk",
+          "s": 4587.5,
+          "e": 4837.5
+        },
+        {
+          "w": "layar",
+          "s": 4837.5,
+          "e": 5087.5
+        },
+        {
+          "w": "tablet",
+          "s": 5087.5,
+          "e": 5625.0
+        },
+        {
+          "w": "Silakan",
+          "s": 6840.0,
+          "e": 7290.0
+        },
+        {
+          "w": "ketuk",
+          "s": 7290.0,
+          "e": 7477.5
+        },
+        {
+          "w": "kartu",
+          "s": 7477.5,
+          "e": 7690.0
+        },
+        {
+          "w": "Profil",
+          "s": 7690.0,
+          "e": 8077.5
+        },
+        {
+          "w": "dan",
+          "s": 8077.5,
+          "e": 8227.5
+        },
+        {
+          "w": "Identitas",
+          "s": 8227.5,
+          "e": 8690.0
+        },
+        {
+          "w": "Apotek",
+          "s": 8690.0,
+          "e": 9140.0
+        },
+        {
+          "w": "untuk",
+          "s": 9140.0,
+          "e": 9377.5
+        },
+        {
+          "w": "membuka",
+          "s": 9377.5,
+          "e": 9690.0
+        },
+        {
+          "w": "halaman",
+          "s": 9690.0,
+          "e": 10027.5
+        },
+        {
+          "w": "pengaturan",
+          "s": 10027.5,
+          "e": 10452.5
+        },
+        {
+          "w": "resmi",
+          "s": 10452.5,
+          "e": 10765.0
+        },
+        {
+          "w": "apotek",
+          "s": 10765.0,
+          "e": 11152.5
+        },
+        {
+          "w": "kita",
+          "s": 11152.5,
+          "e": 11615.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "12b255b6a6197b93465bd80dee345a10f305b579c67de952aef577b9a25243b9"
+    },
+    "scene_03_identitas_utama": {
+      "text": "Di bagian pertama, terdapat Identitas dan Nama Resmi yang akan tercantum di kepala laporan dan struk transaksi. Kita dapat memeriksa nama apotek, slogan atau tagline, nomor kontak WhatsApp, alamat email, serta alamat lengkap sarana apotek.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_03_identitas_utama.wav",
+      "duration_ms": 15188.0,
+      "words": [
+        {
+          "w": "Di",
+          "s": 112.5,
+          "e": 237.5
+        },
+        {
+          "w": "bagian",
+          "s": 237.5,
+          "e": 562.5
+        },
+        {
+          "w": "pertama",
+          "s": 562.5,
+          "e": 1162.5
+        },
+        {
+          "w": "terdapat",
+          "s": 1462.5,
+          "e": 1862.5
+        },
+        {
+          "w": "Identitas",
+          "s": 1862.5,
+          "e": 2437.5
+        },
+        {
+          "w": "dan",
+          "s": 2437.5,
+          "e": 2587.5
+        },
+        {
+          "w": "Nama",
+          "s": 2587.5,
+          "e": 2750.0
+        },
+        {
+          "w": "Resmi",
+          "s": 2750.0,
+          "e": 3075.0
+        },
+        {
+          "w": "yang",
+          "s": 3075.0,
+          "e": 3187.5
+        },
+        {
+          "w": "akan",
+          "s": 3187.5,
+          "e": 3362.5
+        },
+        {
+          "w": "tercantum",
+          "s": 3362.5,
+          "e": 3850.0
+        },
+        {
+          "w": "di",
+          "s": 3850.0,
+          "e": 3925.0
+        },
+        {
+          "w": "kepala",
+          "s": 3925.0,
+          "e": 4175.0
+        },
+        {
+          "w": "laporan",
+          "s": 4175.0,
+          "e": 4612.5
+        },
+        {
+          "w": "dan",
+          "s": 4612.5,
+          "e": 4775.0
+        },
+        {
+          "w": "struk",
+          "s": 4775.0,
+          "e": 5037.5
+        },
+        {
+          "w": "transaksi",
+          "s": 5037.5,
+          "e": 5812.5
+        },
+        {
+          "w": "Kita",
+          "s": 7020.5,
+          "e": 7245.5
+        },
+        {
+          "w": "dapat",
+          "s": 7245.5,
+          "e": 7495.5
+        },
+        {
+          "w": "memeriksa",
+          "s": 7495.5,
+          "e": 7870.5
+        },
+        {
+          "w": "nama",
+          "s": 7870.5,
+          "e": 8058.0
+        },
+        {
+          "w": "apotek",
+          "s": 8058.0,
+          "e": 8583.0
+        },
+        {
+          "w": "slogan",
+          "s": 8858.0,
+          "e": 9270.5
+        },
+        {
+          "w": "atau",
+          "s": 9270.5,
+          "e": 9470.5
+        },
+        {
+          "w": "tagline",
+          "s": 9470.5,
+          "e": 10045.5
+        },
+        {
+          "w": "nomor",
+          "s": 10320.5,
+          "e": 10620.5
+        },
+        {
+          "w": "kontak",
+          "s": 10620.5,
+          "e": 10920.5
+        },
+        {
+          "w": "WhatsApp",
+          "s": 10920.5,
+          "e": 11395.5
+        },
+        {
+          "w": "alamat",
+          "s": 11620.5,
+          "e": 11933.0
+        },
+        {
+          "w": "email",
+          "s": 11933.0,
+          "e": 12420.5
+        },
+        {
+          "w": "serta",
+          "s": 12658.0,
+          "e": 12970.5
+        },
+        {
+          "w": "alamat",
+          "s": 12970.5,
+          "e": 13283.0
+        },
+        {
+          "w": "lengkap",
+          "s": 13283.0,
+          "e": 13570.5
+        },
+        {
+          "w": "sarana",
+          "s": 13570.5,
+          "e": 13858.0
+        },
+        {
+          "w": "apotek",
+          "s": 13858.0,
+          "e": 14333.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "d53bd0bdf39588b4d273346adb763fcc55bf2936f991c738d3b6d14d27a4c25a"
+    },
+    "scene_04_legalitas_personalia": {
+      "text": "Berikutnya pada bagian Legalitas dan Personalia Kefarmasian, tercantum data penanggung jawab resmi apotek. Pastikan nama Pemilik Sarana Apotek, nama Apoteker Pengelola Apotek, nomor izin praktik SIPA, serta nomor izin operasional SIA telah terdata dengan lengkap.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_04_legalitas_personalia.wav",
+      "duration_ms": 16004.0,
+      "words": [
+        {
+          "w": "Berikutnya",
+          "s": 112.5,
+          "e": 562.5
+        },
+        {
+          "w": "pada",
+          "s": 562.5,
+          "e": 750.0
+        },
+        {
+          "w": "bagian",
+          "s": 750.0,
+          "e": 1062.5
+        },
+        {
+          "w": "Legalitas",
+          "s": 1062.5,
+          "e": 1600.0
+        },
+        {
+          "w": "dan",
+          "s": 1600.0,
+          "e": 1762.5
+        },
+        {
+          "w": "Personalia",
+          "s": 1762.5,
+          "e": 2262.5
+        },
+        {
+          "w": "Kefarmasian",
+          "s": 2262.5,
+          "e": 3087.5
+        },
+        {
+          "w": "tercantum",
+          "s": 3412.5,
+          "e": 3887.5
+        },
+        {
+          "w": "data",
+          "s": 3887.5,
+          "e": 4112.5
+        },
+        {
+          "w": "penanggung",
+          "s": 4112.5,
+          "e": 4537.5
+        },
+        {
+          "w": "jawab",
+          "s": 4537.5,
+          "e": 4850.0
+        },
+        {
+          "w": "resmi",
+          "s": 4850.0,
+          "e": 5125.0
+        },
+        {
+          "w": "apotek",
+          "s": 5125.0,
+          "e": 5625.0
+        },
+        {
+          "w": "Pastikan",
+          "s": 6852.5,
+          "e": 7290.0
+        },
+        {
+          "w": "nama",
+          "s": 7290.0,
+          "e": 7477.5
+        },
+        {
+          "w": "Pemilik",
+          "s": 7477.5,
+          "e": 7777.5
+        },
+        {
+          "w": "Sarana",
+          "s": 7777.5,
+          "e": 8065.0
+        },
+        {
+          "w": "Apotek",
+          "s": 8065.0,
+          "e": 8577.5
+        },
+        {
+          "w": "nama",
+          "s": 8852.5,
+          "e": 9115.0
+        },
+        {
+          "w": "Apoteker",
+          "s": 9115.0,
+          "e": 9552.5
+        },
+        {
+          "w": "Pengelola",
+          "s": 9552.5,
+          "e": 9877.5
+        },
+        {
+          "w": "Apotek",
+          "s": 9877.5,
+          "e": 10340.0
+        },
+        {
+          "w": "nomor",
+          "s": 10590.0,
+          "e": 10840.0
+        },
+        {
+          "w": "izin",
+          "s": 10840.0,
+          "e": 11152.5
+        },
+        {
+          "w": "praktik",
+          "s": 11152.5,
+          "e": 11465.0
+        },
+        {
+          "w": "SIPA",
+          "s": 11465.0,
+          "e": 12002.5
+        },
+        {
+          "w": "serta",
+          "s": 12290.0,
+          "e": 12590.0
+        },
+        {
+          "w": "nomor",
+          "s": 12590.0,
+          "e": 12815.0
+        },
+        {
+          "w": "izin",
+          "s": 12815.0,
+          "e": 13090.0
+        },
+        {
+          "w": "operasional",
+          "s": 13090.0,
+          "e": 13640.0
+        },
+        {
+          "w": "SIA",
+          "s": 13640.0,
+          "e": 13865.0
+        },
+        {
+          "w": "telah",
+          "s": 13865.0,
+          "e": 14052.5
+        },
+        {
+          "w": "terdata",
+          "s": 14052.5,
+          "e": 14465.0
+        },
+        {
+          "w": "dengan",
+          "s": 14465.0,
+          "e": 14702.5
+        },
+        {
+          "w": "lengkap",
+          "s": 14702.5,
+          "e": 15152.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "2676c581898b276e0c5d18d3226959b630f33172154bb67cef6ee43073cb68fa"
+    },
+    "scene_05_struk_preview": {
+      "text": "Selanjutnya kita dapat menyesuaikan Catatan Kaki Struk Kasir untuk menyampaikan pesan terima kasih atau kebijakan apotek kepada pasien. Di bagian bawah, tersedia simulasi nota termal 58 milimeter yang langsung menampilkan identitas dan format struk cetak secara nyata.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_05_struk_preview.wav",
+      "duration_ms": 15908.0,
+      "words": [
+        {
+          "w": "Selanjutnya",
+          "s": 100.0,
+          "e": 712.5
+        },
+        {
+          "w": "kita",
+          "s": 712.5,
+          "e": 912.5
+        },
+        {
+          "w": "dapat",
+          "s": 912.5,
+          "e": 1150.0
+        },
+        {
+          "w": "menyesuaikan",
+          "s": 1150.0,
+          "e": 1725.0
+        },
+        {
+          "w": "Catatan",
+          "s": 1725.0,
+          "e": 2100.0
+        },
+        {
+          "w": "Kaki",
+          "s": 2100.0,
+          "e": 2312.5
+        },
+        {
+          "w": "Struk",
+          "s": 2312.5,
+          "e": 2550.0
+        },
+        {
+          "w": "Kasir",
+          "s": 2550.0,
+          "e": 2912.5
+        },
+        {
+          "w": "untuk",
+          "s": 2912.5,
+          "e": 3162.5
+        },
+        {
+          "w": "menyampaikan",
+          "s": 3162.5,
+          "e": 3687.5
+        },
+        {
+          "w": "pesan",
+          "s": 3687.5,
+          "e": 3950.0
+        },
+        {
+          "w": "terima",
+          "s": 3950.0,
+          "e": 4162.5
+        },
+        {
+          "w": "kasih",
+          "s": 4162.5,
+          "e": 4575.0
+        },
+        {
+          "w": "atau",
+          "s": 4575.0,
+          "e": 4825.0
+        },
+        {
+          "w": "kebijakan",
+          "s": 4825.0,
+          "e": 5312.5
+        },
+        {
+          "w": "apotek",
+          "s": 5312.5,
+          "e": 5712.5
+        },
+        {
+          "w": "kepada",
+          "s": 5712.5,
+          "e": 5987.5
+        },
+        {
+          "w": "pasien",
+          "s": 5987.5,
+          "e": 6575.0
+        },
+        {
+          "w": "Di",
+          "s": 7788.5,
+          "e": 7913.5
+        },
+        {
+          "w": "bagian",
+          "s": 7913.5,
+          "e": 8238.5
+        },
+        {
+          "w": "bawah",
+          "s": 8238.5,
+          "e": 8763.5
+        },
+        {
+          "w": "tersedia",
+          "s": 9038.5,
+          "e": 9438.5
+        },
+        {
+          "w": "simulasi",
+          "s": 9438.5,
+          "e": 9888.5
+        },
+        {
+          "w": "nota",
+          "s": 9888.5,
+          "e": 10101.0
+        },
+        {
+          "w": "termal",
+          "s": 10101.0,
+          "e": 10463.5
+        },
+        {
+          "w": "58",
+          "s": 10463.5,
+          "e": 11101.0
+        },
+        {
+          "w": "milimeter",
+          "s": 11101.0,
+          "e": 11563.5
+        },
+        {
+          "w": "yang",
+          "s": 11563.5,
+          "e": 11763.5
+        },
+        {
+          "w": "langsung",
+          "s": 11763.5,
+          "e": 12088.5
+        },
+        {
+          "w": "menampilkan",
+          "s": 12088.5,
+          "e": 12551.0
+        },
+        {
+          "w": "identitas",
+          "s": 12551.0,
+          "e": 13176.0
+        },
+        {
+          "w": "dan",
+          "s": 13176.0,
+          "e": 13338.5
+        },
+        {
+          "w": "format",
+          "s": 13338.5,
+          "e": 13638.5
+        },
+        {
+          "w": "struk",
+          "s": 13638.5,
+          "e": 13888.5
+        },
+        {
+          "w": "cetak",
+          "s": 13888.5,
+          "e": 14226.0
+        },
+        {
+          "w": "secara",
+          "s": 14226.0,
+          "e": 14538.5
+        },
+        {
+          "w": "nyata",
+          "s": 14538.5,
+          "e": 15051.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "e6399894a76ccd30b3a4954d0d70031953335ee723b2d469c07fa6a02b51c670"
+    },
+    "scene_06_simpan_perubahan": {
+      "text": "Setelah seluruh data dipastikan sesuai, kita ketuk tombol Simpan Profil Apotek untuk memperbarui pengaturan. Bagus, sistem langsung menampilkan konfirmasi bahwa data profil apotek berhasil diperbarui secara aman.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_06_simpan_perubahan.wav",
+      "duration_ms": 13244.0,
+      "words": [
+        {
+          "w": "Setelah",
+          "s": 112.5,
+          "e": 437.5
+        },
+        {
+          "w": "seluruh",
+          "s": 437.5,
+          "e": 737.5
+        },
+        {
+          "w": "data",
+          "s": 737.5,
+          "e": 962.5
+        },
+        {
+          "w": "dipastikan",
+          "s": 962.5,
+          "e": 1450.0
+        },
+        {
+          "w": "sesuai",
+          "s": 1450.0,
+          "e": 2062.5
+        },
+        {
+          "w": "kita",
+          "s": 2362.5,
+          "e": 2587.5
+        },
+        {
+          "w": "ketuk",
+          "s": 2587.5,
+          "e": 2800.0
+        },
+        {
+          "w": "tombol",
+          "s": 2800.0,
+          "e": 3100.0
+        },
+        {
+          "w": "Simpan",
+          "s": 3100.0,
+          "e": 3412.5
+        },
+        {
+          "w": "Profil",
+          "s": 3412.5,
+          "e": 3700.0
+        },
+        {
+          "w": "Apotek",
+          "s": 3700.0,
+          "e": 4112.5
+        },
+        {
+          "w": "untuk",
+          "s": 4112.5,
+          "e": 4375.0
+        },
+        {
+          "w": "memperbarui",
+          "s": 4375.0,
+          "e": 4875.0
+        },
+        {
+          "w": "pengaturan",
+          "s": 4875.0,
+          "e": 5562.5
+        },
+        {
+          "w": "Bagus",
+          "s": 6780.5,
+          "e": 7393.0
+        },
+        {
+          "w": "sistem",
+          "s": 7655.5,
+          "e": 8030.5
+        },
+        {
+          "w": "langsung",
+          "s": 8030.5,
+          "e": 8343.0
+        },
+        {
+          "w": "menampilkan",
+          "s": 8343.0,
+          "e": 8818.0
+        },
+        {
+          "w": "konfirmasi",
+          "s": 8818.0,
+          "e": 9430.5
+        },
+        {
+          "w": "bahwa",
+          "s": 9430.5,
+          "e": 9693.0
+        },
+        {
+          "w": "data",
+          "s": 9693.0,
+          "e": 9905.5
+        },
+        {
+          "w": "profil",
+          "s": 9905.5,
+          "e": 10218.0
+        },
+        {
+          "w": "apotek",
+          "s": 10218.0,
+          "e": 10605.5
+        },
+        {
+          "w": "berhasil",
+          "s": 10605.5,
+          "e": 11055.5
+        },
+        {
+          "w": "diperbarui",
+          "s": 11055.5,
+          "e": 11555.5
+        },
+        {
+          "w": "secara",
+          "s": 11555.5,
+          "e": 11880.5
+        },
+        {
+          "w": "aman",
+          "s": 11880.5,
+          "e": 12393.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "c2070ed8d0684c3baeefddda10e28cb8d0ecdb6036cf43859a32e48e4b50b2e2"
+    },
+    "scene_07_closing": {
+      "text": "Kini seluruh profil identitas, izin kefarmasian, dan format struk apotek telah terkonfigurasi dengan sempurna pada perangkat tablet. Data ini langsung tersinkronisasi ke seluruh nota kasir dan laporan resmi apotek. Terima kasih dan salam sehat selalu.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_07_closing.wav",
+      "duration_ms": 15856.0,
+      "words": [
+        {
+          "w": "Kini",
+          "s": 112.5,
+          "e": 312.5
+        },
+        {
+          "w": "seluruh",
+          "s": 312.5,
+          "e": 625.0
+        },
+        {
+          "w": "profil",
+          "s": 625.0,
+          "e": 900.0
+        },
+        {
+          "w": "identitas",
+          "s": 900.0,
+          "e": 1625.0
+        },
+        {
+          "w": "izin",
+          "s": 1875.0,
+          "e": 2187.5
+        },
+        {
+          "w": "kefarmasian",
+          "s": 2187.5,
+          "e": 2975.0
+        },
+        {
+          "w": "dan",
+          "s": 3287.5,
+          "e": 3500.0
+        },
+        {
+          "w": "format",
+          "s": 3500.0,
+          "e": 3800.0
+        },
+        {
+          "w": "struk",
+          "s": 3800.0,
+          "e": 4037.5
+        },
+        {
+          "w": "apotek",
+          "s": 4037.5,
+          "e": 4425.0
+        },
+        {
+          "w": "telah",
+          "s": 4425.0,
+          "e": 4612.5
+        },
+        {
+          "w": "terkonfigurasi",
+          "s": 4612.5,
+          "e": 5350.0
+        },
+        {
+          "w": "dengan",
+          "s": 5350.0,
+          "e": 5550.0
+        },
+        {
+          "w": "sempurna",
+          "s": 5550.0,
+          "e": 6000.0
+        },
+        {
+          "w": "pada",
+          "s": 6000.0,
+          "e": 6212.5
+        },
+        {
+          "w": "perangkat",
+          "s": 6212.5,
+          "e": 6550.0
+        },
+        {
+          "w": "tablet",
+          "s": 6550.0,
+          "e": 7050.0
+        },
+        {
+          "w": "Data",
+          "s": 8276.0,
+          "e": 8551.0
+        },
+        {
+          "w": "ini",
+          "s": 8551.0,
+          "e": 8801.0
+        },
+        {
+          "w": "langsung",
+          "s": 8801.0,
+          "e": 9138.5
+        },
+        {
+          "w": "tersinkronisasi",
+          "s": 9138.5,
+          "e": 9976.0
+        },
+        {
+          "w": "ke",
+          "s": 9976.0,
+          "e": 10063.5
+        },
+        {
+          "w": "seluruh",
+          "s": 10063.5,
+          "e": 10376.0
+        },
+        {
+          "w": "nota",
+          "s": 10376.0,
+          "e": 10563.5
+        },
+        {
+          "w": "kasir",
+          "s": 10563.5,
+          "e": 10963.5
+        },
+        {
+          "w": "dan",
+          "s": 10963.5,
+          "e": 11151.0
+        },
+        {
+          "w": "laporan",
+          "s": 11151.0,
+          "e": 11501.0
+        },
+        {
+          "w": "resmi",
+          "s": 11501.0,
+          "e": 11776.0
+        },
+        {
+          "w": "apotek",
+          "s": 11776.0,
+          "e": 12301.0
+        },
+        {
+          "w": "Terima",
+          "s": 13138.5,
+          "e": 13413.5
+        },
+        {
+          "w": "kasih",
+          "s": 13413.5,
+          "e": 13801.0
+        },
+        {
+          "w": "dan",
+          "s": 13801.0,
+          "e": 13963.5
+        },
+        {
+          "w": "salam",
+          "s": 13963.5,
+          "e": 14201.0
+        },
+        {
+          "w": "sehat",
+          "s": 14201.0,
+          "e": 14463.5
+        },
+        {
+          "w": "selalu",
+          "s": 14463.5,
+          "e": 15013.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "beece06f398c3ba7e04c7948d4ce1b1327c9713f4c0a3157c2fdeab81ae05c64"
+    }
+  }
+}

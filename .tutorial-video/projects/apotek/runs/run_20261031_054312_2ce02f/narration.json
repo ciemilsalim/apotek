@@ -1,0 +1,1033 @@
+{
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "scenes": {
+    "scene_01_intro_login": {
+      "text": "Halo Rekan-Rekan Petugas Farmasi dan Operator, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari cara memantau tanggal kedaluwarsa obat serta memproses tindakan retur dan karantina melalui layar tablet.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_054312_2ce02f\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 13624.0,
+      "words": [
+        {
+          "w": "Halo",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "Rekan-Rekan",
+          "s": 337.5,
+          "e": 812.5
+        },
+        {
+          "w": "Petugas",
+          "s": 812.5,
+          "e": 1162.5
+        },
+        {
+          "w": "Farmasi",
+          "s": 1162.5,
+          "e": 1575.0
+        },
+        {
+          "w": "dan",
+          "s": 1575.0,
+          "e": 1725.0
+        },
+        {
+          "w": "Operator",
+          "s": 1725.0,
+          "e": 2387.5
+        },
+        {
+          "w": "selamat",
+          "s": 2662.5,
+          "e": 3012.5
+        },
+        {
+          "w": "datang",
+          "s": 3012.5,
+          "e": 3350.0
+        },
+        {
+          "w": "di",
+          "s": 3350.0,
+          "e": 3425.0
+        },
+        {
+          "w": "panduan",
+          "s": 3425.0,
+          "e": 3762.5
+        },
+        {
+          "w": "aplikasi",
+          "s": 3762.5,
+          "e": 4262.5
+        },
+        {
+          "w": "Apotek",
+          "s": 4262.5,
+          "e": 4625.0
+        },
+        {
+          "w": "Sehat",
+          "s": 4625.0,
+          "e": 5112.5
+        },
+        {
+          "w": "Hari",
+          "s": 6332.0,
+          "e": 6569.5
+        },
+        {
+          "w": "ini",
+          "s": 6569.5,
+          "e": 6857.0
+        },
+        {
+          "w": "kita",
+          "s": 6857.0,
+          "e": 7069.5
+        },
+        {
+          "w": "akan",
+          "s": 7069.5,
+          "e": 7244.5
+        },
+        {
+          "w": "mempelajari",
+          "s": 7244.5,
+          "e": 7732.0
+        },
+        {
+          "w": "cara",
+          "s": 7732.0,
+          "e": 7944.5
+        },
+        {
+          "w": "memantau",
+          "s": 7944.5,
+          "e": 8344.5
+        },
+        {
+          "w": "tanggal",
+          "s": 8344.5,
+          "e": 8669.5
+        },
+        {
+          "w": "kedaluwarsa",
+          "s": 8669.5,
+          "e": 9144.5
+        },
+        {
+          "w": "obat",
+          "s": 9144.5,
+          "e": 9482.0
+        },
+        {
+          "w": "serta",
+          "s": 9482.0,
+          "e": 9769.5
+        },
+        {
+          "w": "memproses",
+          "s": 9769.5,
+          "e": 10182.0
+        },
+        {
+          "w": "tindakan",
+          "s": 10182.0,
+          "e": 10532.0
+        },
+        {
+          "w": "retur",
+          "s": 10532.0,
+          "e": 10882.0
+        },
+        {
+          "w": "dan",
+          "s": 10882.0,
+          "e": 11069.5
+        },
+        {
+          "w": "karantina",
+          "s": 11069.5,
+          "e": 11557.0
+        },
+        {
+          "w": "melalui",
+          "s": 11557.0,
+          "e": 11932.0
+        },
+        {
+          "w": "layar",
+          "s": 11932.0,
+          "e": 12207.0
+        },
+        {
+          "w": "tablet",
+          "s": 12207.0,
+          "e": 12769.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "292569ca5a3de02f0be361b81050ace1c96a2ab56f7b1dff6b2c882aa4d03428"
+    },
+    "scene_02_nav_expiries_overview": {
+      "text": "Setelah masuk ke Beranda Utama, ketuk kartu menu Pantau Kadaluarsa. Halaman ini menyediakan ringkasan visual empat kategori masa simpan, yaitu obat yang sudah kedaluwarsa, masa kritis di bawah tiga puluh hari, status waspada, dan stok aman.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_054312_2ce02f\\audio\\scene_02_nav_expiries_overview.wav",
+      "duration_ms": 15716.0,
+      "words": [
+        {
+          "w": "Setelah",
+          "s": 112.5,
+          "e": 425.0
+        },
+        {
+          "w": "masuk",
+          "s": 425.0,
+          "e": 687.5
+        },
+        {
+          "w": "ke",
+          "s": 687.5,
+          "e": 750.0
+        },
+        {
+          "w": "Beranda",
+          "s": 750.0,
+          "e": 1012.5
+        },
+        {
+          "w": "Utama",
+          "s": 1012.5,
+          "e": 1612.5
+        },
+        {
+          "w": "ketuk",
+          "s": 1912.5,
+          "e": 2137.5
+        },
+        {
+          "w": "kartu",
+          "s": 2137.5,
+          "e": 2375.0
+        },
+        {
+          "w": "menu",
+          "s": 2375.0,
+          "e": 2562.5
+        },
+        {
+          "w": "Pantau",
+          "s": 2562.5,
+          "e": 2937.5
+        },
+        {
+          "w": "Kadaluarsa",
+          "s": 2937.5,
+          "e": 3762.5
+        },
+        {
+          "w": "Halaman",
+          "s": 4980.5,
+          "e": 5293.0
+        },
+        {
+          "w": "ini",
+          "s": 5293.0,
+          "e": 5505.5
+        },
+        {
+          "w": "menyediakan",
+          "s": 5505.5,
+          "e": 6005.5
+        },
+        {
+          "w": "ringkasan",
+          "s": 6005.5,
+          "e": 6405.5
+        },
+        {
+          "w": "visual",
+          "s": 6405.5,
+          "e": 6768.0
+        },
+        {
+          "w": "empat",
+          "s": 6768.0,
+          "e": 7018.0
+        },
+        {
+          "w": "kategori",
+          "s": 7018.0,
+          "e": 7418.0
+        },
+        {
+          "w": "masa",
+          "s": 7418.0,
+          "e": 7630.5
+        },
+        {
+          "w": "simpan",
+          "s": 7630.5,
+          "e": 8193.0
+        },
+        {
+          "w": "yaitu",
+          "s": 8468.0,
+          "e": 8780.5
+        },
+        {
+          "w": "obat",
+          "s": 8780.5,
+          "e": 9055.5
+        },
+        {
+          "w": "yang",
+          "s": 9055.5,
+          "e": 9168.0
+        },
+        {
+          "w": "sudah",
+          "s": 9168.0,
+          "e": 9418.0
+        },
+        {
+          "w": "kedaluwarsa",
+          "s": 9418.0,
+          "e": 10193.0
+        },
+        {
+          "w": "masa",
+          "s": 10480.5,
+          "e": 10730.5
+        },
+        {
+          "w": "kritis",
+          "s": 10730.5,
+          "e": 11118.0
+        },
+        {
+          "w": "di",
+          "s": 11118.0,
+          "e": 11205.5
+        },
+        {
+          "w": "bawah",
+          "s": 11205.5,
+          "e": 11430.5
+        },
+        {
+          "w": "tiga",
+          "s": 11430.5,
+          "e": 11643.0
+        },
+        {
+          "w": "puluh",
+          "s": 11643.0,
+          "e": 11843.0
+        },
+        {
+          "w": "hari",
+          "s": 11843.0,
+          "e": 12293.0
+        },
+        {
+          "w": "status",
+          "s": 12543.0,
+          "e": 12955.5
+        },
+        {
+          "w": "waspada",
+          "s": 12955.5,
+          "e": 13643.0
+        },
+        {
+          "w": "dan",
+          "s": 13855.5,
+          "e": 14105.5
+        },
+        {
+          "w": "stok",
+          "s": 14105.5,
+          "e": 14368.0
+        },
+        {
+          "w": "aman",
+          "s": 14368.0,
+          "e": 14880.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "89428f3b9e2f8fc2fb7a966c1463a89e752d5b23b94825d2a3f9317bc56ed907"
+    },
+    "scene_03_filter_expired_batch": {
+      "text": "Untuk memeriksa obat yang telah melewati tanggal kedaluwarsa, ketuk tombol tab Kadaluarsa. Tabel akan menampilkan nomor lot, tanggal kedaluwarsa, dan sisa stok aktif. Selanjutnya, ketuk tombol Karantina atau Retur pada batch terkait.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_054312_2ce02f\\audio\\scene_03_filter_expired_batch.wav",
+      "duration_ms": 15932.0,
+      "words": [
+        {
+          "w": "Untuk",
+          "s": 112.5,
+          "e": 375.0
+        },
+        {
+          "w": "memeriksa",
+          "s": 375.0,
+          "e": 725.0
+        },
+        {
+          "w": "obat",
+          "s": 725.0,
+          "e": 1037.5
+        },
+        {
+          "w": "yang",
+          "s": 1037.5,
+          "e": 1162.5
+        },
+        {
+          "w": "telah",
+          "s": 1162.5,
+          "e": 1337.5
+        },
+        {
+          "w": "melewati",
+          "s": 1337.5,
+          "e": 1725.0
+        },
+        {
+          "w": "tanggal",
+          "s": 1725.0,
+          "e": 2037.5
+        },
+        {
+          "w": "kedaluwarsa",
+          "s": 2037.5,
+          "e": 2812.5
+        },
+        {
+          "w": "ketuk",
+          "s": 3112.5,
+          "e": 3362.5
+        },
+        {
+          "w": "tombol",
+          "s": 3362.5,
+          "e": 3650.0
+        },
+        {
+          "w": "tab",
+          "s": 3650.0,
+          "e": 3912.5
+        },
+        {
+          "w": "Kadaluarsa",
+          "s": 3912.5,
+          "e": 4725.0
+        },
+        {
+          "w": "Tabel",
+          "s": 5940.5,
+          "e": 6203.0
+        },
+        {
+          "w": "akan",
+          "s": 6203.0,
+          "e": 6403.0
+        },
+        {
+          "w": "menampilkan",
+          "s": 6403.0,
+          "e": 6878.0
+        },
+        {
+          "w": "nomor",
+          "s": 6878.0,
+          "e": 7115.5
+        },
+        {
+          "w": "lot",
+          "s": 7115.5,
+          "e": 7453.0
+        },
+        {
+          "w": "tanggal",
+          "s": 7728.0,
+          "e": 8053.0
+        },
+        {
+          "w": "kedaluwarsa",
+          "s": 8053.0,
+          "e": 8853.0
+        },
+        {
+          "w": "dan",
+          "s": 9115.5,
+          "e": 9340.5
+        },
+        {
+          "w": "sisa",
+          "s": 9340.5,
+          "e": 9640.5
+        },
+        {
+          "w": "stok",
+          "s": 9640.5,
+          "e": 9890.5
+        },
+        {
+          "w": "aktif",
+          "s": 9890.5,
+          "e": 10465.5
+        },
+        {
+          "w": "Selanjutnya",
+          "s": 11303.0,
+          "e": 12165.5
+        },
+        {
+          "w": "ketuk",
+          "s": 12453.0,
+          "e": 12703.0
+        },
+        {
+          "w": "tombol",
+          "s": 12703.0,
+          "e": 12978.0
+        },
+        {
+          "w": "Karantina",
+          "s": 12978.0,
+          "e": 13465.5
+        },
+        {
+          "w": "atau",
+          "s": 13465.5,
+          "e": 13690.5
+        },
+        {
+          "w": "Retur",
+          "s": 13690.5,
+          "e": 14003.0
+        },
+        {
+          "w": "pada",
+          "s": 14003.0,
+          "e": 14228.0
+        },
+        {
+          "w": "batch",
+          "s": 14228.0,
+          "e": 14515.5
+        },
+        {
+          "w": "terkait",
+          "s": 14515.5,
+          "e": 15090.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "d31efdaec44e5591cf810df4adcc1c0906a952e6b5deca042281bc1d7ea8aa42"
+    },
+    "scene_04_submit_quarantine": {
+      "text": "Pada jendela karantina, pilih alasan tindakan seperti Retur ke Distributor atau Berita Acara Pemusnahan, lalu isi keterangan nomor surat retur. Setelah itu, ketuk tombol Keluarkan dari Stok Kasir agar obat otomatis tidak dapat dijual.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_054312_2ce02f\\audio\\scene_04_submit_quarantine.wav",
+      "duration_ms": 14420.0,
+      "words": [
+        {
+          "w": "Pada",
+          "s": 112.5,
+          "e": 325.0
+        },
+        {
+          "w": "jendela",
+          "s": 325.0,
+          "e": 675.0
+        },
+        {
+          "w": "karantina",
+          "s": 675.0,
+          "e": 1387.5
+        },
+        {
+          "w": "pilih",
+          "s": 1712.5,
+          "e": 1950.0
+        },
+        {
+          "w": "alasan",
+          "s": 1950.0,
+          "e": 2262.5
+        },
+        {
+          "w": "tindakan",
+          "s": 2262.5,
+          "e": 2662.5
+        },
+        {
+          "w": "seperti",
+          "s": 2662.5,
+          "e": 2975.0
+        },
+        {
+          "w": "Retur",
+          "s": 2975.0,
+          "e": 3237.5
+        },
+        {
+          "w": "ke",
+          "s": 3237.5,
+          "e": 3325.0
+        },
+        {
+          "w": "Distributor",
+          "s": 3325.0,
+          "e": 3987.5
+        },
+        {
+          "w": "atau",
+          "s": 3987.5,
+          "e": 4187.5
+        },
+        {
+          "w": "Berita",
+          "s": 4187.5,
+          "e": 4450.0
+        },
+        {
+          "w": "Acara",
+          "s": 4450.0,
+          "e": 4687.5
+        },
+        {
+          "w": "Pemusnahan",
+          "s": 4687.5,
+          "e": 5437.5
+        },
+        {
+          "w": "lalu",
+          "s": 5725.0,
+          "e": 5937.5
+        },
+        {
+          "w": "isi",
+          "s": 5937.5,
+          "e": 6162.5
+        },
+        {
+          "w": "keterangan",
+          "s": 6162.5,
+          "e": 6562.5
+        },
+        {
+          "w": "nomor",
+          "s": 6562.5,
+          "e": 6812.5
+        },
+        {
+          "w": "surat",
+          "s": 6812.5,
+          "e": 7087.5
+        },
+        {
+          "w": "retur",
+          "s": 7087.5,
+          "e": 7575.0
+        },
+        {
+          "w": "Setelah",
+          "s": 8796.5,
+          "e": 9109.0
+        },
+        {
+          "w": "itu",
+          "s": 9109.0,
+          "e": 9584.0
+        },
+        {
+          "w": "ketuk",
+          "s": 9896.5,
+          "e": 10146.5
+        },
+        {
+          "w": "tombol",
+          "s": 10146.5,
+          "e": 10409.0
+        },
+        {
+          "w": "Keluarkan",
+          "s": 10409.0,
+          "e": 10821.5
+        },
+        {
+          "w": "dari",
+          "s": 10821.5,
+          "e": 10959.0
+        },
+        {
+          "w": "Stok",
+          "s": 10959.0,
+          "e": 11184.0
+        },
+        {
+          "w": "Kasir",
+          "s": 11184.0,
+          "e": 11521.5
+        },
+        {
+          "w": "agar",
+          "s": 11521.5,
+          "e": 11759.0
+        },
+        {
+          "w": "obat",
+          "s": 11759.0,
+          "e": 11996.5
+        },
+        {
+          "w": "otomatis",
+          "s": 11996.5,
+          "e": 12521.5
+        },
+        {
+          "w": "tidak",
+          "s": 12521.5,
+          "e": 12746.5
+        },
+        {
+          "w": "dapat",
+          "s": 12746.5,
+          "e": 12984.0
+        },
+        {
+          "w": "dijual",
+          "s": 12984.0,
+          "e": 13584.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "9e4d3fbd3aae88ac94f99c38a54ba0e4b815e7b2a739fea02c1d5bde12619f20"
+    },
+    "scene_05_inspect_critical_and_search": {
+      "text": "Selanjutnya, beralihlah ke tab Kritis tiga puluh hari untuk memantau batch yang mendekati kedaluwarsa. Kita juga dapat mencari produk secara spesifik menggunakan kolom pencarian, serta mengunduh rekap Berita Acara dalam format CSV.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_054312_2ce02f\\audio\\scene_05_inspect_critical_and_search.wav",
+      "duration_ms": 13820.0,
+      "words": [
+        {
+          "w": "Selanjutnya",
+          "s": 112.5,
+          "e": 900.0
+        },
+        {
+          "w": "beralihlah",
+          "s": 1175.0,
+          "e": 1675.0
+        },
+        {
+          "w": "ke",
+          "s": 1675.0,
+          "e": 1750.0
+        },
+        {
+          "w": "tab",
+          "s": 1750.0,
+          "e": 1912.5
+        },
+        {
+          "w": "Kritis",
+          "s": 1912.5,
+          "e": 2212.5
+        },
+        {
+          "w": "tiga",
+          "s": 2212.5,
+          "e": 2437.5
+        },
+        {
+          "w": "puluh",
+          "s": 2437.5,
+          "e": 2625.0
+        },
+        {
+          "w": "hari",
+          "s": 2625.0,
+          "e": 2900.0
+        },
+        {
+          "w": "untuk",
+          "s": 2900.0,
+          "e": 3125.0
+        },
+        {
+          "w": "memantau",
+          "s": 3125.0,
+          "e": 3475.0
+        },
+        {
+          "w": "batch",
+          "s": 3475.0,
+          "e": 3837.5
+        },
+        {
+          "w": "yang",
+          "s": 3837.5,
+          "e": 3975.0
+        },
+        {
+          "w": "mendekati",
+          "s": 3975.0,
+          "e": 4362.5
+        },
+        {
+          "w": "kedaluwarsa",
+          "s": 4362.5,
+          "e": 5175.0
+        },
+        {
+          "w": "Kita",
+          "s": 6396.5,
+          "e": 6634.0
+        },
+        {
+          "w": "juga",
+          "s": 6634.0,
+          "e": 6871.5
+        },
+        {
+          "w": "dapat",
+          "s": 6871.5,
+          "e": 7121.5
+        },
+        {
+          "w": "mencari",
+          "s": 7121.5,
+          "e": 7396.5
+        },
+        {
+          "w": "produk",
+          "s": 7396.5,
+          "e": 7696.5
+        },
+        {
+          "w": "secara",
+          "s": 7696.5,
+          "e": 7971.5
+        },
+        {
+          "w": "spesifik",
+          "s": 7971.5,
+          "e": 8471.5
+        },
+        {
+          "w": "menggunakan",
+          "s": 8471.5,
+          "e": 8946.5
+        },
+        {
+          "w": "kolom",
+          "s": 8946.5,
+          "e": 9159.0
+        },
+        {
+          "w": "pencarian",
+          "s": 9159.0,
+          "e": 9834.0
+        },
+        {
+          "w": "serta",
+          "s": 10146.5,
+          "e": 10471.5
+        },
+        {
+          "w": "mengunduh",
+          "s": 10471.5,
+          "e": 10784.0
+        },
+        {
+          "w": "rekap",
+          "s": 10784.0,
+          "e": 11034.0
+        },
+        {
+          "w": "Berita",
+          "s": 11034.0,
+          "e": 11259.0
+        },
+        {
+          "w": "Acara",
+          "s": 11259.0,
+          "e": 11646.5
+        },
+        {
+          "w": "dalam",
+          "s": 11646.5,
+          "e": 11909.0
+        },
+        {
+          "w": "format",
+          "s": 11909.0,
+          "e": 12284.0
+        },
+        {
+          "w": "CSV",
+          "s": 12284.0,
+          "e": 12971.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "7caf2c7bcbd5b897e4a93f05ce8b2ef36ee0ef03c1ea03b34112e58390f2601e"
+    },
+    "scene_06_closing": {
+      "text": "Dengan pemantauan kedaluwarsa berkala dan tindakan karantina yang cepat, apotek dapat meminimalkan kerugian finansial serta menjamin keamanan setiap pasien. Terima kasih telah mengikuti panduan ini, dan selamat bertugas.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_054312_2ce02f\\audio\\scene_06_closing.wav",
+      "duration_ms": 13312.0,
+      "words": [
+        {
+          "w": "Dengan",
+          "s": 112.5,
+          "e": 387.5
+        },
+        {
+          "w": "pemantauan",
+          "s": 387.5,
+          "e": 862.5
+        },
+        {
+          "w": "kedaluwarsa",
+          "s": 862.5,
+          "e": 1337.5
+        },
+        {
+          "w": "berkala",
+          "s": 1337.5,
+          "e": 1737.5
+        },
+        {
+          "w": "dan",
+          "s": 1737.5,
+          "e": 1925.0
+        },
+        {
+          "w": "tindakan",
+          "s": 1925.0,
+          "e": 2337.5
+        },
+        {
+          "w": "karantina",
+          "s": 2337.5,
+          "e": 2712.5
+        },
+        {
+          "w": "yang",
+          "s": 2712.5,
+          "e": 2850.0
+        },
+        {
+          "w": "cepat",
+          "s": 2850.0,
+          "e": 3337.5
+        },
+        {
+          "w": "apotek",
+          "s": 3675.0,
+          "e": 4062.5
+        },
+        {
+          "w": "dapat",
+          "s": 4062.5,
+          "e": 4337.5
+        },
+        {
+          "w": "meminimalkan",
+          "s": 4337.5,
+          "e": 4887.5
+        },
+        {
+          "w": "kerugian",
+          "s": 4887.5,
+          "e": 5250.0
+        },
+        {
+          "w": "finansial",
+          "s": 5250.0,
+          "e": 5800.0
+        },
+        {
+          "w": "serta",
+          "s": 5800.0,
+          "e": 6100.0
+        },
+        {
+          "w": "menjamin",
+          "s": 6100.0,
+          "e": 6487.5
+        },
+        {
+          "w": "keamanan",
+          "s": 6487.5,
+          "e": 6925.0
+        },
+        {
+          "w": "setiap",
+          "s": 6925.0,
+          "e": 7237.5
+        },
+        {
+          "w": "pasien",
+          "s": 7237.5,
+          "e": 7837.5
+        },
+        {
+          "w": "Terima",
+          "s": 9080.5,
+          "e": 9318.0
+        },
+        {
+          "w": "kasih",
+          "s": 9318.0,
+          "e": 9605.5
+        },
+        {
+          "w": "telah",
+          "s": 9605.5,
+          "e": 9780.5
+        },
+        {
+          "w": "mengikuti",
+          "s": 9780.5,
+          "e": 10130.5
+        },
+        {
+          "w": "panduan",
+          "s": 10130.5,
+          "e": 10455.5
+        },
+        {
+          "w": "ini",
+          "s": 10455.5,
+          "e": 10893.0
+        },
+        {
+          "w": "dan",
+          "s": 11180.5,
+          "e": 11405.5
+        },
+        {
+          "w": "selamat",
+          "s": 11405.5,
+          "e": 11768.0
+        },
+        {
+          "w": "bertugas",
+          "s": 11768.0,
+          "e": 12468.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "e69928caeb255ebdeb6958ea46224441a64e8e4f66912c0ada388e4ec0516c95"
+    }
+  }
+}

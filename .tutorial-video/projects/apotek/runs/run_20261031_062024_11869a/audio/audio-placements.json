@@ -1,0 +1,1243 @@
+{
+  "sample_rate": 48000,
+  "source": "recording\\events-tablet.json",
+  "background_music": {
+    "enabled": true,
+    "genre": "upbeat_jazz",
+    "expected_sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa",
+    "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "base_volume": 0.16,
+    "ducking_volume": 0.045,
+    "ducking_attack_ms": 200,
+    "ducking_release_ms": 500,
+    "fade_in_ms": 1200,
+    "fade_out_ms": 2500,
+    "loop": true,
+    "tempo_bpm": 80,
+    "instruments": "rhodes_piano, electric_soul_bass, soul_pocket_drums, brushed_hihat, rhodes_bell_chimes",
+    "license": "Royalty-Free Deterministic Procedural Composition (Skill app-tutorial-video)",
+    "file_rel": "resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "sha256_verified": true,
+    "sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa"
+  },
+  "bgm_acoustics": {
+    "bgm_present": true,
+    "ducked_bgm_rms_dbfs": -45.8,
+    "pause_bgm_rms_dbfs": -35.09,
+    "speech_master_rms_dbfs": -18.52,
+    "measured_voice_advantage_db": 27.28,
+    "measured_ducking_attenuation_db": 10.72,
+    "audible": false
+  },
+  "placements": [
+    {
+      "kind": "narration",
+      "at_ms": 200,
+      "dur_ms": 13048.0,
+      "ref": "scene_01_intro_login"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 14516.667,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Petugas Stok')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 16166.667,
+      "dur_ms": 45.0,
+      "ref": "button[type='submit']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 19366.667,
+      "dur_ms": 14348.0,
+      "ref": "scene_02_nav_prescriptions_overview"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 34983.333,
+      "dur_ms": 45.0,
+      "ref": "main a[href*='prescriptions']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 39983.333,
+      "dur_ms": 12044.0,
+      "ref": "scene_03_open_create_prescription"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 53300,
+      "dur_ms": 45.0,
+      "ref": "a:has-text('Buat Resep Racikan Baru')"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 56950,
+      "dur_ms": 13584.0,
+      "ref": "scene_04_fill_doctor_patient_info"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 71816.667,
+      "dur_ms": 45.0,
+      "ref": "#doctor_name"
+    },
+    {
+      "kind": "key",
+      "at_ms": 72183.333,
+      "dur_ms": 30.0,
+      "ref": "d"
+    },
+    {
+      "kind": "key",
+      "at_ms": 72333.333,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 72450,
+      "dur_ms": 30.0,
+      "ref": "."
+    },
+    {
+      "kind": "key",
+      "at_ms": 72650,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 72833.333,
+      "dur_ms": 30.0,
+      "ref": "H"
+    },
+    {
+      "kind": "key",
+      "at_ms": 72983.333,
+      "dur_ms": 30.0,
+      "ref": "."
+    },
+    {
+      "kind": "key",
+      "at_ms": 73183.333,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 73350,
+      "dur_ms": 30.0,
+      "ref": "H"
+    },
+    {
+      "kind": "key",
+      "at_ms": 73433.333,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 73550,
+      "dur_ms": 30.0,
+      "ref": "n"
+    },
+    {
+      "kind": "key",
+      "at_ms": 73633.333,
+      "dur_ms": 30.0,
+      "ref": "d"
+    },
+    {
+      "kind": "key",
+      "at_ms": 73916.667,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 74050,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 74150,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 74333.333,
+      "dur_ms": 30.0,
+      "ref": "W"
+    },
+    {
+      "kind": "key",
+      "at_ms": 74450,
+      "dur_ms": 30.0,
+      "ref": "i"
+    },
+    {
+      "kind": "key",
+      "at_ms": 74550,
+      "dur_ms": 30.0,
+      "ref": "j"
+    },
+    {
+      "kind": "key",
+      "at_ms": 74666.667,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 74800,
+      "dur_ms": 30.0,
+      "ref": "y"
+    },
+    {
+      "kind": "key",
+      "at_ms": 74900,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 75033.333,
+      "dur_ms": 30.0,
+      "ref": ","
+    },
+    {
+      "kind": "key",
+      "at_ms": 75183.333,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 75383.333,
+      "dur_ms": 30.0,
+      "ref": "S"
+    },
+    {
+      "kind": "key",
+      "at_ms": 75666.667,
+      "dur_ms": 30.0,
+      "ref": "p"
+    },
+    {
+      "kind": "key",
+      "at_ms": 75816.667,
+      "dur_ms": 30.0,
+      "ref": "."
+    },
+    {
+      "kind": "key",
+      "at_ms": 75950,
+      "dur_ms": 30.0,
+      "ref": "A"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 77050,
+      "dur_ms": 45.0,
+      "ref": "#doctor_sip"
+    },
+    {
+      "kind": "key",
+      "at_ms": 77416.667,
+      "dur_ms": 30.0,
+      "ref": "S"
+    },
+    {
+      "kind": "key",
+      "at_ms": 77533.333,
+      "dur_ms": 30.0,
+      "ref": "I"
+    },
+    {
+      "kind": "key",
+      "at_ms": 77633.333,
+      "dur_ms": 30.0,
+      "ref": "P"
+    },
+    {
+      "kind": "key",
+      "at_ms": 77783.333,
+      "dur_ms": 30.0,
+      "ref": ":"
+    },
+    {
+      "kind": "key",
+      "at_ms": 77866.667,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 78050,
+      "dur_ms": 30.0,
+      "ref": "4"
+    },
+    {
+      "kind": "key",
+      "at_ms": 78133.333,
+      "dur_ms": 30.0,
+      "ref": "4"
+    },
+    {
+      "kind": "key",
+      "at_ms": 78233.333,
+      "dur_ms": 30.0,
+      "ref": "6"
+    },
+    {
+      "kind": "key",
+      "at_ms": 78333.333,
+      "dur_ms": 30.0,
+      "ref": "/"
+    },
+    {
+      "kind": "key",
+      "at_ms": 78433.333,
+      "dur_ms": 30.0,
+      "ref": "0"
+    },
+    {
+      "kind": "key",
+      "at_ms": 78516.667,
+      "dur_ms": 30.0,
+      "ref": "8"
+    },
+    {
+      "kind": "key",
+      "at_ms": 78783.333,
+      "dur_ms": 30.0,
+      "ref": "2"
+    },
+    {
+      "kind": "key",
+      "at_ms": 78866.667,
+      "dur_ms": 30.0,
+      "ref": "/"
+    },
+    {
+      "kind": "key",
+      "at_ms": 79016.667,
+      "dur_ms": 30.0,
+      "ref": "D"
+    },
+    {
+      "kind": "key",
+      "at_ms": 79150,
+      "dur_ms": 30.0,
+      "ref": "I"
+    },
+    {
+      "kind": "key",
+      "at_ms": 79250,
+      "dur_ms": 30.0,
+      "ref": "S"
+    },
+    {
+      "kind": "key",
+      "at_ms": 79383.333,
+      "dur_ms": 30.0,
+      "ref": "K"
+    },
+    {
+      "kind": "key",
+      "at_ms": 79483.333,
+      "dur_ms": 30.0,
+      "ref": "E"
+    },
+    {
+      "kind": "key",
+      "at_ms": 79616.667,
+      "dur_ms": 30.0,
+      "ref": "S"
+    },
+    {
+      "kind": "key",
+      "at_ms": 79700,
+      "dur_ms": 30.0,
+      "ref": "/"
+    },
+    {
+      "kind": "key",
+      "at_ms": 79833.333,
+      "dur_ms": 30.0,
+      "ref": "2"
+    },
+    {
+      "kind": "key",
+      "at_ms": 79966.667,
+      "dur_ms": 30.0,
+      "ref": "0"
+    },
+    {
+      "kind": "key",
+      "at_ms": 80250,
+      "dur_ms": 30.0,
+      "ref": "2"
+    },
+    {
+      "kind": "key",
+      "at_ms": 80366.667,
+      "dur_ms": 30.0,
+      "ref": "6"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 81466.667,
+      "dur_ms": 45.0,
+      "ref": "#patient_name"
+    },
+    {
+      "kind": "key",
+      "at_ms": 81833.333,
+      "dur_ms": 30.0,
+      "ref": "A"
+    },
+    {
+      "kind": "key",
+      "at_ms": 81916.667,
+      "dur_ms": 30.0,
+      "ref": "n"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82166.667,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82266.667,
+      "dur_ms": 30.0,
+      "ref": "n"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82516.667,
+      "dur_ms": 30.0,
+      "ref": "d"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82766.667,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82916.667,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 83066.667,
+      "dur_ms": 30.0,
+      "ref": "F"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83150,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83266.667,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83383.333,
+      "dur_ms": 30.0,
+      "ref": "h"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83500,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83600,
+      "dur_ms": 30.0,
+      "ref": "n"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83750,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 83933.333,
+      "dur_ms": 30.0,
+      "ref": "M"
+    },
+    {
+      "kind": "key",
+      "at_ms": 84083.333,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 84183.333,
+      "dur_ms": 30.0,
+      "ref": "l"
+    },
+    {
+      "kind": "key",
+      "at_ms": 84266.667,
+      "dur_ms": 30.0,
+      "ref": "i"
+    },
+    {
+      "kind": "key",
+      "at_ms": 84383.333,
+      "dur_ms": 30.0,
+      "ref": "k"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 85633.333,
+      "dur_ms": 45.0,
+      "ref": "#patient_age"
+    },
+    {
+      "kind": "key",
+      "at_ms": 86000,
+      "dur_ms": 30.0,
+      "ref": "6"
+    },
+    {
+      "kind": "key",
+      "at_ms": 86100,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 86283.333,
+      "dur_ms": 30.0,
+      "ref": "T"
+    },
+    {
+      "kind": "key",
+      "at_ms": 86416.667,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 86566.667,
+      "dur_ms": 30.0,
+      "ref": "h"
+    },
+    {
+      "kind": "key",
+      "at_ms": 86833.333,
+      "dur_ms": 30.0,
+      "ref": "u"
+    },
+    {
+      "kind": "key",
+      "at_ms": 87100,
+      "dur_ms": 30.0,
+      "ref": "n"
+    },
+    {
+      "kind": "key",
+      "at_ms": 87200,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 87383.333,
+      "dur_ms": 30.0,
+      "ref": "("
+    },
+    {
+      "kind": "key",
+      "at_ms": 87500,
+      "dur_ms": 30.0,
+      "ref": "2"
+    },
+    {
+      "kind": "key",
+      "at_ms": 87616.667,
+      "dur_ms": 30.0,
+      "ref": "0"
+    },
+    {
+      "kind": "key",
+      "at_ms": 87766.667,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 87966.667,
+      "dur_ms": 30.0,
+      "ref": "k"
+    },
+    {
+      "kind": "key",
+      "at_ms": 88066.667,
+      "dur_ms": 30.0,
+      "ref": "g"
+    },
+    {
+      "kind": "key",
+      "at_ms": 88166.667,
+      "dur_ms": 30.0,
+      "ref": ")"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 89250,
+      "dur_ms": 45.0,
+      "ref": "#patient_phone"
+    },
+    {
+      "kind": "key",
+      "at_ms": 89616.667,
+      "dur_ms": 30.0,
+      "ref": "0"
+    },
+    {
+      "kind": "key",
+      "at_ms": 89733.333,
+      "dur_ms": 30.0,
+      "ref": "8"
+    },
+    {
+      "kind": "key",
+      "at_ms": 89833.333,
+      "dur_ms": 30.0,
+      "ref": "1"
+    },
+    {
+      "kind": "key",
+      "at_ms": 89966.667,
+      "dur_ms": 30.0,
+      "ref": "2"
+    },
+    {
+      "kind": "key",
+      "at_ms": 90083.333,
+      "dur_ms": 30.0,
+      "ref": "9"
+    },
+    {
+      "kind": "key",
+      "at_ms": 90233.333,
+      "dur_ms": 30.0,
+      "ref": "8"
+    },
+    {
+      "kind": "key",
+      "at_ms": 90366.667,
+      "dur_ms": 30.0,
+      "ref": "7"
+    },
+    {
+      "kind": "key",
+      "at_ms": 90483.333,
+      "dur_ms": 30.0,
+      "ref": "6"
+    },
+    {
+      "kind": "key",
+      "at_ms": 90633.333,
+      "dur_ms": 30.0,
+      "ref": "5"
+    },
+    {
+      "kind": "key",
+      "at_ms": 90733.333,
+      "dur_ms": 30.0,
+      "ref": "4"
+    },
+    {
+      "kind": "key",
+      "at_ms": 90866.667,
+      "dur_ms": 30.0,
+      "ref": "3"
+    },
+    {
+      "kind": "key",
+      "at_ms": 90950,
+      "dur_ms": 30.0,
+      "ref": "2"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 93050,
+      "dur_ms": 16800.0,
+      "ref": "scene_05_compose_formula_and_ingredients"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 111116.667,
+      "dur_ms": 45.0,
+      "ref": "#racikan_name_0"
+    },
+    {
+      "kind": "key",
+      "at_ms": 111483.333,
+      "dur_ms": 30.0,
+      "ref": "P"
+    },
+    {
+      "kind": "key",
+      "at_ms": 111583.333,
+      "dur_ms": 30.0,
+      "ref": "u"
+    },
+    {
+      "kind": "key",
+      "at_ms": 111666.667,
+      "dur_ms": 30.0,
+      "ref": "y"
+    },
+    {
+      "kind": "key",
+      "at_ms": 111816.667,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 112050,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 112200,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 112383.333,
+      "dur_ms": 30.0,
+      "ref": "D"
+    },
+    {
+      "kind": "key",
+      "at_ms": 112533.333,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 112633.333,
+      "dur_ms": 30.0,
+      "ref": "m"
+    },
+    {
+      "kind": "key",
+      "at_ms": 112750,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 112866.667,
+      "dur_ms": 30.0,
+      "ref": "m"
+    },
+    {
+      "kind": "key",
+      "at_ms": 112983.333,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 113133.333,
+      "dur_ms": 30.0,
+      "ref": "&"
+    },
+    {
+      "kind": "key",
+      "at_ms": 113233.333,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 113450,
+      "dur_ms": 30.0,
+      "ref": "F"
+    },
+    {
+      "kind": "key",
+      "at_ms": 113550,
+      "dur_ms": 30.0,
+      "ref": "l"
+    },
+    {
+      "kind": "key",
+      "at_ms": 113683.333,
+      "dur_ms": 30.0,
+      "ref": "u"
+    },
+    {
+      "kind": "key",
+      "at_ms": 113766.667,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 113916.667,
+      "dur_ms": 30.0,
+      "ref": "A"
+    },
+    {
+      "kind": "key",
+      "at_ms": 114166.667,
+      "dur_ms": 30.0,
+      "ref": "n"
+    },
+    {
+      "kind": "key",
+      "at_ms": 114316.667,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 114416.667,
+      "dur_ms": 30.0,
+      "ref": "k"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 115516.667,
+      "dur_ms": 45.0,
+      "ref": "#racikan_signa_0"
+    },
+    {
+      "kind": "key",
+      "at_ms": 115883.333,
+      "dur_ms": 30.0,
+      "ref": "3"
+    },
+    {
+      "kind": "key",
+      "at_ms": 116000,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 116200,
+      "dur_ms": 30.0,
+      "ref": "x"
+    },
+    {
+      "kind": "key",
+      "at_ms": 116333.333,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 116483.333,
+      "dur_ms": 30.0,
+      "ref": "1"
+    },
+    {
+      "kind": "key",
+      "at_ms": 116583.333,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 116783.333,
+      "dur_ms": 30.0,
+      "ref": "b"
+    },
+    {
+      "kind": "key",
+      "at_ms": 116883.333,
+      "dur_ms": 30.0,
+      "ref": "u"
+    },
+    {
+      "kind": "key",
+      "at_ms": 117000,
+      "dur_ms": 30.0,
+      "ref": "n"
+    },
+    {
+      "kind": "key",
+      "at_ms": 117100,
+      "dur_ms": 30.0,
+      "ref": "g"
+    },
+    {
+      "kind": "key",
+      "at_ms": 117200,
+      "dur_ms": 30.0,
+      "ref": "k"
+    },
+    {
+      "kind": "key",
+      "at_ms": 117333.333,
+      "dur_ms": 30.0,
+      "ref": "u"
+    },
+    {
+      "kind": "key",
+      "at_ms": 117416.667,
+      "dur_ms": 30.0,
+      "ref": "s"
+    },
+    {
+      "kind": "key",
+      "at_ms": 117516.667,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 117683.333,
+      "dur_ms": 30.0,
+      "ref": "s"
+    },
+    {
+      "kind": "key",
+      "at_ms": 117833.333,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 117950,
+      "dur_ms": 30.0,
+      "ref": "h"
+    },
+    {
+      "kind": "key",
+      "at_ms": 118216.667,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 118366.667,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 118483.333,
+      "dur_ms": 30.0,
+      "ref": "i"
+    },
+    {
+      "kind": "key",
+      "at_ms": 118750,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 119050,
+      "dur_ms": 30.0,
+      "ref": "s"
+    },
+    {
+      "kind": "key",
+      "at_ms": 119183.333,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 119300,
+      "dur_ms": 30.0,
+      "ref": "s"
+    },
+    {
+      "kind": "key",
+      "at_ms": 119533.333,
+      "dur_ms": 30.0,
+      "ref": "u"
+    },
+    {
+      "kind": "key",
+      "at_ms": 119683.333,
+      "dur_ms": 30.0,
+      "ref": "d"
+    },
+    {
+      "kind": "key",
+      "at_ms": 119816.667,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 119916.667,
+      "dur_ms": 30.0,
+      "ref": "h"
+    },
+    {
+      "kind": "key",
+      "at_ms": 120066.667,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 120383.333,
+      "dur_ms": 30.0,
+      "ref": "m"
+    },
+    {
+      "kind": "key",
+      "at_ms": 120533.333,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 120666.667,
+      "dur_ms": 30.0,
+      "ref": "k"
+    },
+    {
+      "kind": "key",
+      "at_ms": 120783.333,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 120900,
+      "dur_ms": 30.0,
+      "ref": "n"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 121966.667,
+      "dur_ms": 45.0,
+      "ref": "#med_dosage_0_0"
+    },
+    {
+      "kind": "key",
+      "at_ms": 122333.333,
+      "dur_ms": 30.0,
+      "ref": "1"
+    },
+    {
+      "kind": "key",
+      "at_ms": 122466.667,
+      "dur_ms": 30.0,
+      "ref": "/"
+    },
+    {
+      "kind": "key",
+      "at_ms": 122616.667,
+      "dur_ms": 30.0,
+      "ref": "2"
+    },
+    {
+      "kind": "key",
+      "at_ms": 122716.667,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 122883.333,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "key",
+      "at_ms": 123000,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 123283.333,
+      "dur_ms": 30.0,
+      "ref": "b"
+    },
+    {
+      "kind": "key",
+      "at_ms": 123433.333,
+      "dur_ms": 30.0,
+      "ref": "l"
+    },
+    {
+      "kind": "key",
+      "at_ms": 123583.333,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 123733.333,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 124800,
+      "dur_ms": 45.0,
+      "ref": "#btn_add_ingredient_0"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 126800,
+      "dur_ms": 45.0,
+      "ref": "#med_select_0_1"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 128733.333,
+      "dur_ms": 45.0,
+      "ref": "option:4"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 130383.333,
+      "dur_ms": 45.0,
+      "ref": "#med_dosage_0_1"
+    },
+    {
+      "kind": "key",
+      "at_ms": 130750,
+      "dur_ms": 30.0,
+      "ref": "1"
+    },
+    {
+      "kind": "key",
+      "at_ms": 130833.333,
+      "dur_ms": 30.0,
+      "ref": "/"
+    },
+    {
+      "kind": "key",
+      "at_ms": 130983.333,
+      "dur_ms": 30.0,
+      "ref": "2"
+    },
+    {
+      "kind": "key",
+      "at_ms": 131116.667,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 131283.333,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "key",
+      "at_ms": 131433.333,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 131566.667,
+      "dur_ms": 30.0,
+      "ref": "b"
+    },
+    {
+      "kind": "key",
+      "at_ms": 131683.333,
+      "dur_ms": 30.0,
+      "ref": "l"
+    },
+    {
+      "kind": "key",
+      "at_ms": 131816.667,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 131916.667,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 133000,
+      "dur_ms": 45.0,
+      "ref": "#med_qty_0_1"
+    },
+    {
+      "kind": "key",
+      "at_ms": 133366.667,
+      "dur_ms": 30.0,
+      "ref": "5"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 136483.333,
+      "dur_ms": 9624.0,
+      "ref": "scene_06_submit_and_view_details"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 147316.667,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Simpan & Proses Resep')"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 151966.667,
+      "dur_ms": 15764.0,
+      "ref": "scene_07_mark_processed_and_print_etiket"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 169000,
+      "dur_ms": 45.0,
+      "ref": "#btn_mark_processed"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 171733.333,
+      "dur_ms": 45.0,
+      "ref": "#btn_print_etiket"
+    },
+    {
+      "kind": "background_music",
+      "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+      "base_volume": 0.16,
+      "ducking_volume": 0.045,
+      "at_ms": 0.0,
+      "dur_ms": 177383.3,
+      "ref": "bgm"
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-10-30T00:35:49.022034",
+  "total_features": 15,
+  "tutorial_coverage": 0,
+  "features": [
+    {
+      "feature_id": "flow_dashboard",
+      "name": "Dashboard Utama & Ringkasan",
+      "target_users": [
+        "user"
+      ],
+      "routes": [
+        "/dashboard"
+      ],
+      "controllers": [
+        "app/Http/Controllers/DashboardController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Dashboard.jsx"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "de4d2c6c7bec2505",
+        "ui_fingerprint": "ace94ea6ed0beb10",
+        "workflow_fingerprint": "2c49b4289a7b859a",
+        "feature_fingerprint": "3f21de8d7bc0c609"
+      }
+    },
+    {
+      "feature_id": "flow_profile",
+      "name": "Pengaturan Profil Akun Pengguna",
+      "target_users": [
+        "user"
+      ],
+      "routes": [
+        "/profile"
+      ],
+      "controllers": [
+        "app/Http/Controllers/ProfileController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Profile"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "bad9a0618d2c962c",
+        "ui_fingerprint": "67594e13d6da206b",
+        "workflow_fingerprint": "38726e41cce1cd2a",
+        "feature_fingerprint": "09515eceff198535"
+      }
+    },
+    {
+      "feature_id": "flow_users",
+      "name": "Manajemen Pengguna & Hak Akses Peran",
+      "target_users": [
+        "admin"
+      ],
+      "routes": [
+        "/users"
+      ],
+      "controllers": [
+        "app/Http/Controllers/UserController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Users"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "10b59ca19ecaa3c2",
+        "ui_fingerprint": "39cd00f3a3b0644a",
+        "workflow_fingerprint": "ef1d78a3cb270a78",
+        "feature_fingerprint": "529491f622a7b25c"
+      }
+    },
+    {
+      "feature_id": "flow_settings_pharmacy",
+      "name": "Pengaturan Profil & Identitas Instansi",
+      "target_users": [
+        "admin"
+      ],
+      "routes": [
+        "/settings/pharmacy"
+      ],
+      "controllers": [
+        "app/Http/Controllers/PharmacyProfileController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Settings"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "56fe7625bb7a1eb7",
+        "ui_fingerprint": "9ccde4b7270486e4",
+        "workflow_fingerprint": "fdcd5a268719df8d",
+        "feature_fingerprint": "5764d5b3291537df"
+      }
+    },
+    {
+      "feature_id": "flow_categories",
+      "name": "Manajemen Kategori Obat & Produk",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "routes": [
+        "/categories"
+      ],
+      "controllers": [
+        "app/Http/Controllers/CategoryController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Categories"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "ddfdbb005ef05116",
+        "ui_fingerprint": "6001391c16087750",
+        "workflow_fingerprint": "e2e5acbd039580f5",
+        "feature_fingerprint": "db1653a17604cd1c"
+      }
+    },
+    {
+      "feature_id": "flow_medicines",
+      "name": "Manajemen Katalog Obat & Stok",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "routes": [
+        "/medicines"
+      ],
+      "controllers": [
+        "app/Http/Controllers/MedicineController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Medicines"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "3c8a521d43f2ce35",
+        "ui_fingerprint": "d872b68aee1a0bff",
+        "workflow_fingerprint": "60884256abdfb834",
+        "feature_fingerprint": "3e2c6d772b9c43d4"
+      }
+    },
+    {
+      "feature_id": "flow_medicines_adjustments_history",
+      "name": "Riwayat Penyesuaian Stok (Stock Opname)",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "routes": [
+        "/medicines/adjustments/history"
+      ],
+      "controllers": [
+        "app/Http/Controllers/MedicineController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Medicines"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "56fe7625bb7a1eb7",
+        "ui_fingerprint": "d872b68aee1a0bff",
+        "workflow_fingerprint": "60884256abdfb834",
+        "feature_fingerprint": "b435aa18def3abf3"
+      }
+    },
+    {
+      "feature_id": "flow_expiries",
+      "name": "Monitoring & Karantina Obat Kadaluarsa (FEFO)",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "routes": [
+        "/expiries"
+      ],
+      "controllers": [
+        "app/Http/Controllers/ExpiryController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Expiries"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "afe2cca5c437549f",
+        "ui_fingerprint": "2e585c1f36c5fd6f",
+        "workflow_fingerprint": "f35e52ed2bead3a2",
+        "feature_fingerprint": "71268bd49244feca"
+      }
+    },
+    {
+      "feature_id": "flow_prescriptions",
+      "name": "Pelayanan Resep Dokter & Obat Racikan",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "routes": [
+        "/prescriptions"
+      ],
+      "controllers": [
+        "app/Http/Controllers/PrescriptionController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Prescriptions"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "4a81aa2b1eb7397f",
+        "ui_fingerprint": "ceb33183a4a53f4c",
+        "workflow_fingerprint": "af23bd8d75d68b42",
+        "feature_fingerprint": "e80165050a31f91f"
+      }
+    },
+    {
+      "feature_id": "flow_prescriptions_create",
+      "name": "Input Resep Dokter & Kalkulasi Racikan Baru",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "routes": [
+        "/prescriptions/create"
+      ],
+      "controllers": [
+        "app/Http/Controllers/PrescriptionController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Prescriptions"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "56fe7625bb7a1eb7",
+        "ui_fingerprint": "ceb33183a4a53f4c",
+        "workflow_fingerprint": "af23bd8d75d68b42",
+        "feature_fingerprint": "caa83f7b5f0d511a"
+      }
+    },
+    {
+      "feature_id": "flow_reports",
+      "name": "Laporan Penjualan & Rekapitulasi Operasional",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "routes": [
+        "/reports"
+      ],
+      "controllers": [
+        "app/Http/Controllers/ReportController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Reports",
+        "resources/views/reports"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "f19468972b25e3d0",
+        "ui_fingerprint": "d193c7ac9cb7b540",
+        "workflow_fingerprint": "aee90b31e01ab9a7",
+        "feature_fingerprint": "d72b96346cefa662"
+      }
+    },
+    {
+      "feature_id": "flow_reports_profit_loss",
+      "name": "Laporan Laba Rugi (Income Statement)",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "routes": [
+        "/reports/profit-loss"
+      ],
+      "controllers": [
+        "app/Http/Controllers/ProfitLossController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Reports",
+        "resources/views/reports"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "56fe7625bb7a1eb7",
+        "ui_fingerprint": "d193c7ac9cb7b540",
+        "workflow_fingerprint": "aee90b31e01ab9a7",
+        "feature_fingerprint": "ab081b87180bc370"
+      }
+    },
+    {
+      "feature_id": "flow_finance",
+      "name": "Manajemen Keuangan & Arus Kas",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "routes": [
+        "/finance"
+      ],
+      "controllers": [
+        "app/Http/Controllers/FinanceController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Finance"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "5589cddc2edfed41",
+        "ui_fingerprint": "e26439c5455a2327",
+        "workflow_fingerprint": "c911475c85ac48da",
+        "feature_fingerprint": "51562b663ddacc9c"
+      }
+    },
+    {
+      "feature_id": "flow_pos",
+      "name": "Kasir (POS) & Transaksi Penjualan",
+      "target_users": [
+        "admin",
+        "kasir"
+      ],
+      "routes": [
+        "/pos"
+      ],
+      "controllers": [
+        "app/Http/Controllers/PosController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Pos"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "2609ceb239d81584",
+        "ui_fingerprint": "80c4d5e1b99d02e6",
+        "workflow_fingerprint": "95dbd68e1230c7fc",
+        "feature_fingerprint": "81c5bcbcf6f54016"
+      }
+    },
+    {
+      "feature_id": "flow_pos_history",
+      "name": "Riwayat Transaksi & Struk Penjualan",
+      "target_users": [
+        "admin",
+        "kasir"
+      ],
+      "routes": [
+        "/pos/history"
+      ],
+      "controllers": [
+        "app/Http/Controllers/PosController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Pos"
+      ],
+      "status": "active",
+      "tutorial_exists": false,
+      "tutorial_id": null,
+      "fingerprints": {
+        "route_fingerprint": "56fe7625bb7a1eb7",
+        "ui_fingerprint": "80c4d5e1b99d02e6",
+        "workflow_fingerprint": "95dbd68e1230c7fc",
+        "feature_fingerprint": "54811bd5a7f8fc0f"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1071 @@
+{
+  "fps": 60,
+  "frame_ms": 16.666666666666668,
+  "dsf": 1.5,
+  "viewport": [
+    800,
+    1280
+  ],
+  "output": [
+    1200,
+    1920
+  ],
+  "mode": "tablet",
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login_and_navigate",
+      "start_ms": 0,
+      "narration_start_ms": 200,
+      "narration_end_ms": 17496,
+      "action_start_ms": 17800,
+      "action_end_ms": 24933.333,
+      "end_ms": 25833.333
+    },
+    {
+      "scene_id": "scene_02_overview_financial_summary_cards",
+      "start_ms": 25833.333,
+      "narration_start_ms": 26033.333,
+      "narration_end_ms": 42411.333,
+      "action_start_ms": 42716.667,
+      "action_end_ms": 51066.667,
+      "end_ms": 51966.667
+    },
+    {
+      "scene_id": "scene_03_comprehensive_income_statement",
+      "start_ms": 51966.667,
+      "narration_start_ms": 52166.667,
+      "narration_end_ms": 69312.667,
+      "action_start_ms": 69616.667,
+      "action_end_ms": 77316.667,
+      "end_ms": 78216.667
+    },
+    {
+      "scene_id": "scene_04_top_profit_drivers_and_categories",
+      "start_ms": 78216.667,
+      "narration_start_ms": 78416.667,
+      "narration_end_ms": 94554.667,
+      "action_start_ms": 94866.667,
+      "action_end_ms": 103483.333,
+      "end_ms": 104383.333
+    },
+    {
+      "scene_id": "scene_05_filter_period_selection",
+      "start_ms": 104383.333,
+      "narration_start_ms": 104583.333,
+      "narration_end_ms": 117955.333,
+      "action_start_ms": 118266.667,
+      "action_end_ms": 130316.667,
+      "end_ms": 131216.667
+    },
+    {
+      "scene_id": "scene_06_export_pdf_and_excel",
+      "start_ms": 131216.667,
+      "narration_start_ms": 131416.667,
+      "narration_end_ms": 147170.667,
+      "action_start_ms": 147483.333,
+      "action_end_ms": 152550,
+      "end_ms": 153750
+    }
+  ],
+  "events": [
+    {
+      "type": "scene_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login_and_navigate",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_01_intro_login_and_navigate.wav",
+      "duration_ms": 17296,
+      "at_ms": 200
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 17500,
+      "frame": 1050,
+      "scene_id": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 17800,
+      "frame": 1068,
+      "scene_id": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 17800,
+      "frame": 1068,
+      "from": [
+        894.99609375,
+        965.625
+      ],
+      "to": [
+        843.99609375,
+        821.625
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 18683.333,
+      "frame": 1121,
+      "at": [
+        843.99609375,
+        821.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 18766.667,
+      "frame": 1126,
+      "at": [
+        843.99609375,
+        821.625
+      ],
+      "label": "button:has-text('Admin Apotek')",
+      "bbox": [
+        727.9921875,
+        781.125,
+        232.0078125,
+        81
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 19250,
+      "frame": 1155,
+      "from": [
+        843.99609375,
+        821.625
+      ],
+      "to": [
+        600,
+        1232.625
+      ],
+      "dist_px": 478,
+      "move_ms": 932.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 20366.667,
+      "frame": 1222,
+      "at": [
+        600,
+        1232.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 20450,
+      "frame": 1227,
+      "at": [
+        600,
+        1232.625
+      ],
+      "label": "button[type='submit']",
+      "bbox": [
+        217.5,
+        1199.625,
+        765,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 20583.333,
+      "frame": 1235,
+      "selector": "text=Budi Santoso (Admin)",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 21833.333,
+      "frame": 1310,
+      "from": [
+        600,
+        1232.625
+      ],
+      "to": [
+        169.125,
+        1051.5
+      ],
+      "dist_px": 467.4,
+      "move_ms": 927.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 22950,
+      "frame": 1377,
+      "at": [
+        169.125,
+        1051.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 23033.333,
+      "frame": 1382,
+      "at": [
+        169.125,
+        1051.5
+      ],
+      "label": "main a[href*='profit-loss']",
+      "bbox": [
+        36,
+        956.625,
+        266.25,
+        189.75
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 23166.667,
+      "frame": 1390,
+      "selector": "text=Laporan Laba Rugi Apotek",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 24933.333,
+      "frame": 1496,
+      "scene_id": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 25833.333,
+      "frame": 1550,
+      "scene_id": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 25833.333,
+      "frame": 1550,
+      "scene_id": "scene_02_overview_financial_summary_cards"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 25833.333,
+      "frame": 1550,
+      "scene_id": "scene_02_overview_financial_summary_cards",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_02_overview_financial_summary_cards.wav",
+      "duration_ms": 16378,
+      "at_ms": 26033.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 42416.667,
+      "frame": 2545,
+      "scene_id": "scene_02_overview_financial_summary_cards"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 42716.667,
+      "frame": 2563,
+      "scene_id": "scene_02_overview_financial_summary_cards"
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 42716.667,
+      "frame": 2563,
+      "selector": "text=Pendapatan Penjualan Bersih",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 43266.667,
+      "frame": 2596,
+      "from": [
+        277.39453125,
+        837.75
+      ],
+      "to": [
+        226.39453125,
+        693.75
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 44150,
+      "frame": 2649,
+      "at": [
+        226.39453125,
+        693.75
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 44850,
+      "frame": 2691,
+      "from": [
+        226.39453125,
+        693.75
+      ],
+      "to": [
+        778.96875,
+        693.75
+      ],
+      "dist_px": 552.6,
+      "move_ms": 965.1,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 46000,
+      "frame": 2760,
+      "at": [
+        778.96875,
+        693.75
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 46700,
+      "frame": 2802,
+      "from": [
+        778.96875,
+        693.75
+      ],
+      "to": [
+        205.6171875,
+        907.5
+      ],
+      "dist_px": 611.9,
+      "move_ms": 988,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 47883.333,
+      "frame": 2873,
+      "at": [
+        205.6171875,
+        907.5
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 48583.333,
+      "frame": 2915,
+      "from": [
+        205.6171875,
+        907.5
+      ],
+      "to": [
+        773.82421875,
+        907.5
+      ],
+      "dist_px": 568.2,
+      "move_ms": 971.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 49750,
+      "frame": 2985,
+      "at": [
+        773.82421875,
+        907.5
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 51066.667,
+      "frame": 3064,
+      "scene_id": "scene_02_overview_financial_summary_cards"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 51966.667,
+      "frame": 3118,
+      "scene_id": "scene_02_overview_financial_summary_cards"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 51966.667,
+      "frame": 3118,
+      "scene_id": "scene_03_comprehensive_income_statement"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 51966.667,
+      "frame": 3118,
+      "scene_id": "scene_03_comprehensive_income_statement",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_03_comprehensive_income_statement.wav",
+      "duration_ms": 17146,
+      "at_ms": 52166.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 69316.667,
+      "frame": 4159,
+      "scene_id": "scene_03_comprehensive_income_statement"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 69616.667,
+      "frame": 4177,
+      "scene_id": "scene_03_comprehensive_income_statement"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 69616.667,
+      "frame": 4177,
+      "from": [
+        651,
+        1354.875
+      ],
+      "to": [
+        600,
+        1210.875
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 70500,
+      "frame": 4230,
+      "at": [
+        600,
+        1210.875
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 71200,
+      "frame": 4272,
+      "from": [
+        600,
+        1210.875
+      ],
+      "to": [
+        600,
+        1414.5
+      ],
+      "dist_px": 203.6,
+      "move_ms": 751.2,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 72150,
+      "frame": 4329,
+      "at": [
+        600,
+        1414.5
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 72850,
+      "frame": 4371,
+      "from": [
+        600,
+        1414.5
+      ],
+      "to": [
+        205.6171875,
+        907.5
+      ],
+      "dist_px": 642.3,
+      "move_ms": 998.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 74033.333,
+      "frame": 4442,
+      "at": [
+        205.6171875,
+        907.5
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 74733.333,
+      "frame": 4484,
+      "from": [
+        205.6171875,
+        907.5
+      ],
+      "to": [
+        773.82421875,
+        907.5
+      ],
+      "dist_px": 568.2,
+      "move_ms": 971.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 75900,
+      "frame": 4554,
+      "at": [
+        773.82421875,
+        907.5
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 77316.667,
+      "frame": 4639,
+      "scene_id": "scene_03_comprehensive_income_statement"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 78216.667,
+      "frame": 4693,
+      "scene_id": "scene_03_comprehensive_income_statement"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 78216.667,
+      "frame": 4693,
+      "scene_id": "scene_04_top_profit_drivers_and_categories"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 78216.667,
+      "frame": 4693,
+      "scene_id": "scene_04_top_profit_drivers_and_categories",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_04_top_profit_drivers_and_categories.wav",
+      "duration_ms": 16138,
+      "at_ms": 78416.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 94566.667,
+      "frame": 5674,
+      "scene_id": "scene_04_top_profit_drivers_and_categories"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 94866.667,
+      "frame": 5692,
+      "scene_id": "scene_04_top_profit_drivers_and_categories"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 94866.667,
+      "frame": 5692,
+      "from": [
+        361.48828125,
+        1875
+      ],
+      "to": [
+        310.48828125,
+        1852.5
+      ],
+      "dist_px": 55.7,
+      "move_ms": 522.7,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 95583.333,
+      "frame": 5735,
+      "at": [
+        310.48828125,
+        1852.5
+      ]
+    },
+    {
+      "type": "scroll_start",
+      "vt_ms": 96283.333,
+      "frame": 5777,
+      "from_y": 0,
+      "to_y": 751.4,
+      "dur_ms": 1136.3
+    },
+    {
+      "type": "scroll_end",
+      "vt_ms": 97850,
+      "frame": 5871,
+      "y": 751
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 97850,
+      "frame": 5871,
+      "from": [
+        332.3671875,
+        951
+      ],
+      "to": [
+        281.3671875,
+        807
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 98733.333,
+      "frame": 5924,
+      "at": [
+        281.3671875,
+        807
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 99433.333,
+      "frame": 5966,
+      "from": [
+        281.3671875,
+        807
+      ],
+      "to": [
+        266.70703125,
+        912.75
+      ],
+      "dist_px": 106.8,
+      "move_ms": 627.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 100250,
+      "frame": 6015,
+      "at": [
+        266.70703125,
+        912.75
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 100950,
+      "frame": 6057,
+      "from": [
+        266.70703125,
+        912.75
+      ],
+      "to": [
+        317.3203125,
+        1385.25
+      ],
+      "dist_px": 475.2,
+      "move_ms": 931.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 102066.667,
+      "frame": 6124,
+      "at": [
+        317.3203125,
+        1385.25
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 103483.333,
+      "frame": 6209,
+      "scene_id": "scene_04_top_profit_drivers_and_categories"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 104383.333,
+      "frame": 6263,
+      "scene_id": "scene_04_top_profit_drivers_and_categories"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 104383.333,
+      "frame": 6263,
+      "scene_id": "scene_05_filter_period_selection"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 104383.333,
+      "frame": 6263,
+      "scene_id": "scene_05_filter_period_selection",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_05_filter_period_selection.wav",
+      "duration_ms": 13372,
+      "at_ms": 104583.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 117966.667,
+      "frame": 7078,
+      "scene_id": "scene_05_filter_period_selection"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 118266.667,
+      "frame": 7096,
+      "scene_id": "scene_05_filter_period_selection"
+    },
+    {
+      "type": "scroll_start",
+      "vt_ms": 118266.667,
+      "frame": 7096,
+      "from_y": 751,
+      "to_y": 0,
+      "dur_ms": 1135.9
+    },
+    {
+      "type": "scroll_end",
+      "vt_ms": 119983.333,
+      "frame": 7199,
+      "y": 0
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 119983.333,
+      "frame": 7199,
+      "from": [
+        958.25390625,
+        582
+      ],
+      "to": [
+        907.25390625,
+        438
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 120866.667,
+      "frame": 7252,
+      "at": [
+        907.25390625,
+        438
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 120950,
+      "frame": 7257,
+      "at": [
+        907.25390625,
+        438
+      ],
+      "label": "button:has-text('Harian')",
+      "bbox": [
+        861.09375,
+        420,
+        92.3203125,
+        36
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 121083.333,
+      "frame": 7265,
+      "selector": "text=Pilih Tanggal",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 122233.333,
+      "frame": 7334,
+      "from": [
+        907.25390625,
+        438
+      ],
+      "to": [
+        568.48828125,
+        555.75
+      ],
+      "dist_px": 358.6,
+      "move_ms": 870,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 123300,
+      "frame": 7398,
+      "at": [
+        568.48828125,
+        555.75
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 123383.333,
+      "frame": 7403,
+      "at": [
+        568.48828125,
+        555.75
+      ],
+      "label": "button:has-text('Terapkan Filter')",
+      "bbox": [
+        426.4921875,
+        531.75,
+        283.9921875,
+        48
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 123516.667,
+      "frame": 7411,
+      "selector": "text=Pendapatan Penjualan Bersih",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 124866.667,
+      "frame": 7492,
+      "from": [
+        568.48828125,
+        555.75
+      ],
+      "to": [
+        806.91796875,
+        438
+      ],
+      "dist_px": 265.9,
+      "move_ms": 806.2,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 125866.667,
+      "frame": 7552,
+      "at": [
+        806.91796875,
+        438
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 125950,
+      "frame": 7557,
+      "at": [
+        806.91796875,
+        438
+      ],
+      "label": "button:has-text('Bulanan')",
+      "bbox": [
+        754.265625,
+        420,
+        105.3046875,
+        36
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 126083.333,
+      "frame": 7565,
+      "selector": "text=Pilih Bulan",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 127233.333,
+      "frame": 7634,
+      "from": [
+        806.91796875,
+        438
+      ],
+      "to": [
+        568.48828125,
+        555.75
+      ],
+      "dist_px": 265.9,
+      "move_ms": 806.2,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 128233.333,
+      "frame": 7694,
+      "at": [
+        568.48828125,
+        555.75
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 128316.667,
+      "frame": 7699,
+      "at": [
+        568.48828125,
+        555.75
+      ],
+      "label": "button:has-text('Terapkan Filter')",
+      "bbox": [
+        426.4921875,
+        531.75,
+        283.9921875,
+        48
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 128450,
+      "frame": 7707,
+      "selector": "text=Pendapatan Penjualan Bersih",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 130316.667,
+      "frame": 7819,
+      "scene_id": "scene_05_filter_period_selection"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 131216.667,
+      "frame": 7873,
+      "scene_id": "scene_05_filter_period_selection"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 131216.667,
+      "frame": 7873,
+      "scene_id": "scene_06_export_pdf_and_excel"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 131216.667,
+      "frame": 7873,
+      "scene_id": "scene_06_export_pdf_and_excel",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_06_export_pdf_and_excel.wav",
+      "duration_ms": 15754,
+      "at_ms": 131416.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 147183.333,
+      "frame": 8831,
+      "scene_id": "scene_06_export_pdf_and_excel"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 147483.333,
+      "frame": 8849,
+      "scene_id": "scene_06_export_pdf_and_excel"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 147483.333,
+      "frame": 8849,
+      "from": [
+        955.13671875,
+        283.5
+      ],
+      "to": [
+        904.13671875,
+        139.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 148366.667,
+      "frame": 8902,
+      "at": [
+        904.13671875,
+        139.5
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 149166.667,
+      "frame": 8950,
+      "from": [
+        904.13671875,
+        139.5
+      ],
+      "to": [
+        904.13671875,
+        139.5
+      ],
+      "dist_px": 0
+    },
+    {
+      "type": "tap",
+      "vt_ms": 149250,
+      "frame": 8955,
+      "at": [
+        904.13671875,
+        139.5
+      ],
+      "label": "a:has-text('Ekspor PDF')",
+      "bbox": [
+        814.8046875,
+        114,
+        178.6640625,
+        51
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 150183.333,
+      "frame": 9011,
+      "from": [
+        904.13671875,
+        139.5
+      ],
+      "to": [
+        938.3203125,
+        202.5
+      ],
+      "dist_px": 71.7,
+      "move_ms": 560.8,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 150933.333,
+      "frame": 9056,
+      "at": [
+        938.3203125,
+        202.5
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 152550,
+      "frame": 9153,
+      "scene_id": "scene_06_export_pdf_and_excel"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 153750,
+      "frame": 9225,
+      "scene_id": "scene_06_export_pdf_and_excel"
+    }
+  ]
+}

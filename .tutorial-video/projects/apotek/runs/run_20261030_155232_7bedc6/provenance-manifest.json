@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "project_id": "apotek",
+  "run_id": "run_20261030_155232_7bedc6",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "created_at": "2026-10-30T16:02:43.481427",
+  "git_commit": "untracked",
+  "plan": {
+    "path": "projects\\apotek\\runs\\run_20261030_155232_7bedc6\\effective-plan.json",
+    "sha256": "f2e774ceb0895953555c625349afd35510156c4aa89e2f98b6c0433b5edf41c9"
+  },
+  "profile": {
+    "path": null,
+    "sha256": null
+  },
+  "background_music": {
+    "enabled": true,
+    "genre": "upbeat_jazz",
+    "tempo_bpm": 80,
+    "instruments": "rhodes_piano, electric_soul_bass, soul_pocket_drums, brushed_hihat, rhodes_bell_chimes",
+    "license": "Royalty-Free Deterministic Procedural Composition (Skill app-tutorial-video)",
+    "path": "..\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa",
+    "expected_sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa",
+    "base_volume": 0.16,
+    "ducking_volume": 0.045,
+    "fade_in_ms": 1200,
+    "fade_out_ms": 2500,
+    "loop": true
+  },
+  "artifacts": {
+    "final_video": {
+      "path": "final\\final-tutorial.mp4",
+      "sha256": "be7ca1b22e1281594c682a0f8a08bcb7a9135c811f4cb7e744f86ca2e9dee89e"
+    },
+    "raw_recording": {
+      "path": null,
+      "sha256": null
+    },
+    "audio_master": {
+      "path": "audio\\audio-master.wav",
+      "sha256": "14788afafe39993e6168e934263436174e398d15d6cebd654cdf53d4678eea26"
+    },
+    "recorded_events": {
+      "path": "recording\\events.json",
+      "sha256": "f9d8342ce1969d3d9f95a3d17f7cdfa509d8842abfc38a63f14778d0480d083c"
+    },
+    "final_video_tablet": {
+      "path": "final\\final-tutorial-tablet.mp4",
+      "sha256": "be7ca1b22e1281594c682a0f8a08bcb7a9135c811f4cb7e744f86ca2e9dee89e"
+    },
+    "audio_master_tablet": {
+      "path": "audio\\audio-master-tablet.wav",
+      "sha256": "14788afafe39993e6168e934263436174e398d15d6cebd654cdf53d4678eea26"
+    }
+  },
+  "isolation_verified": true,
+  "data_safety": {
+    "status": "VERIFIED",
+    "isolation_method": "TRACKED_EPHEMERAL_TEST_DATA",
+    "production_mutations_allowed": false,
+    "cleanliness_policy": "tracked_created_ids_only"
+  }
+}

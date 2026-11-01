@@ -104,14 +104,14 @@ export default function PosHistory({ sales, filters }) {
                     <table className="min-w-full text-left text-xs">
                         <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                             <tr>
-                                <th className="px-5 py-3.5">No. Faktur</th>
-                                <th className="px-5 py-3.5">Tanggal & Waktu</th>
-                                <th className="px-5 py-3.5">Kasir</th>
-                                <th className="px-5 py-3.5">Pelanggan</th>
-                                <th className="px-5 py-3.5">Metode Bayar</th>
-                                <th className="px-5 py-3.5 text-center">Item</th>
-                                <th className="px-5 py-3.5 text-right">Total Transaksi</th>
-                                <th className="px-5 py-3.5 text-right">Aksi</th>
+                                <th className="px-3 lg:px-4 py-3.5">No. Faktur</th>
+                                <th className="px-2.5 lg:px-4 py-3.5">Tanggal & Waktu</th>
+                                <th className="hidden lg:table-cell px-4 py-3.5">Kasir</th>
+                                <th className="px-2.5 lg:px-4 py-3.5">Pelanggan</th>
+                                <th className="hidden lg:table-cell px-4 py-3.5">Metode Bayar</th>
+                                <th className="px-2 lg:px-3 py-3.5 text-center">Item</th>
+                                <th className="px-2.5 lg:px-4 py-3.5 text-right">Total Transaksi</th>
+                                <th className="px-3 lg:px-4 py-3.5 text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
@@ -121,36 +121,44 @@ export default function PosHistory({ sales, filters }) {
                                         key={sale.id}
                                         className="hover:bg-slate-50/80 transition-colors duration-150"
                                     >
-                                        <td className="px-5 py-3.5 font-bold font-mono text-slate-800">
+                                        <td className="px-3 lg:px-4 py-3 font-bold font-mono text-slate-800">
                                             {sale.invoice_number}
                                         </td>
-                                        <td className="px-5 py-3.5 text-slate-500 whitespace-nowrap">
-                                            {new Date(sale.created_at).toLocaleString('id-ID', {
-                                                day: '2-digit',
-                                                month: '2-digit',
-                                                year: 'numeric',
-                                                hour: '2-digit',
-                                                minute: '2-digit',
-                                            })}
+                                        <td className="px-2.5 lg:px-4 py-3 text-slate-500 whitespace-nowrap">
+                                            <div>
+                                                {new Date(sale.created_at).toLocaleString('id-ID', {
+                                                    day: '2-digit',
+                                                    month: '2-digit',
+                                                    year: 'numeric',
+                                                    hour: '2-digit',
+                                                    minute: '2-digit',
+                                                })}
+                                            </div>
+                                            <div className="lg:hidden text-[10px] text-slate-400 mt-0.5">
+                                                Kasir: {sale.user?.name || '-'}
+                                            </div>
                                         </td>
-                                        <td className="px-5 py-3.5 text-slate-800 font-medium">
+                                        <td className="hidden lg:table-cell px-4 py-3 text-slate-800 font-medium">
                                             {sale.user?.name || '-'}
                                         </td>
-                                        <td className="px-5 py-3.5 text-slate-800 font-medium">
+                                        <td className="px-2.5 lg:px-4 py-3 text-slate-800 font-medium">
                                             {sale.customer_name}
                                         </td>
-                                        <td className="px-5 py-3.5">
+                                        <td className="hidden lg:table-cell px-4 py-3">
                                              <span className="inline-block rounded-md bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase text-slate-700 border border-slate-200/60">
                                                 {sale.payment_method}
                                             </span>
                                         </td>
-                                        <td className="px-5 py-3.5 text-center font-bold text-slate-700">
+                                        <td className="px-2 lg:px-3 py-3 text-center font-bold text-slate-700">
                                             {sale.items?.reduce((s, i) => s + i.quantity, 0) || 0}
                                         </td>
-                                        <td className="px-5 py-3.5 text-right font-black text-sm text-slate-900">
-                                            {formatCurrency(sale.total_amount)}
+                                        <td className="px-2.5 lg:px-4 py-3 text-right font-black text-sm text-slate-900 whitespace-nowrap">
+                                            <div>{formatCurrency(sale.total_amount)}</div>
+                                            <div className="lg:hidden text-[10px] font-semibold uppercase text-slate-400">
+                                                {sale.payment_method}
+                                            </div>
                                         </td>
-                                        <td className="px-5 py-3.5 text-right whitespace-nowrap">
+                                        <td className="px-3 lg:px-4 py-3 text-right whitespace-nowrap">
                                             <Link
                                                 href={route('pos.receipt', sale.id)}
                                                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-red-700 shadow-2xs transition"

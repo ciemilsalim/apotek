@@ -1,0 +1,932 @@
+{
+  "fps": 60,
+  "frame_ms": 16.666666666666668,
+  "dsf": 1.5,
+  "viewport": [
+    800,
+    1280
+  ],
+  "output": [
+    1200,
+    1920
+  ],
+  "mode": "tablet",
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "start_ms": 0,
+      "narration_start_ms": 200,
+      "narration_end_ms": 15552,
+      "action_start_ms": 15866.667,
+      "action_end_ms": 20616.667,
+      "end_ms": 21516.667
+    },
+    {
+      "scene_id": "scene_02_nav_settings",
+      "start_ms": 21516.667,
+      "narration_start_ms": 21716.667,
+      "narration_end_ms": 34168.667,
+      "action_start_ms": 34483.333,
+      "action_end_ms": 37750,
+      "end_ms": 38750
+    },
+    {
+      "scene_id": "scene_03_identitas_utama",
+      "start_ms": 38750,
+      "narration_start_ms": 38950,
+      "narration_end_ms": 54138,
+      "action_start_ms": 54450,
+      "action_end_ms": 61533.333,
+      "end_ms": 62433.333
+    },
+    {
+      "scene_id": "scene_04_legalitas_personalia",
+      "start_ms": 62433.333,
+      "narration_start_ms": 62633.333,
+      "narration_end_ms": 78637.333,
+      "action_start_ms": 78950,
+      "action_end_ms": 86700,
+      "end_ms": 87600
+    },
+    {
+      "scene_id": "scene_05_struk_preview",
+      "start_ms": 87600,
+      "narration_start_ms": 87800,
+      "narration_end_ms": 103708,
+      "action_start_ms": 104016.667,
+      "action_end_ms": 109800,
+      "end_ms": 110700
+    },
+    {
+      "scene_id": "scene_06_simpan_perubahan",
+      "start_ms": 110700,
+      "narration_start_ms": 110900,
+      "narration_end_ms": 124144,
+      "action_start_ms": 124450,
+      "action_end_ms": 129950,
+      "end_ms": 130850
+    },
+    {
+      "scene_id": "scene_07_closing",
+      "start_ms": 130850,
+      "narration_start_ms": 131050,
+      "narration_end_ms": 146906,
+      "action_start_ms": 147216.667,
+      "action_end_ms": 149016.667,
+      "end_ms": 151216.667
+    }
+  ],
+  "events": [
+    {
+      "type": "scene_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 15352,
+      "at_ms": 200
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 15566.667,
+      "frame": 934,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 15866.667,
+      "frame": 952,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 15866.667,
+      "frame": 952,
+      "from": [
+        894.99609375,
+        965.625
+      ],
+      "to": [
+        843.99609375,
+        821.625
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 16750,
+      "frame": 1005,
+      "at": [
+        843.99609375,
+        821.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 16833.333,
+      "frame": 1010,
+      "at": [
+        843.99609375,
+        821.625
+      ],
+      "label": "button:has-text('Admin Apotek')",
+      "bbox": [
+        727.9921875,
+        781.125,
+        232.0078125,
+        81
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 17316.667,
+      "frame": 1039,
+      "from": [
+        843.99609375,
+        821.625
+      ],
+      "to": [
+        600,
+        1232.625
+      ],
+      "dist_px": 478,
+      "move_ms": 932.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 18433.333,
+      "frame": 1106,
+      "at": [
+        600,
+        1232.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 18516.667,
+      "frame": 1111,
+      "at": [
+        600,
+        1232.625
+      ],
+      "label": "button[type='submit']",
+      "bbox": [
+        217.5,
+        1199.625,
+        765,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 18650,
+      "frame": 1119,
+      "selector": "text=Budi Santoso (Admin)",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 20616.667,
+      "frame": 1237,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 21516.667,
+      "frame": 1291,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 21516.667,
+      "frame": 1291,
+      "scene_id": "scene_02_nav_settings"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 21516.667,
+      "frame": 1291,
+      "scene_id": "scene_02_nav_settings",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_02_nav_settings.wav",
+      "duration_ms": 12452,
+      "at_ms": 21716.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 34183.333,
+      "frame": 2051,
+      "scene_id": "scene_02_nav_settings"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 34483.333,
+      "frame": 2069,
+      "scene_id": "scene_02_nav_settings"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 34483.333,
+      "frame": 2069,
+      "from": [
+        1081.875,
+        1195.5
+      ],
+      "to": [
+        1030.875,
+        1051.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 35366.667,
+      "frame": 2122,
+      "at": [
+        1030.875,
+        1051.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 35450,
+      "frame": 2127,
+      "at": [
+        1030.875,
+        1051.5
+      ],
+      "label": "main a[href*='settings/pharmacy']",
+      "bbox": [
+        897.75,
+        956.625,
+        266.25,
+        189.75
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 35583.333,
+      "frame": 2135,
+      "selector": "text=Profil & Legalitas Apotek",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 37750,
+      "frame": 2265,
+      "scene_id": "scene_02_nav_settings"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 38750,
+      "frame": 2325,
+      "scene_id": "scene_02_nav_settings"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 38750,
+      "frame": 2325,
+      "scene_id": "scene_03_identitas_utama"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 38750,
+      "frame": 2325,
+      "scene_id": "scene_03_identitas_utama",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_03_identitas_utama.wav",
+      "duration_ms": 15188,
+      "at_ms": 38950
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 54150,
+      "frame": 3249,
+      "scene_id": "scene_03_identitas_utama"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 54450,
+      "frame": 3267,
+      "scene_id": "scene_03_identitas_utama"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 54450,
+      "frame": 3267,
+      "from": [
+        651,
+        702
+      ],
+      "to": [
+        600,
+        558
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 55333.333,
+      "frame": 3320,
+      "at": [
+        600,
+        558
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 55416.667,
+      "frame": 3325,
+      "at": [
+        600,
+        558
+      ],
+      "label": "input[placeholder='Contoh: Apotek Hibbatillah']",
+      "bbox": [
+        115.5,
+        529.5,
+        969,
+        57
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 55900,
+      "frame": 3354,
+      "from": [
+        600,
+        558
+      ],
+      "to": [
+        600,
+        681
+      ],
+      "dist_px": 123,
+      "move_ms": 653.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 56750,
+      "frame": 3405,
+      "at": [
+        600,
+        681
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 56833.333,
+      "frame": 3410,
+      "at": [
+        600,
+        681
+      ],
+      "label": "input[placeholder='Contoh: Sahabat Sehat Keluarga Anda']",
+      "bbox": [
+        115.5,
+        652.5,
+        969,
+        57
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 57316.667,
+      "frame": 3439,
+      "from": [
+        600,
+        681
+      ],
+      "to": [
+        350.25,
+        804
+      ],
+      "dist_px": 278.4,
+      "move_ms": 815.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 58316.667,
+      "frame": 3499,
+      "at": [
+        350.25,
+        804
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 58400,
+      "frame": 3504,
+      "at": [
+        350.25,
+        804
+      ],
+      "label": "input[placeholder='Contoh: 0812-3456-7890']",
+      "bbox": [
+        115.5,
+        775.5,
+        469.5,
+        57
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 58883.333,
+      "frame": 3533,
+      "from": [
+        350.25,
+        804
+      ],
+      "to": [
+        600,
+        942
+      ],
+      "dist_px": 285.3,
+      "move_ms": 821.1,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 59900,
+      "frame": 3594,
+      "at": [
+        600,
+        942
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 59983.333,
+      "frame": 3599,
+      "at": [
+        600,
+        942
+      ],
+      "label": "textarea[placeholder='Contoh: Jl. Sudirman No. 123, Buol']",
+      "bbox": [
+        115.5,
+        898.5,
+        969,
+        87
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 61533.333,
+      "frame": 3692,
+      "scene_id": "scene_03_identitas_utama"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 62433.333,
+      "frame": 3746,
+      "scene_id": "scene_03_identitas_utama"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 62433.333,
+      "frame": 3746,
+      "scene_id": "scene_04_legalitas_personalia"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 62433.333,
+      "frame": 3746,
+      "scene_id": "scene_04_legalitas_personalia",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_04_legalitas_personalia.wav",
+      "duration_ms": 16004,
+      "at_ms": 62633.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 78650,
+      "frame": 4719,
+      "scene_id": "scene_04_legalitas_personalia"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 78950,
+      "frame": 4737,
+      "scene_id": "scene_04_legalitas_personalia"
+    },
+    {
+      "type": "scroll_start",
+      "vt_ms": 78950,
+      "frame": 4737,
+      "from_y": 0,
+      "to_y": 450,
+      "dur_ms": 865
+    },
+    {
+      "type": "scroll_end",
+      "vt_ms": 80383.333,
+      "frame": 4823,
+      "y": 450
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 80783.333,
+      "frame": 4847,
+      "from": [
+        900.75,
+        772.5
+      ],
+      "to": [
+        849.75,
+        628.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 81666.667,
+      "frame": 4900,
+      "at": [
+        849.75,
+        628.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 81750,
+      "frame": 4905,
+      "at": [
+        849.75,
+        628.5
+      ],
+      "label": "input[placeholder='Contoh: apt. Siti Nurhaliza, S.Farm.']",
+      "bbox": [
+        615,
+        600,
+        469.5,
+        57
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 82233.333,
+      "frame": 4934,
+      "from": [
+        849.75,
+        628.5
+      ],
+      "to": [
+        350.25,
+        751.5
+      ],
+      "dist_px": 514.4,
+      "move_ms": 949.2,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 83366.667,
+      "frame": 5002,
+      "at": [
+        350.25,
+        751.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 83450,
+      "frame": 5007,
+      "at": [
+        350.25,
+        751.5
+      ],
+      "label": "input[placeholder='Contoh: 19850101/SIPA_32.73/2024/2001']",
+      "bbox": [
+        115.5,
+        723,
+        469.5,
+        57
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 83933.333,
+      "frame": 5036,
+      "from": [
+        350.25,
+        751.5
+      ],
+      "to": [
+        849.75,
+        751.5
+      ],
+      "dist_px": 499.5,
+      "move_ms": 942.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 85066.667,
+      "frame": 5104,
+      "at": [
+        849.75,
+        751.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 85150,
+      "frame": 5109,
+      "at": [
+        849.75,
+        751.5
+      ],
+      "label": "input[placeholder='Contoh: 503/001/SIA-DPMPTSP/2023']",
+      "bbox": [
+        615,
+        723,
+        469.5,
+        57
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 86700,
+      "frame": 5202,
+      "scene_id": "scene_04_legalitas_personalia"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 87600,
+      "frame": 5256,
+      "scene_id": "scene_04_legalitas_personalia"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 87600,
+      "frame": 5256,
+      "scene_id": "scene_05_struk_preview"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 87600,
+      "frame": 5256,
+      "scene_id": "scene_05_struk_preview",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_05_struk_preview.wav",
+      "duration_ms": 15908,
+      "at_ms": 87800
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 103716.667,
+      "frame": 6223,
+      "scene_id": "scene_05_struk_preview"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 104016.667,
+      "frame": 6241,
+      "scene_id": "scene_05_struk_preview"
+    },
+    {
+      "type": "scroll_start",
+      "vt_ms": 104016.667,
+      "frame": 6241,
+      "from_y": 450,
+      "to_y": 870,
+      "dur_ms": 838
+    },
+    {
+      "type": "scroll_end",
+      "vt_ms": 105433.333,
+      "frame": 6326,
+      "y": 870
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 105833.333,
+      "frame": 6350,
+      "from": [
+        651,
+        633
+      ],
+      "to": [
+        600,
+        489
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 106716.667,
+      "frame": 6403,
+      "at": [
+        600,
+        489
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 106800,
+      "frame": 6408,
+      "at": [
+        600,
+        489
+      ],
+      "label": "textarea[placeholder*='Terima Kasih Atas Kunjungan Anda']",
+      "bbox": [
+        115.5,
+        430.5,
+        969,
+        117
+      ]
+    },
+    {
+      "type": "scroll_start",
+      "vt_ms": 107383.333,
+      "frame": 6443,
+      "from_y": 870,
+      "to_y": 1244,
+      "dur_ms": 796.6
+    },
+    {
+      "type": "scroll_end",
+      "vt_ms": 108600,
+      "frame": 6516,
+      "y": 1244
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 109800,
+      "frame": 6588,
+      "scene_id": "scene_05_struk_preview"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 110700,
+      "frame": 6642,
+      "scene_id": "scene_05_struk_preview"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 110700,
+      "frame": 6642,
+      "scene_id": "scene_06_simpan_perubahan"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 110700,
+      "frame": 6642,
+      "scene_id": "scene_06_simpan_perubahan",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_06_simpan_perubahan.wav",
+      "duration_ms": 13244,
+      "at_ms": 110900
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 124150,
+      "frame": 7449,
+      "scene_id": "scene_06_simpan_perubahan"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 124450,
+      "frame": 7467,
+      "scene_id": "scene_06_simpan_perubahan"
+    },
+    {
+      "type": "scroll_start",
+      "vt_ms": 124450,
+      "frame": 7467,
+      "from_y": 1244,
+      "to_y": 794,
+      "dur_ms": 865
+    },
+    {
+      "type": "scroll_end",
+      "vt_ms": 125883.333,
+      "frame": 7553,
+      "y": 794
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 126283.333,
+      "frame": 7577,
+      "from": [
+        1017.1640625,
+        984
+      ],
+      "to": [
+        966.1640625,
+        840
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 127166.667,
+      "frame": 7630,
+      "at": [
+        966.1640625,
+        840
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 127250,
+      "frame": 7635,
+      "at": [
+        966.1640625,
+        840
+      ],
+      "label": "button[type='submit']",
+      "bbox": [
+        804.328125,
+        807,
+        323.671875,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 127383.333,
+      "frame": 7643,
+      "selector": "text=Data profil apotek berhasil diperbarui!",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 129950,
+      "frame": 7797,
+      "scene_id": "scene_06_simpan_perubahan"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 130850,
+      "frame": 7851,
+      "scene_id": "scene_06_simpan_perubahan"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 130850,
+      "frame": 7851,
+      "scene_id": "scene_07_closing"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 130850,
+      "frame": 7851,
+      "scene_id": "scene_07_closing",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_052028_c11b88\\audio\\scene_07_closing.wav",
+      "duration_ms": 15856,
+      "at_ms": 131050
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 146916.667,
+      "frame": 8815,
+      "scene_id": "scene_07_closing"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 147216.667,
+      "frame": 8833,
+      "scene_id": "scene_07_closing"
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 149016.667,
+      "frame": 8941,
+      "scene_id": "scene_07_closing"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 151216.667,
+      "frame": 9073,
+      "scene_id": "scene_07_closing"
+    }
+  ]
+}

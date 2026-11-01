@@ -1,0 +1,271 @@
+{
+  "sample_rate": 48000,
+  "source": "recording\\events-mobile.json",
+  "background_music": {
+    "enabled": true,
+    "genre": "upbeat_jazz",
+    "expected_sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa",
+    "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "base_volume": 0.16,
+    "ducking_volume": 0.045,
+    "ducking_attack_ms": 200,
+    "ducking_release_ms": 500,
+    "fade_in_ms": 1200,
+    "fade_out_ms": 2500,
+    "loop": true,
+    "tempo_bpm": 80,
+    "instruments": "rhodes_piano, electric_soul_bass, soul_pocket_drums, brushed_hihat, rhodes_bell_chimes",
+    "license": "Royalty-Free Deterministic Procedural Composition (Skill app-tutorial-video)",
+    "file_rel": "resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "sha256_verified": true,
+    "sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa"
+  },
+  "bgm_acoustics": {
+    "bgm_present": true,
+    "ducked_bgm_rms_dbfs": -45.84,
+    "pause_bgm_rms_dbfs": -35.17,
+    "speech_master_rms_dbfs": -18.58,
+    "measured_voice_advantage_db": 27.26,
+    "measured_ducking_attenuation_db": 10.67,
+    "audible": false
+  },
+  "placements": [
+    {
+      "kind": "narration",
+      "at_ms": 200,
+      "dur_ms": 13504.0,
+      "ref": "scene_01_intro_login"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 16316.667,
+      "dur_ms": 45.0,
+      "ref": "button[aria-label='Tampilkan kata sandi']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 17033.333,
+      "dur_ms": 45.0,
+      "ref": "button[aria-label='Sembunyikan kata sandi']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 18883.333,
+      "dur_ms": 10354.0,
+      "ref": "scene_02_login_kasir"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 30516.667,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Kasir')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 32183.333,
+      "dur_ms": 45.0,
+      "ref": "button[type='submit']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 34783.333,
+      "dur_ms": 11444.0,
+      "ref": "scene_03_verify_kasir_and_logout"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 49166.667,
+      "dur_ms": 45.0,
+      "ref": "header button[title='Keluar Akun']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 51566.667,
+      "dur_ms": 10882.0,
+      "ref": "scene_04_login_operator"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 63716.667,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Petugas Stok')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 65166.667,
+      "dur_ms": 45.0,
+      "ref": "#email"
+    },
+    {
+      "kind": "key",
+      "at_ms": 65666.667,
+      "dur_ms": 30.0,
+      "ref": "o"
+    },
+    {
+      "kind": "key",
+      "at_ms": 65766.667,
+      "dur_ms": 30.0,
+      "ref": "p"
+    },
+    {
+      "kind": "key",
+      "at_ms": 65866.667,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 66100,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 66250,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 66366.667,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "key",
+      "at_ms": 66500,
+      "dur_ms": 30.0,
+      "ref": "o"
+    },
+    {
+      "kind": "key",
+      "at_ms": 66650,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 66766.667,
+      "dur_ms": 30.0,
+      "ref": "@"
+    },
+    {
+      "kind": "key",
+      "at_ms": 66933.333,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 67066.667,
+      "dur_ms": 30.0,
+      "ref": "p"
+    },
+    {
+      "kind": "key",
+      "at_ms": 67183.333,
+      "dur_ms": 30.0,
+      "ref": "o"
+    },
+    {
+      "kind": "key",
+      "at_ms": 67333.333,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "key",
+      "at_ms": 67433.333,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 67583.333,
+      "dur_ms": 30.0,
+      "ref": "k"
+    },
+    {
+      "kind": "key",
+      "at_ms": 67716.667,
+      "dur_ms": 30.0,
+      "ref": "."
+    },
+    {
+      "kind": "key",
+      "at_ms": 67916.667,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "key",
+      "at_ms": 68016.667,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 68166.667,
+      "dur_ms": 30.0,
+      "ref": "s"
+    },
+    {
+      "kind": "key",
+      "at_ms": 68283.333,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 69383.333,
+      "dur_ms": 45.0,
+      "ref": "button[type='submit']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 71983.333,
+      "dur_ms": 12716.0,
+      "ref": "scene_05_verify_operator_and_logout"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 89083.333,
+      "dur_ms": 45.0,
+      "ref": "header button[title='Keluar Akun']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 91483.333,
+      "dur_ms": 10402.0,
+      "ref": "scene_06_login_admin"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 103166.667,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Admin Apotek')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 104833.333,
+      "dur_ms": 45.0,
+      "ref": "button[type='submit']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 107433.333,
+      "dur_ms": 13528.0,
+      "ref": "scene_07_verify_admin_closing"
+    },
+    {
+      "kind": "background_music",
+      "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+      "base_volume": 0.16,
+      "ducking_volume": 0.045,
+      "at_ms": 0.0,
+      "dur_ms": 129616.7,
+      "ref": "bgm"
+    }
+  ]
+}

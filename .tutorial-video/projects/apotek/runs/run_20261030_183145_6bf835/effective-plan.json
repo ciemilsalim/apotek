@@ -1,0 +1,345 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Menambahkan Stok Obat & Batch oleh Operator — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "narration": "Halo Rekan-Rekan Operator dan Apoteker, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari cara menambahkan data obat baru beserta stok masuk dan nomor batch melalui tampilan layar tablet.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Operator dan Apoteker, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita akan mempelajari cara menambahkan data obat baru beserta stok masuk dan nomor batch melalui tampilan layar tablet.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Petugas Stok')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Dewi Lestari (Operator)"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_nav_medicines",
+      "narration": "Setelah masuk ke Beranda Operator, ketuk kartu menu Katalog Obat dan Stok. Di halaman ini, petugas dapat memantau daftar persediaan obat, lokasi rak penyimpanan, jumlah batch aktif, serta status kedaluwarsa secara langsung.",
+      "narration_segments": [
+        {
+          "text": "Setelah masuk ke Beranda Operator, ketuk kartu menu Katalog Obat dan Stok.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Di halaman ini, petugas dapat memantau daftar persediaan obat, lokasi rak penyimpanan, jumlah batch aktif, serta status kedaluwarsa secara langsung.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "main a:has-text('Katalog Obat & Stok')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "input[placeholder*='Cari nama obat']"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_03_add_new_medicine_stock",
+      "narration": "Pertama, untuk mendaftarkan produk obat baru beserta stok awalnya, ketuk tombol Tambah Obat di sudut kanan atas. Isi nama obat Cetirizine sepuluh miligram, lengkapi harga beli, harga jual, serta stok awal tiga puluh strip, lalu ketuk Simpan Data Obat.",
+      "narration_segments": [
+        {
+          "text": "Pertama, untuk mendaftarkan produk obat baru beserta stok awalnya, ketuk tombol Tambah Obat di sudut kanan atas.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Isi nama obat Cetirizine sepuluh miligram, lengkapi harga beli, harga jual, serta stok awal tiga puluh strip, lalu ketuk Simpan Data Obat.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": ".lg\\:hidden button:has-text('Tambah Obat')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Tambah Obat Baru ke Apotek"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder='Contoh: Paracetamol 500mg']",
+          "text": "Cetirizine 10mg"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "div:has(> label:has-text('Harga Beli Pokok')) > input",
+          "text": "4000"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "div:has(> label:has-text('Harga Jual Konsumen')) > input",
+          "text": "7500"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "div:has(> label:has-text('Stok Awal')) > input",
+          "text": "30"
+        },
+        {
+          "do": "hold",
+          "ms": 450
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Simpan Data Obat')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Data obat berhasil ditambahkan."
+        },
+        {
+          "do": "wait_for",
+          "selector": "table >> text=Cetirizine 10mg"
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_04_restock_existing_medicine",
+      "narration": "Kedua, saat apotek menerima kiriman stok tambahan dari distributor, ketuk tombol Mutasi pada baris obat terkait. Pilih Buat Batch Baru, masukkan nomor batch pengiriman, isi jumlah kuantitas masuk dua puluh lima strip beserta catatan penerimaan, kemudian ketuk Simpan Mutasi.",
+      "narration_segments": [
+        {
+          "text": "Kedua, saat apotek menerima kiriman stok tambahan dari distributor, ketuk tombol Mutasi pada baris obat terkait.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Pilih Buat Batch Baru, masukkan nomor batch pengiriman, isi jumlah kuantitas masuk dua puluh lima strip beserta catatan penerimaan, kemudian ketuk Simpan Mutasi.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "hold",
+          "ms": 500
+        },
+        {
+          "do": "tap",
+          "target": "tr:has-text('Cetirizine 10mg') button:has-text('Mutasi')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Mutasi Persediaan & Batch Obat"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('+ Buat Batch Baru')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder='Contoh: B-PCT-2601']",
+          "text": "B-CTZ-2710"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "div:has(> label:has-text('Jumlah Kuantitas')) > input",
+          "text": "25"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder*='Contoh: Penerimaan dari PBF']",
+          "text": "Penerimaan PBF Kimia Farma"
+        },
+        {
+          "do": "hold",
+          "ms": 450
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Simpan Mutasi')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Penyesuaian stok dan batch berhasil disimpan."
+        },
+        {
+          "do": "wait_for",
+          "selector": "tr:has-text('Cetirizine 10mg') >> text=55 Strip"
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_05_inspect_batches",
+      "narration": "Total persediaan Cetirizine kini bertambah otomatis menjadi lima puluh lima strip yang terbagi dalam dua batch. Kita dapat mengetuk tombol Batch pada tabel untuk memeriksa rincian nomor batch, tanggal kedaluwarsa, serta sisa stok masing-masing lot secara akurat.",
+      "narration_segments": [
+        {
+          "text": "Total persediaan Cetirizine kini bertambah otomatis menjadi lima puluh lima strip yang terbagi dalam dua batch.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Kita dapat mengetuk tombol Batch pada tabel untuk memeriksa rincian nomor batch, tanggal kedaluwarsa, serta sisa stok masing-masing lot secara akurat.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "tr:has-text('Cetirizine 10mg') button:has-text('2 Batch')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Batch Aktif & Riwayat Lot"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=B-CTZ-2710"
+        },
+        {
+          "do": "hold",
+          "ms": 1800
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Tutup')"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_06_closing",
+      "narration": "Pencatatan stok masuk dan nomor batch yang tertib akan menjaga ketersediaan obat serta akurasi penyaluran FEFO setiap hari. Terima kasih telah mengikuti panduan ini, dan selamat bertugas melayani kesehatan masyarakat.",
+      "narration_segments": [
+        {
+          "text": "Pencatatan stok masuk dan nomor batch yang tertib akan menjaga ketersediaan obat serta akurasi penyaluran FEFO setiap hari.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Terima kasih telah mengikuti panduan ini, dan selamat bertugas melayani kesehatan masyarakat.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "hold",
+          "ms": 2000
+        }
+      ],
+      "result_hold_ms": 2200
+    }
+  ]
+}

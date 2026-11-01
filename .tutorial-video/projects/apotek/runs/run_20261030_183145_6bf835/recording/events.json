@@ -1,0 +1,1684 @@
+{
+  "fps": 60,
+  "frame_ms": 16.666666666666668,
+  "dsf": 1.5,
+  "viewport": [
+    800,
+    1280
+  ],
+  "output": [
+    1200,
+    1920
+  ],
+  "mode": "tablet",
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "start_ms": 0,
+      "narration_start_ms": 200,
+      "narration_end_ms": 13080,
+      "action_start_ms": 13383.333,
+      "action_end_ms": 18100,
+      "end_ms": 19000
+    },
+    {
+      "scene_id": "scene_02_nav_medicines",
+      "start_ms": 19000,
+      "narration_start_ms": 19200,
+      "narration_end_ms": 33812,
+      "action_start_ms": 34116.667,
+      "action_end_ms": 37383.333,
+      "end_ms": 38383.333
+    },
+    {
+      "scene_id": "scene_03_add_new_medicine_stock",
+      "start_ms": 38383.333,
+      "narration_start_ms": 38583.333,
+      "narration_end_ms": 55043.333,
+      "action_start_ms": 55350,
+      "action_end_ms": 71783.333,
+      "end_ms": 72783.333
+    },
+    {
+      "scene_id": "scene_04_restock_existing_medicine",
+      "start_ms": 72783.333,
+      "narration_start_ms": 72983.333,
+      "narration_end_ms": 89995.333,
+      "action_start_ms": 90300,
+      "action_end_ms": 108550,
+      "end_ms": 109550
+    },
+    {
+      "scene_id": "scene_05_inspect_batches",
+      "start_ms": 109550,
+      "narration_start_ms": 109750,
+      "narration_end_ms": 124554,
+      "action_start_ms": 124866.667,
+      "action_end_ms": 131850,
+      "end_ms": 132850
+    },
+    {
+      "scene_id": "scene_06_closing",
+      "start_ms": 132850,
+      "narration_start_ms": 133050,
+      "narration_end_ms": 145810,
+      "action_start_ms": 146116.667,
+      "action_end_ms": 148116.667,
+      "end_ms": 150316.667
+    }
+  ],
+  "events": [
+    {
+      "type": "scene_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 12880,
+      "at_ms": 200
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 13083.333,
+      "frame": 785,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 13383.333,
+      "frame": 803,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 13383.333,
+      "frame": 803,
+      "from": [
+        650.98828125,
+        965.625
+      ],
+      "to": [
+        599.98828125,
+        821.625
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 14266.667,
+      "frame": 856,
+      "at": [
+        599.98828125,
+        821.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 14350,
+      "frame": 861,
+      "at": [
+        599.98828125,
+        821.625
+      ],
+      "label": "button:has-text('Petugas Stok')",
+      "bbox": [
+        483.984375,
+        781.125,
+        232.0078125,
+        81
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 14833.333,
+      "frame": 890,
+      "from": [
+        599.98828125,
+        821.625
+      ],
+      "to": [
+        600,
+        1232.625
+      ],
+      "dist_px": 411,
+      "move_ms": 899.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 15916.667,
+      "frame": 955,
+      "at": [
+        600,
+        1232.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 16000,
+      "frame": 960,
+      "at": [
+        600,
+        1232.625
+      ],
+      "label": "button[type='submit']",
+      "bbox": [
+        217.5,
+        1199.625,
+        765,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 16133.333,
+      "frame": 968,
+      "selector": "text=Dewi Lestari (Operator)",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 18100,
+      "frame": 1086,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 19000,
+      "frame": 1140,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 19000,
+      "frame": 1140,
+      "scene_id": "scene_02_nav_medicines"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 19000,
+      "frame": 1140,
+      "scene_id": "scene_02_nav_medicines",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_02_nav_medicines.wav",
+      "duration_ms": 14612,
+      "at_ms": 19200
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 33816.667,
+      "frame": 2029,
+      "scene_id": "scene_02_nav_medicines"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 34116.667,
+      "frame": 2047,
+      "scene_id": "scene_02_nav_medicines"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 34116.667,
+      "frame": 2047,
+      "from": [
+        220.125,
+        774
+      ],
+      "to": [
+        169.125,
+        630
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 35000,
+      "frame": 2100,
+      "at": [
+        169.125,
+        630
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 35083.333,
+      "frame": 2105,
+      "at": [
+        169.125,
+        630
+      ],
+      "label": "main a:has-text('Katalog Obat & Stok')",
+      "bbox": [
+        36,
+        535.125,
+        266.25,
+        189.75
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 35216.667,
+      "frame": 2113,
+      "selector": "input[placeholder*='Cari nama obat']",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 37383.333,
+      "frame": 2243,
+      "scene_id": "scene_02_nav_medicines"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 38383.333,
+      "frame": 2303,
+      "scene_id": "scene_02_nav_medicines"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 38383.333,
+      "frame": 2303,
+      "scene_id": "scene_03_add_new_medicine_stock"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 38383.333,
+      "frame": 2303,
+      "scene_id": "scene_03_add_new_medicine_stock",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_03_add_new_medicine_stock.wav",
+      "duration_ms": 16460,
+      "at_ms": 38583.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 55050,
+      "frame": 3303,
+      "scene_id": "scene_03_add_new_medicine_stock"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 55350,
+      "frame": 3321,
+      "scene_id": "scene_03_add_new_medicine_stock"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 55350,
+      "frame": 3321,
+      "from": [
+        1124.87109375,
+        351
+      ],
+      "to": [
+        1073.87109375,
+        207
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 56233.333,
+      "frame": 3374,
+      "at": [
+        1073.87109375,
+        207
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 56316.667,
+      "frame": 3379,
+      "at": [
+        1073.87109375,
+        207
+      ],
+      "label": ".lg\\:hidden button:has-text('Tambah Obat')",
+      "bbox": [
+        971.7421875,
+        183,
+        204.2578125,
+        48
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 56450,
+      "frame": 3387,
+      "selector": "text=Tambah Obat Baru ke Apotek",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 57400,
+      "frame": 3444,
+      "from": [
+        1073.87109375,
+        207
+      ],
+      "to": [
+        458.40000000000003,
+        790.5
+      ],
+      "dist_px": 848.1,
+      "move_ms": 1062,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 58650,
+      "frame": 3519,
+      "at": [
+        458.40000000000003,
+        790.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 58733.333,
+      "frame": 3524,
+      "at": [
+        458.40000000000003,
+        790.5
+      ],
+      "label": "input[placeholder='Contoh: Paracetamol 500mg']",
+      "bbox": [
+        246,
+        765,
+        708,
+        51
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 59100,
+      "frame": 3546,
+      "target": "input[placeholder='Contoh: Paracetamol 500mg']",
+      "text_len": 15,
+      "bbox": [
+        246,
+        765,
+        708,
+        51
+      ],
+      "end_vt_ms": 60933.333
+    },
+    {
+      "type": "key",
+      "vt_ms": 59100,
+      "frame": 3546,
+      "ch": "C",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 59233.333,
+      "frame": 3554,
+      "ch": "e",
+      "i": 1
+    },
+    {
+      "type": "key",
+      "vt_ms": 59383.333,
+      "frame": 3563,
+      "ch": "t",
+      "i": 2
+    },
+    {
+      "type": "key",
+      "vt_ms": 59533.333,
+      "frame": 3572,
+      "ch": "i",
+      "i": 3
+    },
+    {
+      "type": "key",
+      "vt_ms": 59666.667,
+      "frame": 3580,
+      "ch": "r",
+      "i": 4
+    },
+    {
+      "type": "key",
+      "vt_ms": 59800,
+      "frame": 3588,
+      "ch": "i",
+      "i": 5
+    },
+    {
+      "type": "key",
+      "vt_ms": 59900,
+      "frame": 3594,
+      "ch": "z",
+      "i": 6
+    },
+    {
+      "type": "key",
+      "vt_ms": 60033.333,
+      "frame": 3602,
+      "ch": "i",
+      "i": 7
+    },
+    {
+      "type": "key",
+      "vt_ms": 60150,
+      "frame": 3609,
+      "ch": "n",
+      "i": 8
+    },
+    {
+      "type": "key",
+      "vt_ms": 60266.667,
+      "frame": 3616,
+      "ch": "e",
+      "i": 9
+    },
+    {
+      "type": "key",
+      "vt_ms": 60383.333,
+      "frame": 3623,
+      "ch": " ",
+      "i": 10
+    },
+    {
+      "type": "key",
+      "vt_ms": 60533.333,
+      "frame": 3632,
+      "ch": "1",
+      "i": 11
+    },
+    {
+      "type": "key",
+      "vt_ms": 60633.333,
+      "frame": 3638,
+      "ch": "0",
+      "i": 12
+    },
+    {
+      "type": "key",
+      "vt_ms": 60733.333,
+      "frame": 3644,
+      "ch": "m",
+      "i": 13
+    },
+    {
+      "type": "key",
+      "vt_ms": 60833.333,
+      "frame": 3650,
+      "ch": "g",
+      "i": 14
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 60933.333,
+      "frame": 3656,
+      "target": "input[placeholder='Contoh: Paracetamol 500mg']"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 61183.333,
+      "frame": 3671,
+      "from": [
+        399.59999999999997,
+        1144.5
+      ],
+      "to": [
+        348.59999999999997,
+        1000.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 62066.667,
+      "frame": 3724,
+      "at": [
+        348.59999999999997,
+        1000.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 62150,
+      "frame": 3729,
+      "at": [
+        348.59999999999997,
+        1000.5
+      ],
+      "label": "div:has(> label:has-text('Harga Beli Pokok')) > input",
+      "bbox": [
+        246,
+        975,
+        342,
+        51
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 62516.667,
+      "frame": 3751,
+      "target": "div:has(> label:has-text('Harga Beli Pokok')) > input",
+      "text_len": 4,
+      "bbox": [
+        246,
+        975,
+        342,
+        51
+      ],
+      "end_vt_ms": 63000
+    },
+    {
+      "type": "key",
+      "vt_ms": 62516.667,
+      "frame": 3751,
+      "ch": "4",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 62633.333,
+      "frame": 3758,
+      "ch": "0",
+      "i": 1
+    },
+    {
+      "type": "key",
+      "vt_ms": 62783.333,
+      "frame": 3767,
+      "ch": "0",
+      "i": 2
+    },
+    {
+      "type": "key",
+      "vt_ms": 62900,
+      "frame": 3774,
+      "ch": "0",
+      "i": 3
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 63000,
+      "frame": 3780,
+      "target": "div:has(> label:has-text('Harga Beli Pokok')) > input"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 63250,
+      "frame": 3795,
+      "from": [
+        765.5999999999999,
+        1144.5
+      ],
+      "to": [
+        714.5999999999999,
+        1000.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 64133.333,
+      "frame": 3848,
+      "at": [
+        714.5999999999999,
+        1000.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 64216.667,
+      "frame": 3853,
+      "at": [
+        714.5999999999999,
+        1000.5
+      ],
+      "label": "div:has(> label:has-text('Harga Jual Konsumen')) > input",
+      "bbox": [
+        612,
+        975,
+        342,
+        51
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 64583.333,
+      "frame": 3875,
+      "target": "div:has(> label:has-text('Harga Jual Konsumen')) > input",
+      "text_len": 4,
+      "bbox": [
+        612,
+        975,
+        342,
+        51
+      ],
+      "end_vt_ms": 65183.333
+    },
+    {
+      "type": "key",
+      "vt_ms": 64583.333,
+      "frame": 3875,
+      "ch": "7",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 64716.667,
+      "frame": 3883,
+      "ch": "5",
+      "i": 1
+    },
+    {
+      "type": "key",
+      "vt_ms": 64966.667,
+      "frame": 3898,
+      "ch": "0",
+      "i": 2
+    },
+    {
+      "type": "key",
+      "vt_ms": 65100,
+      "frame": 3906,
+      "ch": "0",
+      "i": 3
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 65183.333,
+      "frame": 3911,
+      "target": "div:has(> label:has-text('Harga Jual Konsumen')) > input"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 65433.333,
+      "frame": 3926,
+      "from": [
+        399.59999999999997,
+        1249.5
+      ],
+      "to": [
+        348.59999999999997,
+        1105.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 66316.667,
+      "frame": 3979,
+      "at": [
+        348.59999999999997,
+        1105.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 66400,
+      "frame": 3984,
+      "at": [
+        348.59999999999997,
+        1105.5
+      ],
+      "label": "div:has(> label:has-text('Stok Awal')) > input",
+      "bbox": [
+        246,
+        1080,
+        342,
+        51
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 66766.667,
+      "frame": 4006,
+      "target": "div:has(> label:has-text('Stok Awal')) > input",
+      "text_len": 2,
+      "bbox": [
+        246,
+        1080,
+        342,
+        51
+      ],
+      "end_vt_ms": 67000
+    },
+    {
+      "type": "key",
+      "vt_ms": 66766.667,
+      "frame": 4006,
+      "ch": "3",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 66900,
+      "frame": 4014,
+      "ch": "0",
+      "i": 1
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 67000,
+      "frame": 4020,
+      "target": "div:has(> label:has-text('Stok Awal')) > input"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 67450,
+      "frame": 4047,
+      "from": [
+        348.59999999999997,
+        1105.5
+      ],
+      "to": [
+        850.2890625,
+        1531.5
+      ],
+      "dist_px": 658.2,
+      "move_ms": 1004.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 68650,
+      "frame": 4119,
+      "at": [
+        850.2890625,
+        1531.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 68733.333,
+      "frame": 4124,
+      "at": [
+        850.2890625,
+        1531.5
+      ],
+      "label": "button:has-text('Simpan Data Obat')",
+      "bbox": [
+        740.578125,
+        1504.5,
+        219.421875,
+        54
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 68866.667,
+      "frame": 4132,
+      "selector": "text=Data obat berhasil ditambahkan.",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 69416.667,
+      "frame": 4165,
+      "selector": "table >> text=Cetirizine 10mg",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 71783.333,
+      "frame": 4307,
+      "scene_id": "scene_03_add_new_medicine_stock"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 72783.333,
+      "frame": 4367,
+      "scene_id": "scene_03_add_new_medicine_stock"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 72783.333,
+      "frame": 4367,
+      "scene_id": "scene_04_restock_existing_medicine"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 72783.333,
+      "frame": 4367,
+      "scene_id": "scene_04_restock_existing_medicine",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_04_restock_existing_medicine.wav",
+      "duration_ms": 17012,
+      "at_ms": 72983.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 90000,
+      "frame": 5400,
+      "scene_id": "scene_04_restock_existing_medicine"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 90300,
+      "frame": 5418,
+      "scene_id": "scene_04_restock_existing_medicine"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 90800,
+      "frame": 5448,
+      "from": [
+        975.85546875,
+        1020
+      ],
+      "to": [
+        924.85546875,
+        876
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 91683.333,
+      "frame": 5501,
+      "at": [
+        924.85546875,
+        876
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 91766.667,
+      "frame": 5506,
+      "at": [
+        924.85546875,
+        876
+      ],
+      "label": "tr:has-text('Cetirizine 10mg') button:has-text('Mutasi')",
+      "bbox": [
+        863.3203125,
+        855,
+        123.0703125,
+        42
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 91900,
+      "frame": 5514,
+      "selector": "text=Mutasi Persediaan & Batch Obat",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 92850,
+      "frame": 5571,
+      "from": [
+        924.85546875,
+        876
+      ],
+      "to": [
+        455.25,
+        870
+      ],
+      "dist_px": 469.6,
+      "move_ms": 929,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 93966.667,
+      "frame": 5638,
+      "at": [
+        455.25,
+        870
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 94050,
+      "frame": 5643,
+      "at": [
+        455.25,
+        870
+      ],
+      "label": "button:has-text('+ Buat Batch Baru')",
+      "bbox": [
+        316.5,
+        844.5,
+        277.5,
+        51
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 94533.333,
+      "frame": 5672,
+      "from": [
+        455.25,
+        870
+      ],
+      "to": [
+        398.84999999999997,
+        972
+      ],
+      "dist_px": 116.6,
+      "move_ms": 643.7,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 95366.667,
+      "frame": 5722,
+      "at": [
+        398.84999999999997,
+        972
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 95450,
+      "frame": 5727,
+      "at": [
+        398.84999999999997,
+        972
+      ],
+      "label": "input[placeholder='Contoh: B-PCT-2601']",
+      "bbox": [
+        316.5,
+        946.5,
+        274.5,
+        51
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 95816.667,
+      "frame": 5749,
+      "target": "input[placeholder='Contoh: B-PCT-2601']",
+      "text_len": 10,
+      "bbox": [
+        316.5,
+        946.5,
+        274.5,
+        51
+      ],
+      "end_vt_ms": 97150
+    },
+    {
+      "type": "key",
+      "vt_ms": 95816.667,
+      "frame": 5749,
+      "ch": "B",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 96066.667,
+      "frame": 5764,
+      "ch": "-",
+      "i": 1
+    },
+    {
+      "type": "key",
+      "vt_ms": 96200,
+      "frame": 5772,
+      "ch": "C",
+      "i": 2
+    },
+    {
+      "type": "key",
+      "vt_ms": 96333.333,
+      "frame": 5780,
+      "ch": "T",
+      "i": 3
+    },
+    {
+      "type": "key",
+      "vt_ms": 96433.333,
+      "frame": 5786,
+      "ch": "Z",
+      "i": 4
+    },
+    {
+      "type": "key",
+      "vt_ms": 96533.333,
+      "frame": 5792,
+      "ch": "-",
+      "i": 5
+    },
+    {
+      "type": "key",
+      "vt_ms": 96666.667,
+      "frame": 5800,
+      "ch": "2",
+      "i": 6
+    },
+    {
+      "type": "key",
+      "vt_ms": 96816.667,
+      "frame": 5809,
+      "ch": "7",
+      "i": 7
+    },
+    {
+      "type": "key",
+      "vt_ms": 96916.667,
+      "frame": 5815,
+      "ch": "1",
+      "i": 8
+    },
+    {
+      "type": "key",
+      "vt_ms": 97033.333,
+      "frame": 5822,
+      "ch": "0",
+      "i": 9
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 97150,
+      "frame": 5829,
+      "target": "input[placeholder='Contoh: B-PCT-2601']"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 97400,
+      "frame": 5844,
+      "from": [
+        528.5999999999999,
+        1258.5
+      ],
+      "to": [
+        477.59999999999997,
+        1114.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 98283.333,
+      "frame": 5897,
+      "at": [
+        477.59999999999997,
+        1114.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 98366.667,
+      "frame": 5902,
+      "at": [
+        477.59999999999997,
+        1114.5
+      ],
+      "label": "div:has(> label:has-text('Jumlah Kuantitas')) > input",
+      "bbox": [
+        294,
+        1074,
+        612,
+        81
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 98733.333,
+      "frame": 5924,
+      "target": "div:has(> label:has-text('Jumlah Kuantitas')) > input",
+      "text_len": 2,
+      "bbox": [
+        294,
+        1074,
+        612,
+        81
+      ],
+      "end_vt_ms": 99016.667
+    },
+    {
+      "type": "key",
+      "vt_ms": 98733.333,
+      "frame": 5924,
+      "ch": "2",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 98883.333,
+      "frame": 5933,
+      "ch": "5",
+      "i": 1
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 99016.667,
+      "frame": 5941,
+      "target": "div:has(> label:has-text('Jumlah Kuantitas')) > input"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 99266.667,
+      "frame": 5956,
+      "from": [
+        528.5999999999999,
+        1381.5
+      ],
+      "to": [
+        477.59999999999997,
+        1237.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 100150,
+      "frame": 6009,
+      "at": [
+        477.59999999999997,
+        1237.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 100233.333,
+      "frame": 6014,
+      "at": [
+        477.59999999999997,
+        1237.5
+      ],
+      "label": "input[placeholder*='Contoh: Penerimaan dari PBF']",
+      "bbox": [
+        294,
+        1209,
+        612,
+        57
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 100600,
+      "frame": 6036,
+      "target": "input[placeholder*='Contoh: Penerimaan dari PBF']",
+      "text_len": 26,
+      "bbox": [
+        294,
+        1209,
+        612,
+        57
+      ],
+      "end_vt_ms": 104083.333
+    },
+    {
+      "type": "key",
+      "vt_ms": 100600,
+      "frame": 6036,
+      "ch": "P",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 100733.333,
+      "frame": 6044,
+      "ch": "e",
+      "i": 1
+    },
+    {
+      "type": "key",
+      "vt_ms": 100866.667,
+      "frame": 6052,
+      "ch": "n",
+      "i": 2
+    },
+    {
+      "type": "key",
+      "vt_ms": 100983.333,
+      "frame": 6059,
+      "ch": "e",
+      "i": 3
+    },
+    {
+      "type": "key",
+      "vt_ms": 101083.333,
+      "frame": 6065,
+      "ch": "r",
+      "i": 4
+    },
+    {
+      "type": "key",
+      "vt_ms": 101183.333,
+      "frame": 6071,
+      "ch": "i",
+      "i": 5
+    },
+    {
+      "type": "key",
+      "vt_ms": 101316.667,
+      "frame": 6079,
+      "ch": "m",
+      "i": 6
+    },
+    {
+      "type": "key",
+      "vt_ms": 101466.667,
+      "frame": 6088,
+      "ch": "a",
+      "i": 7
+    },
+    {
+      "type": "key",
+      "vt_ms": 101600,
+      "frame": 6096,
+      "ch": "a",
+      "i": 8
+    },
+    {
+      "type": "key",
+      "vt_ms": 101683.333,
+      "frame": 6101,
+      "ch": "n",
+      "i": 9
+    },
+    {
+      "type": "key",
+      "vt_ms": 101800,
+      "frame": 6108,
+      "ch": " ",
+      "i": 10
+    },
+    {
+      "type": "key",
+      "vt_ms": 102100,
+      "frame": 6126,
+      "ch": "P",
+      "i": 11
+    },
+    {
+      "type": "key",
+      "vt_ms": 102250,
+      "frame": 6135,
+      "ch": "B",
+      "i": 12
+    },
+    {
+      "type": "key",
+      "vt_ms": 102366.667,
+      "frame": 6142,
+      "ch": "F",
+      "i": 13
+    },
+    {
+      "type": "key",
+      "vt_ms": 102516.667,
+      "frame": 6151,
+      "ch": " ",
+      "i": 14
+    },
+    {
+      "type": "key",
+      "vt_ms": 102650,
+      "frame": 6159,
+      "ch": "K",
+      "i": 15
+    },
+    {
+      "type": "key",
+      "vt_ms": 102783.333,
+      "frame": 6167,
+      "ch": "i",
+      "i": 16
+    },
+    {
+      "type": "key",
+      "vt_ms": 102916.667,
+      "frame": 6175,
+      "ch": "m",
+      "i": 17
+    },
+    {
+      "type": "key",
+      "vt_ms": 103166.667,
+      "frame": 6190,
+      "ch": "i",
+      "i": 18
+    },
+    {
+      "type": "key",
+      "vt_ms": 103266.667,
+      "frame": 6196,
+      "ch": "a",
+      "i": 19
+    },
+    {
+      "type": "key",
+      "vt_ms": 103350,
+      "frame": 6201,
+      "ch": " ",
+      "i": 20
+    },
+    {
+      "type": "key",
+      "vt_ms": 103533.333,
+      "frame": 6212,
+      "ch": "F",
+      "i": 21
+    },
+    {
+      "type": "key",
+      "vt_ms": 103633.333,
+      "frame": 6218,
+      "ch": "a",
+      "i": 22
+    },
+    {
+      "type": "key",
+      "vt_ms": 103716.667,
+      "frame": 6223,
+      "ch": "r",
+      "i": 23
+    },
+    {
+      "type": "key",
+      "vt_ms": 103816.667,
+      "frame": 6229,
+      "ch": "m",
+      "i": 24
+    },
+    {
+      "type": "key",
+      "vt_ms": 103933.333,
+      "frame": 6236,
+      "ch": "a",
+      "i": 25
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 104083.333,
+      "frame": 6245,
+      "target": "input[placeholder*='Contoh: Penerimaan dari PBF']"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 104533.333,
+      "frame": 6272,
+      "from": [
+        844.546875,
+        1498.5
+      ],
+      "to": [
+        793.546875,
+        1354.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 105416.667,
+      "frame": 6325,
+      "at": [
+        793.546875,
+        1354.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 105500,
+      "frame": 6330,
+      "at": [
+        793.546875,
+        1354.5
+      ],
+      "label": "button:has-text('Simpan Mutasi')",
+      "bbox": [
+        675.09375,
+        1321.5,
+        236.90625,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 105633.333,
+      "frame": 6338,
+      "selector": "text=Penyesuaian stok dan batch berhasil disimpan.",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 106183.333,
+      "frame": 6371,
+      "selector": "tr:has-text('Cetirizine 10mg') >> text=55 Strip",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 108550,
+      "frame": 6513,
+      "scene_id": "scene_04_restock_existing_medicine"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 109550,
+      "frame": 6573,
+      "scene_id": "scene_04_restock_existing_medicine"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 109550,
+      "frame": 6573,
+      "scene_id": "scene_05_inspect_batches"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 109550,
+      "frame": 6573,
+      "scene_id": "scene_05_inspect_batches",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_05_inspect_batches.wav",
+      "duration_ms": 14804,
+      "at_ms": 109750
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 124566.667,
+      "frame": 7474,
+      "scene_id": "scene_05_inspect_batches"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 124866.667,
+      "frame": 7492,
+      "scene_id": "scene_05_inspect_batches"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 124866.667,
+      "frame": 7492,
+      "from": [
+        550.546875,
+        1020
+      ],
+      "to": [
+        499.546875,
+        876
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 125750,
+      "frame": 7545,
+      "at": [
+        499.546875,
+        876
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 125833.333,
+      "frame": 7550,
+      "at": [
+        499.546875,
+        876
+      ],
+      "label": "tr:has-text('Cetirizine 10mg') button:has-text('2 Batch')",
+      "bbox": [
+        424.453125,
+        856.5,
+        150.1875,
+        39
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 125966.667,
+      "frame": 7558,
+      "selector": "text=Batch Aktif & Riwayat Lot",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 126516.667,
+      "frame": 7591,
+      "selector": "text=B-CTZ-2710",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 128866.667,
+      "frame": 7732,
+      "from": [
+        499.546875,
+        876
+      ],
+      "to": [
+        904.4765625,
+        1213.5
+      ],
+      "dist_px": 527.1,
+      "move_ms": 954.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 130016.667,
+      "frame": 7801,
+      "at": [
+        904.4765625,
+        1213.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 130100,
+      "frame": 7806,
+      "at": [
+        904.4765625,
+        1213.5
+      ],
+      "label": "button:has-text('Tutup')",
+      "bbox": [
+        848.953125,
+        1189.5,
+        111.046875,
+        48
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 131850,
+      "frame": 7911,
+      "scene_id": "scene_05_inspect_batches"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 132850,
+      "frame": 7971,
+      "scene_id": "scene_05_inspect_batches"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 132850,
+      "frame": 7971,
+      "scene_id": "scene_06_closing"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 132850,
+      "frame": 7971,
+      "scene_id": "scene_06_closing",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_183145_6bf835\\audio\\scene_06_closing.wav",
+      "duration_ms": 12760,
+      "at_ms": 133050
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 145816.667,
+      "frame": 8749,
+      "scene_id": "scene_06_closing"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 146116.667,
+      "frame": 8767,
+      "scene_id": "scene_06_closing"
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 148116.667,
+      "frame": 8887,
+      "scene_id": "scene_06_closing"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 150316.667,
+      "frame": 9019,
+      "scene_id": "scene_06_closing"
+    }
+  ]
+}

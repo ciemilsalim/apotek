@@ -1,0 +1,1178 @@
+{
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "scenes": {
+    "scene_01_intro_login": {
+      "text": "Halo Rekan-Rekan Operator dan Staf Farmasi, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari cara mengatur dan mencetak label stiker barcode obat melalui tampilan layar tablet.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 12472.0,
+      "words": [
+        {
+          "w": "Halo",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "Rekan-Rekan",
+          "s": 337.5,
+          "e": 762.5
+        },
+        {
+          "w": "Operator",
+          "s": 762.5,
+          "e": 1212.5
+        },
+        {
+          "w": "dan",
+          "s": 1212.5,
+          "e": 1387.5
+        },
+        {
+          "w": "Staf",
+          "s": 1387.5,
+          "e": 1637.5
+        },
+        {
+          "w": "Farmasi",
+          "s": 1637.5,
+          "e": 2325.0
+        },
+        {
+          "w": "selamat",
+          "s": 2612.5,
+          "e": 2962.5
+        },
+        {
+          "w": "datang",
+          "s": 2962.5,
+          "e": 3300.0
+        },
+        {
+          "w": "di",
+          "s": 3300.0,
+          "e": 3375.0
+        },
+        {
+          "w": "panduan",
+          "s": 3375.0,
+          "e": 3700.0
+        },
+        {
+          "w": "aplikasi",
+          "s": 3700.0,
+          "e": 4200.0
+        },
+        {
+          "w": "Apotek",
+          "s": 4200.0,
+          "e": 4562.5
+        },
+        {
+          "w": "Sehat",
+          "s": 4562.5,
+          "e": 5037.5
+        },
+        {
+          "w": "Hari",
+          "s": 6260.0,
+          "e": 6497.5
+        },
+        {
+          "w": "ini",
+          "s": 6497.5,
+          "e": 6810.0
+        },
+        {
+          "w": "kita",
+          "s": 6810.0,
+          "e": 7022.5
+        },
+        {
+          "w": "akan",
+          "s": 7022.5,
+          "e": 7197.5
+        },
+        {
+          "w": "mempelajari",
+          "s": 7197.5,
+          "e": 7685.0
+        },
+        {
+          "w": "cara",
+          "s": 7685.0,
+          "e": 7872.5
+        },
+        {
+          "w": "mengatur",
+          "s": 7872.5,
+          "e": 8310.0
+        },
+        {
+          "w": "dan",
+          "s": 8310.0,
+          "e": 8472.5
+        },
+        {
+          "w": "mencetak",
+          "s": 8472.5,
+          "e": 8822.5
+        },
+        {
+          "w": "label",
+          "s": 8822.5,
+          "e": 9072.5
+        },
+        {
+          "w": "stiker",
+          "s": 9072.5,
+          "e": 9385.0
+        },
+        {
+          "w": "barcode",
+          "s": 9385.0,
+          "e": 9722.5
+        },
+        {
+          "w": "obat",
+          "s": 9722.5,
+          "e": 10072.5
+        },
+        {
+          "w": "melalui",
+          "s": 10072.5,
+          "e": 10397.5
+        },
+        {
+          "w": "tampilan",
+          "s": 10397.5,
+          "e": 10797.5
+        },
+        {
+          "w": "layar",
+          "s": 10797.5,
+          "e": 11060.0
+        },
+        {
+          "w": "tablet",
+          "s": 11060.0,
+          "e": 11622.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "aad6bc9c2cfa7014fe2eb986cf4efd968b5824dcb8267d125a4aa261e77bbf6d"
+    },
+    "scene_02_nav_medicines": {
+      "text": "Setelah masuk ke Beranda Operator, ketuk kartu menu Katalog Obat dan Stok. Pada daftar obat ini, setiap baris produk dilengkapi tombol khusus bergambar barcode di kolom aksi sebelah kanan.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_02_nav_medicines.wav",
+      "duration_ms": 11588.0,
+      "words": [
+        {
+          "w": "Setelah",
+          "s": 112.5,
+          "e": 425.0
+        },
+        {
+          "w": "masuk",
+          "s": 425.0,
+          "e": 700.0
+        },
+        {
+          "w": "ke",
+          "s": 700.0,
+          "e": 762.5
+        },
+        {
+          "w": "Beranda",
+          "s": 762.5,
+          "e": 1050.0
+        },
+        {
+          "w": "Operator",
+          "s": 1050.0,
+          "e": 1687.5
+        },
+        {
+          "w": "ketuk",
+          "s": 1962.5,
+          "e": 2200.0
+        },
+        {
+          "w": "kartu",
+          "s": 2200.0,
+          "e": 2437.5
+        },
+        {
+          "w": "menu",
+          "s": 2437.5,
+          "e": 2637.5
+        },
+        {
+          "w": "Katalog",
+          "s": 2637.5,
+          "e": 2962.5
+        },
+        {
+          "w": "Obat",
+          "s": 2962.5,
+          "e": 3287.5
+        },
+        {
+          "w": "dan",
+          "s": 3287.5,
+          "e": 3487.5
+        },
+        {
+          "w": "Stok",
+          "s": 3487.5,
+          "e": 3887.5
+        },
+        {
+          "w": "Pada",
+          "s": 5100.5,
+          "e": 5313.0
+        },
+        {
+          "w": "daftar",
+          "s": 5313.0,
+          "e": 5600.5
+        },
+        {
+          "w": "obat",
+          "s": 5600.5,
+          "e": 5825.5
+        },
+        {
+          "w": "ini",
+          "s": 5825.5,
+          "e": 6288.0
+        },
+        {
+          "w": "setiap",
+          "s": 6575.5,
+          "e": 6900.5
+        },
+        {
+          "w": "baris",
+          "s": 6900.5,
+          "e": 7113.0
+        },
+        {
+          "w": "produk",
+          "s": 7113.0,
+          "e": 7413.0
+        },
+        {
+          "w": "dilengkapi",
+          "s": 7413.0,
+          "e": 7813.0
+        },
+        {
+          "w": "tombol",
+          "s": 7813.0,
+          "e": 8088.0
+        },
+        {
+          "w": "khusus",
+          "s": 8088.0,
+          "e": 8475.5
+        },
+        {
+          "w": "bergambar",
+          "s": 8475.5,
+          "e": 8875.5
+        },
+        {
+          "w": "barcode",
+          "s": 8875.5,
+          "e": 9275.5
+        },
+        {
+          "w": "di",
+          "s": 9275.5,
+          "e": 9363.0
+        },
+        {
+          "w": "kolom",
+          "s": 9363.0,
+          "e": 9600.5
+        },
+        {
+          "w": "aksi",
+          "s": 9600.5,
+          "e": 9925.5
+        },
+        {
+          "w": "sebelah",
+          "s": 9925.5,
+          "e": 10250.5
+        },
+        {
+          "w": "kanan",
+          "s": 10250.5,
+          "e": 10738.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "88a00580a23c90e70906bce38bca55347a2dc6e5db158e5e1f50c446f58dd420"
+    },
+    "scene_03_open_barcode_modal_and_size": {
+      "text": "Untuk mengatur label stiker pada Paracetamol lima ratus miligram, ketuk ikon Cetak Stiker Barcode. Jendela pengaturan akan menampilkan pratinjau stiker secara langsung, tombol salin kode SKU, serta pilihan ukuran stiker empat puluh kali tiga puluh milimeter maupun ukuran standar lima puluh kali tiga puluh milimeter.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_03_open_barcode_modal_and_size.wav",
+      "duration_ms": 17564.0,
+      "words": [
+        {
+          "w": "Untuk",
+          "s": 112.5,
+          "e": 375.0
+        },
+        {
+          "w": "mengatur",
+          "s": 375.0,
+          "e": 687.5
+        },
+        {
+          "w": "label",
+          "s": 687.5,
+          "e": 937.5
+        },
+        {
+          "w": "stiker",
+          "s": 937.5,
+          "e": 1337.5
+        },
+        {
+          "w": "pada",
+          "s": 1337.5,
+          "e": 1537.5
+        },
+        {
+          "w": "Paracetamol",
+          "s": 1537.5,
+          "e": 2112.5
+        },
+        {
+          "w": "lima",
+          "s": 2112.5,
+          "e": 2300.0
+        },
+        {
+          "w": "ratus",
+          "s": 2300.0,
+          "e": 2562.5
+        },
+        {
+          "w": "miligram",
+          "s": 2562.5,
+          "e": 3162.5
+        },
+        {
+          "w": "ketuk",
+          "s": 3475.0,
+          "e": 3687.5
+        },
+        {
+          "w": "ikon",
+          "s": 3687.5,
+          "e": 3987.5
+        },
+        {
+          "w": "Cetak",
+          "s": 3987.5,
+          "e": 4262.5
+        },
+        {
+          "w": "Stiker",
+          "s": 4262.5,
+          "e": 4587.5
+        },
+        {
+          "w": "Barcode",
+          "s": 4587.5,
+          "e": 5125.0
+        },
+        {
+          "w": "Jendela",
+          "s": 6348.5,
+          "e": 6736.0
+        },
+        {
+          "w": "pengaturan",
+          "s": 6736.0,
+          "e": 7186.0
+        },
+        {
+          "w": "akan",
+          "s": 7186.0,
+          "e": 7386.0
+        },
+        {
+          "w": "menampilkan",
+          "s": 7386.0,
+          "e": 7898.5
+        },
+        {
+          "w": "pratinjau",
+          "s": 7898.5,
+          "e": 8336.0
+        },
+        {
+          "w": "stiker",
+          "s": 8336.0,
+          "e": 8686.0
+        },
+        {
+          "w": "secara",
+          "s": 8686.0,
+          "e": 9011.0
+        },
+        {
+          "w": "langsung",
+          "s": 9011.0,
+          "e": 9548.5
+        },
+        {
+          "w": "tombol",
+          "s": 9823.5,
+          "e": 10148.5
+        },
+        {
+          "w": "salin",
+          "s": 10148.5,
+          "e": 10411.0
+        },
+        {
+          "w": "kode",
+          "s": 10411.0,
+          "e": 10598.5
+        },
+        {
+          "w": "SKU",
+          "s": 10598.5,
+          "e": 11211.0
+        },
+        {
+          "w": "serta",
+          "s": 11486.0,
+          "e": 11761.0
+        },
+        {
+          "w": "pilihan",
+          "s": 11761.0,
+          "e": 12061.0
+        },
+        {
+          "w": "ukuran",
+          "s": 12061.0,
+          "e": 12323.5
+        },
+        {
+          "w": "stiker",
+          "s": 12323.5,
+          "e": 12648.5
+        },
+        {
+          "w": "empat",
+          "s": 12648.5,
+          "e": 12861.0
+        },
+        {
+          "w": "puluh",
+          "s": 12861.0,
+          "e": 13023.5
+        },
+        {
+          "w": "kali",
+          "s": 13023.5,
+          "e": 13223.5
+        },
+        {
+          "w": "tiga",
+          "s": 13223.5,
+          "e": 13448.5
+        },
+        {
+          "w": "puluh",
+          "s": 13448.5,
+          "e": 13623.5
+        },
+        {
+          "w": "milimeter",
+          "s": 13623.5,
+          "e": 14073.5
+        },
+        {
+          "w": "maupun",
+          "s": 14073.5,
+          "e": 14386.0
+        },
+        {
+          "w": "ukuran",
+          "s": 14386.0,
+          "e": 14673.5
+        },
+        {
+          "w": "standar",
+          "s": 14673.5,
+          "e": 15073.5
+        },
+        {
+          "w": "lima",
+          "s": 15073.5,
+          "e": 15261.0
+        },
+        {
+          "w": "puluh",
+          "s": 15261.0,
+          "e": 15448.5
+        },
+        {
+          "w": "kali",
+          "s": 15448.5,
+          "e": 15661.0
+        },
+        {
+          "w": "tiga",
+          "s": 15661.0,
+          "e": 15898.5
+        },
+        {
+          "w": "puluh",
+          "s": 15898.5,
+          "e": 16086.0
+        },
+        {
+          "w": "milimeter",
+          "s": 16086.0,
+          "e": 16723.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "5986b7e9fc2db6d01d3d35d5963742722e5f255166fb0999d0bbc75e1844146b"
+    },
+    "scene_04_configure_format_quantity_elements": {
+      "text": "Selanjutnya, kita dapat memilih format Kertas A empat Grid atau Stiker Roll Thermal, serta menentukan jumlah cetak mulai dari sepuluh stiker hingga menyesuaikan jumlah stok tersedia. Kita juga bebas mengatur tampilan informasi Nama Apotek, Harga Jual, dan Tanggal Kedaluwarsa pada label sebelum mencetak.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_04_configure_format_quantity_elements.wav",
+      "duration_ms": 17756.0,
+      "words": [
+        {
+          "w": "Selanjutnya",
+          "s": 112.5,
+          "e": 887.5
+        },
+        {
+          "w": "kita",
+          "s": 1100.0,
+          "e": 1312.5
+        },
+        {
+          "w": "dapat",
+          "s": 1312.5,
+          "e": 1537.5
+        },
+        {
+          "w": "memilih",
+          "s": 1537.5,
+          "e": 1812.5
+        },
+        {
+          "w": "format",
+          "s": 1812.5,
+          "e": 2087.5
+        },
+        {
+          "w": "Kertas",
+          "s": 2087.5,
+          "e": 2425.0
+        },
+        {
+          "w": "A",
+          "s": 2425.0,
+          "e": 2562.5
+        },
+        {
+          "w": "empat",
+          "s": 2562.5,
+          "e": 2812.5
+        },
+        {
+          "w": "Grid",
+          "s": 2812.5,
+          "e": 3087.5
+        },
+        {
+          "w": "atau",
+          "s": 3087.5,
+          "e": 3312.5
+        },
+        {
+          "w": "Stiker",
+          "s": 3312.5,
+          "e": 3650.0
+        },
+        {
+          "w": "Roll",
+          "s": 3650.0,
+          "e": 3825.0
+        },
+        {
+          "w": "Thermal",
+          "s": 3825.0,
+          "e": 4400.0
+        },
+        {
+          "w": "serta",
+          "s": 4675.0,
+          "e": 4962.5
+        },
+        {
+          "w": "menentukan",
+          "s": 4962.5,
+          "e": 5387.5
+        },
+        {
+          "w": "jumlah",
+          "s": 5387.5,
+          "e": 5650.0
+        },
+        {
+          "w": "cetak",
+          "s": 5650.0,
+          "e": 5962.5
+        },
+        {
+          "w": "mulai",
+          "s": 5962.5,
+          "e": 6200.0
+        },
+        {
+          "w": "dari",
+          "s": 6200.0,
+          "e": 6362.5
+        },
+        {
+          "w": "sepuluh",
+          "s": 6362.5,
+          "e": 6650.0
+        },
+        {
+          "w": "stiker",
+          "s": 6650.0,
+          "e": 7025.0
+        },
+        {
+          "w": "hingga",
+          "s": 7025.0,
+          "e": 7312.5
+        },
+        {
+          "w": "menyesuaikan",
+          "s": 7312.5,
+          "e": 7912.5
+        },
+        {
+          "w": "jumlah",
+          "s": 7912.5,
+          "e": 8200.0
+        },
+        {
+          "w": "stok",
+          "s": 8200.0,
+          "e": 8437.5
+        },
+        {
+          "w": "tersedia",
+          "s": 8437.5,
+          "e": 9087.5
+        },
+        {
+          "w": "Kita",
+          "s": 10308.5,
+          "e": 10533.5
+        },
+        {
+          "w": "juga",
+          "s": 10533.5,
+          "e": 10758.5
+        },
+        {
+          "w": "bebas",
+          "s": 10758.5,
+          "e": 11096.0
+        },
+        {
+          "w": "mengatur",
+          "s": 11096.0,
+          "e": 11383.5
+        },
+        {
+          "w": "tampilan",
+          "s": 11383.5,
+          "e": 11758.5
+        },
+        {
+          "w": "informasi",
+          "s": 11758.5,
+          "e": 12283.5
+        },
+        {
+          "w": "Nama",
+          "s": 12283.5,
+          "e": 12471.0
+        },
+        {
+          "w": "Apotek",
+          "s": 12471.0,
+          "e": 12971.0
+        },
+        {
+          "w": "Harga",
+          "s": 13233.5,
+          "e": 13533.5
+        },
+        {
+          "w": "Jual",
+          "s": 13533.5,
+          "e": 14046.0
+        },
+        {
+          "w": "dan",
+          "s": 14333.5,
+          "e": 14571.0
+        },
+        {
+          "w": "Tanggal",
+          "s": 14571.0,
+          "e": 14858.5
+        },
+        {
+          "w": "Kedaluwarsa",
+          "s": 14858.5,
+          "e": 15421.0
+        },
+        {
+          "w": "pada",
+          "s": 15421.0,
+          "e": 15621.0
+        },
+        {
+          "w": "label",
+          "s": 15621.0,
+          "e": 15958.5
+        },
+        {
+          "w": "sebelum",
+          "s": 15958.5,
+          "e": 16296.0
+        },
+        {
+          "w": "mencetak",
+          "s": 16296.0,
+          "e": 16908.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "912553158bb7d6b89aa54d9ad0c1893d020e453b5c6b2efe72bbb8ad42a1cf5c"
+    },
+    "scene_05_generate_custom_barcode_sku": {
+      "text": "Apabila kemasan obat belum memiliki kode barcode bawaan, ketuk tombol Ubah pada baris obat terkait lalu tekan tombol Buat Barcode untuk menghasilkan kode dua belas digit otomatis. Setelah disimpan, buka kembali pengaturan stiker barcode untuk melihat hasil label dua belas digit yang siap dicetak.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_05_generate_custom_barcode_sku.wav",
+      "duration_ms": 16700.0,
+      "words": [
+        {
+          "w": "Apabila",
+          "s": 112.5,
+          "e": 512.5
+        },
+        {
+          "w": "kemasan",
+          "s": 512.5,
+          "e": 850.0
+        },
+        {
+          "w": "obat",
+          "s": 850.0,
+          "e": 1162.5
+        },
+        {
+          "w": "belum",
+          "s": 1162.5,
+          "e": 1350.0
+        },
+        {
+          "w": "memiliki",
+          "s": 1350.0,
+          "e": 1700.0
+        },
+        {
+          "w": "kode",
+          "s": 1700.0,
+          "e": 1900.0
+        },
+        {
+          "w": "barcode",
+          "s": 1900.0,
+          "e": 2225.0
+        },
+        {
+          "w": "bawaan",
+          "s": 2225.0,
+          "e": 2850.0
+        },
+        {
+          "w": "ketuk",
+          "s": 3162.5,
+          "e": 3375.0
+        },
+        {
+          "w": "tombol",
+          "s": 3375.0,
+          "e": 3637.5
+        },
+        {
+          "w": "Ubah",
+          "s": 3637.5,
+          "e": 3912.5
+        },
+        {
+          "w": "pada",
+          "s": 3912.5,
+          "e": 4100.0
+        },
+        {
+          "w": "baris",
+          "s": 4100.0,
+          "e": 4337.5
+        },
+        {
+          "w": "obat",
+          "s": 4337.5,
+          "e": 4612.5
+        },
+        {
+          "w": "terkait",
+          "s": 4612.5,
+          "e": 4962.5
+        },
+        {
+          "w": "lalu",
+          "s": 4962.5,
+          "e": 5200.0
+        },
+        {
+          "w": "tekan",
+          "s": 5200.0,
+          "e": 5462.5
+        },
+        {
+          "w": "tombol",
+          "s": 5462.5,
+          "e": 5737.5
+        },
+        {
+          "w": "Buat",
+          "s": 5737.5,
+          "e": 5925.0
+        },
+        {
+          "w": "Barcode",
+          "s": 5925.0,
+          "e": 6337.5
+        },
+        {
+          "w": "untuk",
+          "s": 6337.5,
+          "e": 6575.0
+        },
+        {
+          "w": "menghasilkan",
+          "s": 6575.0,
+          "e": 7125.0
+        },
+        {
+          "w": "kode",
+          "s": 7125.0,
+          "e": 7375.0
+        },
+        {
+          "w": "dua",
+          "s": 7375.0,
+          "e": 7537.5
+        },
+        {
+          "w": "belas",
+          "s": 7537.5,
+          "e": 7787.5
+        },
+        {
+          "w": "digit",
+          "s": 7787.5,
+          "e": 8125.0
+        },
+        {
+          "w": "otomatis",
+          "s": 8125.0,
+          "e": 8862.5
+        },
+        {
+          "w": "Setelah",
+          "s": 10092.5,
+          "e": 10417.5
+        },
+        {
+          "w": "disimpan",
+          "s": 10417.5,
+          "e": 11055.0
+        },
+        {
+          "w": "buka",
+          "s": 11342.5,
+          "e": 11592.5
+        },
+        {
+          "w": "kembali",
+          "s": 11592.5,
+          "e": 11892.5
+        },
+        {
+          "w": "pengaturan",
+          "s": 11892.5,
+          "e": 12280.0
+        },
+        {
+          "w": "stiker",
+          "s": 12280.0,
+          "e": 12567.5
+        },
+        {
+          "w": "barcode",
+          "s": 12567.5,
+          "e": 12992.5
+        },
+        {
+          "w": "untuk",
+          "s": 12992.5,
+          "e": 13217.5
+        },
+        {
+          "w": "melihat",
+          "s": 13217.5,
+          "e": 13505.0
+        },
+        {
+          "w": "hasil",
+          "s": 13505.0,
+          "e": 13792.5
+        },
+        {
+          "w": "label",
+          "s": 13792.5,
+          "e": 14080.0
+        },
+        {
+          "w": "dua",
+          "s": 14080.0,
+          "e": 14242.5
+        },
+        {
+          "w": "belas",
+          "s": 14242.5,
+          "e": 14480.0
+        },
+        {
+          "w": "digit",
+          "s": 14480.0,
+          "e": 14842.5
+        },
+        {
+          "w": "yang",
+          "s": 14842.5,
+          "e": 15005.0
+        },
+        {
+          "w": "siap",
+          "s": 15005.0,
+          "e": 15242.5
+        },
+        {
+          "w": "dicetak",
+          "s": 15242.5,
+          "e": 15855.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "01bdd8cec8866d728ac5e39032f1f37310f05b2811fa3f8d70e0704e18ea044e"
+    },
+    "scene_06_closing": {
+      "text": "Pengaturan label stiker barcode yang rapi dan terstandar akan mempercepat pemindaian kasir serta mempermudah identifikasi rak penyimpanan obat setiap hari. Terima kasih telah mengikuti panduan ini, dan selamat bertugas melayani kesehatan masyarakat.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_06_closing.wav",
+      "duration_ms": 14080.0,
+      "words": [
+        {
+          "w": "Pengaturan",
+          "s": 100.0,
+          "e": 562.5
+        },
+        {
+          "w": "label",
+          "s": 562.5,
+          "e": 812.5
+        },
+        {
+          "w": "stiker",
+          "s": 812.5,
+          "e": 1112.5
+        },
+        {
+          "w": "barcode",
+          "s": 1112.5,
+          "e": 1500.0
+        },
+        {
+          "w": "yang",
+          "s": 1500.0,
+          "e": 1662.5
+        },
+        {
+          "w": "rapi",
+          "s": 1662.5,
+          "e": 1950.0
+        },
+        {
+          "w": "dan",
+          "s": 1950.0,
+          "e": 2112.5
+        },
+        {
+          "w": "terstandar",
+          "s": 2112.5,
+          "e": 2637.5
+        },
+        {
+          "w": "akan",
+          "s": 2637.5,
+          "e": 2900.0
+        },
+        {
+          "w": "mempercepat",
+          "s": 2900.0,
+          "e": 3350.0
+        },
+        {
+          "w": "pemindaian",
+          "s": 3350.0,
+          "e": 3775.0
+        },
+        {
+          "w": "kasir",
+          "s": 3775.0,
+          "e": 4112.5
+        },
+        {
+          "w": "serta",
+          "s": 4112.5,
+          "e": 4437.5
+        },
+        {
+          "w": "mempermudah",
+          "s": 4437.5,
+          "e": 4925.0
+        },
+        {
+          "w": "identifikasi",
+          "s": 4925.0,
+          "e": 5662.5
+        },
+        {
+          "w": "rak",
+          "s": 5662.5,
+          "e": 5850.0
+        },
+        {
+          "w": "penyimpanan",
+          "s": 5850.0,
+          "e": 6275.0
+        },
+        {
+          "w": "obat",
+          "s": 6275.0,
+          "e": 6612.5
+        },
+        {
+          "w": "setiap",
+          "s": 6612.5,
+          "e": 6950.0
+        },
+        {
+          "w": "hari",
+          "s": 6950.0,
+          "e": 7387.5
+        },
+        {
+          "w": "Terima",
+          "s": 8624.5,
+          "e": 8849.5
+        },
+        {
+          "w": "kasih",
+          "s": 8849.5,
+          "e": 9162.0
+        },
+        {
+          "w": "telah",
+          "s": 9162.0,
+          "e": 9337.0
+        },
+        {
+          "w": "mengikuti",
+          "s": 9337.0,
+          "e": 9699.5
+        },
+        {
+          "w": "panduan",
+          "s": 9699.5,
+          "e": 10024.5
+        },
+        {
+          "w": "ini",
+          "s": 10024.5,
+          "e": 10462.0
+        },
+        {
+          "w": "dan",
+          "s": 10774.5,
+          "e": 10987.0
+        },
+        {
+          "w": "selamat",
+          "s": 10987.0,
+          "e": 11324.5
+        },
+        {
+          "w": "bertugas",
+          "s": 11324.5,
+          "e": 11774.5
+        },
+        {
+          "w": "melayani",
+          "s": 11774.5,
+          "e": 12149.5
+        },
+        {
+          "w": "kesehatan",
+          "s": 12149.5,
+          "e": 12612.0
+        },
+        {
+          "w": "masyarakat",
+          "s": 12612.0,
+          "e": 13237.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "044894bf740cc8da645faa25734430f8ed8f38bccab33404ac87cd599caf17f8"
+    }
+  }
+}

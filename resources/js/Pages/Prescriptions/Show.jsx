@@ -92,6 +92,7 @@ export default function PrescriptionShow({ prescription }) {
                     <div className="flex items-center gap-2">
                         <Link
                             href={route('prescriptions.etiket', prescription.id)}
+                            id="btn_print_etiket"
                             className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 transition active:scale-[0.98]"
                         >
                             <Printer className="h-4 w-4" />
@@ -101,6 +102,7 @@ export default function PrescriptionShow({ prescription }) {
                         {prescription.status === 'pending' && (
                             <button
                                 type="button"
+                                id="btn_mark_processed"
                                 onClick={() => updateStatus('processed')}
                                 className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 transition active:scale-[0.98]"
                             >
@@ -169,7 +171,8 @@ export default function PrescriptionShow({ prescription }) {
 
                                     {/* Ingredients Table */}
                                     <div className="rounded-xl bg-white border border-slate-200/80 overflow-hidden shadow-xs">
-                                        <table className="min-w-full text-left text-xs">
+                                        <div className="overflow-x-auto">
+                                            <table className="min-w-full text-left text-xs">
                                             <thead className="bg-slate-50/90 border-b border-slate-200/80 text-slate-600 font-extrabold uppercase text-[10px] tracking-wider">
                                                 <tr>
                                                     <th className="px-3.5 py-2.5">Bahan Obat</th>
@@ -201,6 +204,7 @@ export default function PrescriptionShow({ prescription }) {
                                                 ))}
                                             </tbody>
                                         </table>
+                                        </div>
                                     </div>
 
                                     {parseFloat(item.service_fee) > 0 && (

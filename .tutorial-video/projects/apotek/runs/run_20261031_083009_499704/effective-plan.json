@@ -1,0 +1,350 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Tebus Resep Dokter di Kasir — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login_kasir",
+      "narration": "Halo Rekan-Rekan Kasir Apotek Sehat. Pada panduan kali ini, kita akan mempelajari cara melakukan penebusan resep dokter di kasir penjualan menggunakan tampilan tablet. Pertama, masuk ke sistem menggunakan akun kasir.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Kasir Apotek Sehat. Pada panduan kali ini, kita akan mempelajari cara melakukan penebusan resep dokter di kasir penjualan menggunakan tampilan tablet.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Pertama, masuk ke sistem menggunakan akun kasir.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Kasir')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Rian Pratama (Kasir)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "a[data-tour='dashboard-pos']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "input[data-tour='pos-search-input']"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_pos_open_tebus_resep_modal",
+      "narration": "Pada antarmuka kasir tablet, perhatikan tombol Tebus Resep di bagian atas. Tombol ini dilengkapi indikator angka hijau yang menandakan adanya resep dokter yang siap dilayani. Klik tombol Tebus Resep untuk membuka daftar resep.",
+      "narration_segments": [
+        {
+          "text": "Pada antarmuka kasir tablet, perhatikan tombol Tebus Resep di bagian atas.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Tombol ini dilengkapi indikator angka hijau yang menandakan adanya resep dokter yang siap dilayani.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Klik tombol Tebus Resep untuk membuka daftar resep.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "wait_for",
+          "selector": "button[data-tour='pos-prescriptions-btn']"
+        },
+        {
+          "do": "move",
+          "target": "button[data-tour='pos-prescriptions-btn']"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "button[data-tour='pos-prescriptions-btn']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Pilih Resep Dokter untuk Ditebus"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_03_review_prescription_modal",
+      "narration": "Modal ini menampilkan daftar resep aktif. Di sini terlihat nomor resep RSP-20261031-0001 untuk pasien Ananda Rizky Pratama dari dokter spesialis anak Hendra Setiawan. Status resep ini Siap Ditebus dengan formula obat racikan puyer serta sirup.",
+      "narration_segments": [
+        {
+          "text": "Modal ini menampilkan daftar resep aktif.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Di sini terlihat nomor resep RSP-20261031-0001 untuk pasien Ananda Rizky Pratama dari dokter spesialis anak Hendra Setiawan.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Status resep ini Siap Ditebus dengan formula obat racikan puyer serta sirup.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "wait_for",
+          "selector": "text=RSP-20261031-0001"
+        },
+        {
+          "do": "move",
+          "target": "text=Ananda Rizky Pratama"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Siap Ditebus"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "button:has-text('Muat ke Kasir')"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_04_load_prescription_to_cart",
+      "narration": "Klik tombol Muat ke Kasir. Sistem secara otomatis memindahkan seluruh item obat ke keranjang penjualan, menampilkan banner resep aktif, dan mengisi nama pasien secara instan tanpa perlu input manual.",
+      "narration_segments": [
+        {
+          "text": "Klik tombol Muat ke Kasir.",
+          "pause_after_ms": 220
+        },
+        {
+          "text": "Sistem secara otomatis memindahkan seluruh item obat ke keranjang penjualan, menampilkan banner resep aktif, dan mengisi nama pasien secara instan tanpa perlu input manual.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Muat ke Kasir')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Menebus Resep"
+        },
+        {
+          "do": "move",
+          "target": "text=Menebus Resep"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "#customer_name"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "move",
+          "target": "text=Paracetamol 500mg"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "move",
+          "target": "text=OBH Tropica Plus Anak 60ml"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_05_payment_cash_quick_nominal",
+      "narration": "Total belanja obat resep adalah lima puluh ribu rupiah. Untuk mempercepat transaksi tunai, klik tombol nominal cepat seratus ribu rupiah, dan kalkulator kasir langsung menghitung uang kembalian lima puluh ribu rupiah secara akurat.",
+      "narration_segments": [
+        {
+          "text": "Total belanja obat resep adalah lima puluh ribu rupiah.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Untuk mempercepat transaksi tunai, klik tombol nominal cepat seratus ribu rupiah, dan kalkulator kasir langsung menghitung uang kembalian lima puluh ribu rupiah secara akurat.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "text=Total Tagihan"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('100rb')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Kembalian"
+        },
+        {
+          "do": "move",
+          "target": "text=Kembalian"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_06_checkout_and_receipt",
+      "narration": "Setelah pembayaran sesuai, klik tombol Bayar dan Selesaikan. Transaksi berhasil disimpan dengan alokasi stok FEFO otomatis, status resep dokter berganti menjadi selesai, dan struk kasir termal siap dicetak lengkap dengan identitas resep. Penebusan resep di kasir selesai.",
+      "narration_segments": [
+        {
+          "text": "Setelah pembayaran sesuai, klik tombol Bayar dan Selesaikan.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Transaksi berhasil disimpan dengan alokasi stok FEFO otomatis, status resep dokter berganti menjadi selesai, dan struk kasir termal siap dicetak lengkap dengan identitas resep.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Penebusan resep di kasir selesai.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "#btn_checkout_pos"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Transaksi Berhasil!"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Ananda Rizky Pratama"
+        },
+        {
+          "do": "hold",
+          "ms": 900
+        },
+        {
+          "do": "move",
+          "target": "button:has-text('Cetak')"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Transaksi Baru')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "input[data-tour='pos-search-input']"
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        }
+      ],
+      "result_hold_ms": 1200
+    }
+  ]
+}

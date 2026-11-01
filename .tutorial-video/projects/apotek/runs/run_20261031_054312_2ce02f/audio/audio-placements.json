@@ -1,0 +1,445 @@
+{
+  "sample_rate": 48000,
+  "source": "recording\\events-tablet.json",
+  "background_music": {
+    "enabled": true,
+    "genre": "upbeat_jazz",
+    "expected_sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa",
+    "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "base_volume": 0.16,
+    "ducking_volume": 0.045,
+    "ducking_attack_ms": 200,
+    "ducking_release_ms": 500,
+    "fade_in_ms": 1200,
+    "fade_out_ms": 2500,
+    "loop": true,
+    "tempo_bpm": 80,
+    "instruments": "rhodes_piano, electric_soul_bass, soul_pocket_drums, brushed_hihat, rhodes_bell_chimes",
+    "license": "Royalty-Free Deterministic Procedural Composition (Skill app-tutorial-video)",
+    "file_rel": "resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "sha256_verified": true,
+    "sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa"
+  },
+  "bgm_acoustics": {
+    "bgm_present": true,
+    "ducked_bgm_rms_dbfs": -45.76,
+    "pause_bgm_rms_dbfs": -35.33,
+    "speech_master_rms_dbfs": -18.36,
+    "measured_voice_advantage_db": 27.4,
+    "measured_ducking_attenuation_db": 10.44,
+    "audible": false
+  },
+  "placements": [
+    {
+      "kind": "narration",
+      "at_ms": 200,
+      "dur_ms": 13624.0,
+      "ref": "scene_01_intro_login"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 15100,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Petugas Stok')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 16750,
+      "dur_ms": 45.0,
+      "ref": "button[type='submit']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 19950,
+      "dur_ms": 15716.0,
+      "ref": "scene_02_nav_expiries_overview"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 36933.333,
+      "dur_ms": 45.0,
+      "ref": "main a[href*='expiries']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 41933.333,
+      "dur_ms": 15932.0,
+      "ref": "scene_03_filter_expired_batch"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 59133.333,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Kadaluarsa')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 62050,
+      "dur_ms": 45.0,
+      "ref": "tr:has-text('EXP-AMX-2026') button:has-text('Karantina / Retur')"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 65550,
+      "dur_ms": 14420.0,
+      "ref": "scene_04_submit_quarantine"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 81250,
+      "dur_ms": 45.0,
+      "ref": "input#quarantine_notes"
+    },
+    {
+      "kind": "key",
+      "at_ms": 81616.667,
+      "dur_ms": 30.0,
+      "ref": "R"
+    },
+    {
+      "kind": "key",
+      "at_ms": 81750,
+      "dur_ms": 30.0,
+      "ref": "e"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82000,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82150,
+      "dur_ms": 30.0,
+      "ref": "u"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82250,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82333.333,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 82483.333,
+      "dur_ms": 30.0,
+      "ref": "d"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82600,
+      "dur_ms": 30.0,
+      "ref": "i"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82700,
+      "dur_ms": 30.0,
+      "ref": "s"
+    },
+    {
+      "kind": "key",
+      "at_ms": 82800,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83066.667,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83300,
+      "dur_ms": 30.0,
+      "ref": "i"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83400,
+      "dur_ms": 30.0,
+      "ref": "b"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83516.667,
+      "dur_ms": 30.0,
+      "ref": "u"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83650,
+      "dur_ms": 30.0,
+      "ref": "t"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83750,
+      "dur_ms": 30.0,
+      "ref": "o"
+    },
+    {
+      "kind": "key",
+      "at_ms": 83850,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 84083.333,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 84250,
+      "dur_ms": 30.0,
+      "ref": "P"
+    },
+    {
+      "kind": "key",
+      "at_ms": 84366.667,
+      "dur_ms": 30.0,
+      "ref": "B"
+    },
+    {
+      "kind": "key",
+      "at_ms": 84483.333,
+      "dur_ms": 30.0,
+      "ref": "F"
+    },
+    {
+      "kind": "key",
+      "at_ms": 84750,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 84916.667,
+      "dur_ms": 30.0,
+      "ref": "K"
+    },
+    {
+      "kind": "key",
+      "at_ms": 85033.333,
+      "dur_ms": 30.0,
+      "ref": "i"
+    },
+    {
+      "kind": "key",
+      "at_ms": 85133.333,
+      "dur_ms": 30.0,
+      "ref": "m"
+    },
+    {
+      "kind": "key",
+      "at_ms": 85216.667,
+      "dur_ms": 30.0,
+      "ref": "i"
+    },
+    {
+      "kind": "key",
+      "at_ms": 85316.667,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 85450,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 85650,
+      "dur_ms": 30.0,
+      "ref": "F"
+    },
+    {
+      "kind": "key",
+      "at_ms": 85766.667,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 85916.667,
+      "dur_ms": 30.0,
+      "ref": "r"
+    },
+    {
+      "kind": "key",
+      "at_ms": 86050,
+      "dur_ms": 30.0,
+      "ref": "m"
+    },
+    {
+      "kind": "key",
+      "at_ms": 86300,
+      "dur_ms": 30.0,
+      "ref": "a"
+    },
+    {
+      "kind": "key",
+      "at_ms": 86400,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 86566.667,
+      "dur_ms": 30.0,
+      "ref": "n"
+    },
+    {
+      "kind": "key",
+      "at_ms": 86666.667,
+      "dur_ms": 30.0,
+      "ref": "o"
+    },
+    {
+      "kind": "key",
+      "at_ms": 86766.667,
+      "dur_ms": 30.0,
+      "ref": "."
+    },
+    {
+      "kind": "key",
+      "at_ms": 86966.667,
+      "dur_ms": 30.0,
+      "ref": " "
+    },
+    {
+      "kind": "key",
+      "at_ms": 87266.667,
+      "dur_ms": 30.0,
+      "ref": "R"
+    },
+    {
+      "kind": "key",
+      "at_ms": 87400,
+      "dur_ms": 30.0,
+      "ref": "T"
+    },
+    {
+      "kind": "key",
+      "at_ms": 87516.667,
+      "dur_ms": 30.0,
+      "ref": "-"
+    },
+    {
+      "kind": "key",
+      "at_ms": 87616.667,
+      "dur_ms": 30.0,
+      "ref": "2"
+    },
+    {
+      "kind": "key",
+      "at_ms": 87733.333,
+      "dur_ms": 30.0,
+      "ref": "0"
+    },
+    {
+      "kind": "key",
+      "at_ms": 87850,
+      "dur_ms": 30.0,
+      "ref": "2"
+    },
+    {
+      "kind": "key",
+      "at_ms": 88000,
+      "dur_ms": 30.0,
+      "ref": "6"
+    },
+    {
+      "kind": "key",
+      "at_ms": 88100,
+      "dur_ms": 30.0,
+      "ref": "/"
+    },
+    {
+      "kind": "key",
+      "at_ms": 88216.667,
+      "dur_ms": 30.0,
+      "ref": "1"
+    },
+    {
+      "kind": "key",
+      "at_ms": 88316.667,
+      "dur_ms": 30.0,
+      "ref": "0"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 90000,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Keluarkan dari Stok Kasir')"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 93900,
+      "dur_ms": 13820.0,
+      "ref": "scene_05_inspect_critical_and_search"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 109000,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Kritis (≤ 30 Hari)')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 111516.667,
+      "dur_ms": 45.0,
+      "ref": "input[placeholder*='Cari nama obat']"
+    },
+    {
+      "kind": "key",
+      "at_ms": 111883.333,
+      "dur_ms": 30.0,
+      "ref": "O"
+    },
+    {
+      "kind": "key",
+      "at_ms": 112016.667,
+      "dur_ms": 30.0,
+      "ref": "B"
+    },
+    {
+      "kind": "key",
+      "at_ms": 112150,
+      "dur_ms": 30.0,
+      "ref": "H"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 113633.333,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Cari')"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 117633.333,
+      "dur_ms": 13312.0,
+      "ref": "scene_06_closing"
+    },
+    {
+      "kind": "background_music",
+      "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+      "base_volume": 0.16,
+      "ducking_volume": 0.045,
+      "at_ms": 0.0,
+      "dur_ms": 135450.0,
+      "ref": "bgm"
+    }
+  ]
+}

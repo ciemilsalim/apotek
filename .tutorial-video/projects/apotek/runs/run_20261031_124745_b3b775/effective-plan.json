@@ -1,0 +1,358 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Laporan Laba Rugi Apotek — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login_and_navigate",
+      "narration": "Halo Rekan-Rekan Manajemen dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari analisis Laporan Laba Rugi Apotek pada tampilan tablet, mencakup evaluasi omset, harga pokok penjualan, beban operasional, dan margin laba bersih.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Manajemen dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita akan mempelajari analisis Laporan Laba Rugi Apotek pada tampilan tablet, mencakup evaluasi omset, harga pokok penjualan, beban operasional, dan margin laba bersih.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Admin Apotek')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Budi Santoso (Admin)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "main a[href*='profit-loss']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Laporan Laba Rugi Apotek"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_overview_financial_summary_cards",
+      "narration": "Pada bagian atas halaman, terdapat empat kartu ringkasan keuangan utama. Kartu pertama menampilkan total pendapatan penjualan bersih, diikuti harga pokok penjualan atau modal obat terjual, laba kotor beserta persentase margin kotor, dan laba operasional bersih apotek.",
+      "narration_segments": [
+        {
+          "text": "Pada bagian atas halaman, terdapat empat kartu ringkasan keuangan utama.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Kartu pertama menampilkan total pendapatan penjualan bersih, diikuti harga pokok penjualan atau modal obat terjual, laba kotor beserta persentase margin kotor, dan laba operasional bersih apotek.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "wait_for",
+          "selector": "text=Pendapatan Penjualan Bersih"
+        },
+        {
+          "do": "move",
+          "target": "text=Pendapatan Penjualan Bersih"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=HPP (Modal Obat Terjual)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Laba Kotor (Gross Profit)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Laba Operasional Bersih"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_03_comprehensive_income_statement",
+      "narration": "Di bawahnya, tabel Laporan Laba Rugi Komprehensif menyajikan pembukuan akuntansi terstandar. Rincian disusun secara sistematis mulai dari pendapatan operasional obat, potongan diskon, kalkulasi HPP bahan farmasi, beban operasional apotek, hingga laba bersih akhir.",
+      "narration_segments": [
+        {
+          "text": "Di bawahnya, tabel Laporan Laba Rugi Komprehensif menyajikan pembukuan akuntansi terstandar.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Rincian disusun secara sistematis mulai dari pendapatan operasional obat, potongan diskon, kalkulasi HPP bahan farmasi, beban operasional apotek, hingga laba bersih akhir.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "text=I. PENDAPATAN OPERASIONAL APOTEK"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=II. HARGA POKOK PENJUALAN (HPP)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=LABA KOTOR (GROSS PROFIT)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=LABA OPERASIONAL BERSIH (NET INCOME)"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_04_top_profit_drivers_and_categories",
+      "narration": "Panel wawasan bisnis menampilkan lima produk obat penyumbang keuntungan terbesar, seperti Betadine dan Amoxicillin lengkap dengan persentase margin laba. Selain itu, tabel laba kotor berdasarkan kategori obat membantu apotek menentukan prioritas persediaan obat paling menguntungkan.",
+      "narration_segments": [
+        {
+          "text": "Panel wawasan bisnis menampilkan lima produk obat penyumbang keuntungan terbesar, seperti Betadine dan Amoxicillin lengkap dengan persentase margin laba.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Selain itu, tabel laba kotor berdasarkan kategori obat membantu apotek menentukan prioritas persediaan obat paling menguntungkan.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "text=Top 5 Obat Penyumbang Laba Terbesar"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Betadine Antiseptic Solution 30ml"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Amoxicillin 500mg"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Laba Kotor Berdasarkan Kategori Obat"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_05_filter_period_selection",
+      "narration": "Kita dapat menyesuaikan periode evaluasi laba rugi secara dinamis. Ketuk tombol Harian untuk melihat rekapitulasi laba rugi transaksi hari ini, atau kembali ke Bulanan untuk memantau performa keuangan sepanjang bulan berjalan.",
+      "narration_segments": [
+        {
+          "text": "Kita dapat menyesuaikan periode evaluasi laba rugi secara dinamis.",
+          "pause_after_ms": 220
+        },
+        {
+          "text": "Ketuk tombol Harian untuk melihat rekapitulasi laba rugi transaksi hari ini, atau kembali ke Bulanan untuk memantau performa keuangan sepanjang bulan berjalan.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Harian')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Pilih Tanggal"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Terapkan Filter')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Laporan Laba Rugi Harian"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Bulanan')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Pilih Bulan"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Terapkan Filter')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Laporan Laba Rugi"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_06_export_pdf_and_excel",
+      "narration": "Untuk pelaporan kepada pemilik sarana apotek atau investor, ketuk tombol Ekspor PDF di sudut kanan atas untuk mencetak dokumen laba rugi resmi. Anda juga dapat memilih Ekspor Excel untuk analisis data lanjutan. Pengelolaan laporan laba rugi selesai.",
+      "narration_segments": [
+        {
+          "text": "Untuk pelaporan kepada pemilik sarana apotek atau investor, ketuk tombol Ekspor PDF di sudut kanan atas untuk mencetak dokumen laba rugi resmi.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Anda juga dapat memilih Ekspor Excel untuk analisis data lanjutan. Pengelolaan laporan laba rugi selesai.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "a:has-text('Ekspor PDF')"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        },
+        {
+          "do": "tap",
+          "target": "a:has-text('Ekspor PDF')"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        },
+        {
+          "do": "move",
+          "target": "a:has-text('Ekspor Excel (CSV)')"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        }
+      ],
+      "result_hold_ms": 1200
+    }
+  ]
+}

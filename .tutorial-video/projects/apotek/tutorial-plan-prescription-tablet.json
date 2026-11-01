@@ -1,0 +1,346 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Resep Dokter & Obat Racikan Apotek (Tampilan Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "narration": "Halo Rekan-Rekan Farmasi dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari alur lengkap pengelolaan Resep Dokter dan pembuatan Obat Racikan Klinik melalui layar tablet.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Farmasi dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita akan mempelajari alur lengkap pengelolaan Resep Dokter dan pembuatan Obat Racikan Klinik melalui layar tablet.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Petugas Stok')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Dewi Lestari (Operator)"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_nav_prescriptions_overview",
+      "narration": "Mulai dari Beranda Utama, ketuk kartu menu Resep dan Racikan. Di halaman ini, kita dapat memantau antrean resep yang masuk, status peracikan obat, resep yang siap ditebus di kasir, serta riwayat penyerahan obat ke pasien.",
+      "narration_segments": [
+        {
+          "text": "Mulai dari Beranda Utama, ketuk kartu menu Resep dan Racikan.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Di halaman ini, kita dapat memantau antrean resep yang masuk, status peracikan obat, resep yang siap ditebus di kasir, serta riwayat penyerahan obat ke pasien.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "main a[href*='prescriptions']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Resep Dokter & Racikan Klinik"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Menunggu Diracik"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Daftar Resep Dokter Masuk"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_03_open_create_prescription",
+      "narration": "Untuk mencatat resep baru yang dibawa pasien, ketuk tombol Buat Resep Racikan Baru. Sistem akan membuka formulir digital penyusunan formula obat klinik yang terhubung langsung dengan katalog stok obat apotek.",
+      "narration_segments": [
+        {
+          "text": "Untuk mencatat resep baru yang dibawa pasien, ketuk tombol Buat Resep Racikan Baru.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Sistem akan membuka formulir digital penyusunan formula obat klinik yang terhubung langsung dengan katalog stok obat apotek.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "a:has-text('Buat Resep Racikan Baru')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Buat Resep Dokter & Racikan"
+        },
+        {
+          "do": "wait_for",
+          "selector": "#doctor_name"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 800
+    },
+    {
+      "scene_id": "scene_04_fill_doctor_patient_info",
+      "narration": "Pertama, lengkapi data dokter perujuk dan data pasien. Ketikkan nama dokter beserta nomor SIP, lalu isi nama pasien anak, usia atau berat badan, dan nomor telepon keluarga untuk keperluan rekam farmasi.",
+      "narration_segments": [
+        {
+          "text": "Pertama, lengkapi data dokter perujuk dan data pasien.",
+          "pause_after_ms": 240
+        },
+        {
+          "text": "Ketikkan nama dokter beserta nomor SIP, lalu isi nama pasien anak, usia atau berat badan, dan nomor telepon keluarga untuk keperluan rekam farmasi.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "type",
+          "target": "#doctor_name",
+          "text": "dr. H. Hendra Wijaya, Sp.A"
+        },
+        {
+          "do": "type",
+          "target": "#doctor_sip",
+          "text": "SIP: 446/082/DISKES/2026"
+        },
+        {
+          "do": "type",
+          "target": "#patient_name",
+          "text": "Ananda Farhan Malik"
+        },
+        {
+          "do": "type",
+          "target": "#patient_age",
+          "text": "6 Tahun (20 kg)"
+        },
+        {
+          "do": "type",
+          "target": "#patient_phone",
+          "text": "081298765432"
+        },
+        {
+          "do": "hold",
+          "ms": 900
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_05_compose_formula_and_ingredients",
+      "narration": "Selanjutnya, buat formula obat racikan. Ketik nama sediaan seperti Puyer Demam dan Flu Anak, tentukan aturan pakai signa tiga kali satu bungkus sesudah makan, serta dosis setengah tablet. Tambahkan bahan kedua seperti Vitamin C dari stok apotek.",
+      "narration_segments": [
+        {
+          "text": "Selanjutnya, buat formula obat racikan.",
+          "pause_after_ms": 220
+        },
+        {
+          "text": "Ketik nama sediaan seperti Puyer Demam dan Flu Anak, tentukan aturan pakai signa tiga kali satu bungkus sesudah makan, serta dosis setengah tablet.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Tambahkan bahan kedua seperti Vitamin C dari stok apotek.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "type",
+          "target": "#racikan_name_0",
+          "text": "Puyer Demam & Flu Anak"
+        },
+        {
+          "do": "type",
+          "target": "#racikan_signa_0",
+          "text": "3 x 1 bungkus sehari sesudah makan"
+        },
+        {
+          "do": "type",
+          "target": "#med_dosage_0_0",
+          "text": "1/2 tablet"
+        },
+        {
+          "do": "tap",
+          "target": "#btn_add_ingredient_0"
+        },
+        {
+          "do": "wait_for",
+          "selector": "#med_select_0_1"
+        },
+        {
+          "do": "select",
+          "target": "#med_select_0_1",
+          "value": "4"
+        },
+        {
+          "do": "type",
+          "target": "#med_dosage_0_1",
+          "text": "1/2 tablet"
+        },
+        {
+          "do": "type",
+          "target": "#med_qty_0_1",
+          "text": "5"
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_06_submit_and_view_details",
+      "narration": "Setelah formula racikan tersusun dan total biaya bahan beserta jasa embalase terhitung otomatis, ketuk tombol Simpan dan Proses Resep untuk menerbitkan nomor resep resmi klinik.",
+      "narration_segments": [
+        {
+          "text": "Setelah formula racikan tersusun dan total biaya bahan beserta jasa embalase terhitung otomatis, ketuk tombol Simpan dan Proses Resep untuk menerbitkan nomor resep resmi klinik.",
+          "pause_after_ms": 240
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Simpan & Proses Resep')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=berhasil dibuat dan menunggu diracik"
+        },
+        {
+          "do": "wait_for",
+          "selector": "#btn_mark_processed"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        }
+      ],
+      "result_hold_ms": 1200
+    },
+    {
+      "scene_id": "scene_07_mark_processed_and_print_etiket",
+      "narration": "Setelah puyer selesai diracik di instalasi farmasi, ketuk Tandai Selesai Diracik agar statusnya beralih ke siap ditebus di kasir. Terakhir, ketuk Cetak Etiket Obat untuk menampilkan label etiket signa resmi apotek lengkap dengan batas waktu Beyond Use Date tiga puluh hari.",
+      "narration_segments": [
+        {
+          "text": "Setelah puyer selesai diracik di instalasi farmasi, ketuk Tandai Selesai Diracik agar statusnya beralih ke siap ditebus di kasir.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Terakhir, ketuk Cetak Etiket Obat untuk menampilkan label etiket signa resmi apotek lengkap dengan batas waktu Beyond Use Date tiga puluh hari.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "#btn_mark_processed"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=telah selesai diracik dan siap ditebus di kasir"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Siap Ditebus di Kasir"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        },
+        {
+          "do": "tap",
+          "target": "#btn_print_etiket"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Cetak Semua Etiket"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Puyer Demam & Flu Anak"
+        },
+        {
+          "do": "hold",
+          "ms": 2000
+        }
+      ],
+      "result_hold_ms": 1800
+    }
+  ]
+}

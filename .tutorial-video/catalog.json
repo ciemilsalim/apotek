@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "application": {
+    "name": "Aplikasi Web",
+    "technology": [
+      "Web Framework",
+      "HTML5",
+      "CSS3"
+    ],
+    "version": "1.0.0"
+  },
+  "tutorials": []
+}

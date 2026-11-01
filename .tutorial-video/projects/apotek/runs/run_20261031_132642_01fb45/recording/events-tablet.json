@@ -1,0 +1,1684 @@
+{
+  "fps": 60,
+  "frame_ms": 16.666666666666668,
+  "dsf": 1.5,
+  "viewport": [
+    800,
+    1280
+  ],
+  "output": [
+    1200,
+    1920
+  ],
+  "mode": "tablet",
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login_and_navigate",
+      "start_ms": 0,
+      "narration_start_ms": 200,
+      "narration_end_ms": 15960,
+      "action_start_ms": 16266.667,
+      "action_end_ms": 23250,
+      "end_ms": 24150
+    },
+    {
+      "scene_id": "scene_02_overview_cash_flow_cards",
+      "start_ms": 24150,
+      "narration_start_ms": 24350,
+      "narration_end_ms": 40344,
+      "action_start_ms": 40650,
+      "action_end_ms": 48266.667,
+      "end_ms": 49066.667
+    },
+    {
+      "scene_id": "scene_03_open_create_modal",
+      "start_ms": 49066.667,
+      "narration_start_ms": 49266.667,
+      "narration_end_ms": 56154.667,
+      "action_start_ms": 56466.667,
+      "action_end_ms": 59533.333,
+      "end_ms": 60233.333
+    },
+    {
+      "scene_id": "scene_04_fill_expense_transaction",
+      "start_ms": 60233.333,
+      "narration_start_ms": 60433.333,
+      "narration_end_ms": 76601.333,
+      "action_start_ms": 76916.667,
+      "action_end_ms": 96316.667,
+      "end_ms": 97116.667
+    },
+    {
+      "scene_id": "scene_05_submit_and_verify_table",
+      "start_ms": 97116.667,
+      "narration_start_ms": 97316.667,
+      "narration_end_ms": 109308.667,
+      "action_start_ms": 109616.667,
+      "action_end_ms": 115200,
+      "end_ms": 116100
+    },
+    {
+      "scene_id": "scene_06_filter_and_export_reports",
+      "start_ms": 116100,
+      "narration_start_ms": 116300,
+      "narration_end_ms": 129252,
+      "action_start_ms": 129566.667,
+      "action_end_ms": 136966.667,
+      "end_ms": 137766.667
+    },
+    {
+      "scene_id": "scene_07_closing",
+      "start_ms": 137766.667,
+      "narration_start_ms": 137966.667,
+      "narration_end_ms": 150246.667,
+      "action_start_ms": 150550,
+      "action_end_ms": 153550,
+      "end_ms": 154750
+    }
+  ],
+  "events": [
+    {
+      "type": "scene_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login_and_navigate",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_01_intro_login_and_navigate.wav",
+      "duration_ms": 15760,
+      "at_ms": 200
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 15966.667,
+      "frame": 958,
+      "scene_id": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 16266.667,
+      "frame": 976,
+      "scene_id": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 16266.667,
+      "frame": 976,
+      "from": [
+        894.99609375,
+        965.625
+      ],
+      "to": [
+        843.99609375,
+        821.625
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 17150,
+      "frame": 1029,
+      "at": [
+        843.99609375,
+        821.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 17233.333,
+      "frame": 1034,
+      "at": [
+        843.99609375,
+        821.625
+      ],
+      "label": "button:has-text('Admin Apotek')",
+      "bbox": [
+        727.9921875,
+        781.125,
+        232.0078125,
+        81
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 17716.667,
+      "frame": 1063,
+      "from": [
+        843.99609375,
+        821.625
+      ],
+      "to": [
+        600,
+        1232.625
+      ],
+      "dist_px": 478,
+      "move_ms": 932.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 18833.333,
+      "frame": 1130,
+      "at": [
+        600,
+        1232.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 18916.667,
+      "frame": 1135,
+      "at": [
+        600,
+        1232.625
+      ],
+      "label": "button[type='submit']",
+      "bbox": [
+        217.5,
+        1199.625,
+        765,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 19050,
+      "frame": 1143,
+      "selector": "text=Budi Santoso (Admin)",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 20300,
+      "frame": 1218,
+      "from": [
+        600,
+        1232.625
+      ],
+      "to": [
+        456.375,
+        1051.5
+      ],
+      "dist_px": 231.2,
+      "move_ms": 777.1,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 21266.667,
+      "frame": 1276,
+      "at": [
+        456.375,
+        1051.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 21350,
+      "frame": 1281,
+      "at": [
+        456.375,
+        1051.5
+      ],
+      "label": "main a[href*='finance']",
+      "bbox": [
+        323.25,
+        956.625,
+        266.25,
+        189.75
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 21483.333,
+      "frame": 1289,
+      "selector": "text=Buku Kas & Manajemen Keuangan",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 23250,
+      "frame": 1395,
+      "scene_id": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 24150,
+      "frame": 1449,
+      "scene_id": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 24150,
+      "frame": 1449,
+      "scene_id": "scene_02_overview_cash_flow_cards"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 24150,
+      "frame": 1449,
+      "scene_id": "scene_02_overview_cash_flow_cards",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_02_overview_cash_flow_cards.wav",
+      "duration_ms": 15994,
+      "at_ms": 24350
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 40350,
+      "frame": 2421,
+      "scene_id": "scene_02_overview_cash_flow_cards"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 40650,
+      "frame": 2439,
+      "scene_id": "scene_02_overview_cash_flow_cards"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 40650,
+      "frame": 2439,
+      "from": [
+        244.640625,
+        837.75
+      ],
+      "to": [
+        193.640625,
+        693.75
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 41533.333,
+      "frame": 2492,
+      "at": [
+        193.640625,
+        693.75
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 42133.333,
+      "frame": 2528,
+      "from": [
+        193.640625,
+        693.75
+      ],
+      "to": [
+        748.8046875,
+        693.75
+      ],
+      "dist_px": 555.2,
+      "move_ms": 966.2,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 43283.333,
+      "frame": 2597,
+      "at": [
+        748.8046875,
+        693.75
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 43883.333,
+      "frame": 2633,
+      "from": [
+        748.8046875,
+        693.75
+      ],
+      "to": [
+        168.76171875,
+        907.5
+      ],
+      "dist_px": 618.2,
+      "move_ms": 990.3,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 45066.667,
+      "frame": 2704,
+      "at": [
+        168.76171875,
+        907.5
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 45666.667,
+      "frame": 2740,
+      "from": [
+        168.76171875,
+        907.5
+      ],
+      "to": [
+        780.2578125,
+        907.5
+      ],
+      "dist_px": 611.5,
+      "move_ms": 987.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 46850,
+      "frame": 2811,
+      "at": [
+        780.2578125,
+        907.5
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 48266.667,
+      "frame": 2896,
+      "scene_id": "scene_02_overview_cash_flow_cards"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 49066.667,
+      "frame": 2944,
+      "scene_id": "scene_02_overview_cash_flow_cards"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 49066.667,
+      "frame": 2944,
+      "scene_id": "scene_03_open_create_modal"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 49066.667,
+      "frame": 2944,
+      "scene_id": "scene_03_open_create_modal",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_03_open_create_modal.wav",
+      "duration_ms": 6888,
+      "at_ms": 49266.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 56166.667,
+      "frame": 3370,
+      "scene_id": "scene_03_open_create_modal"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 56466.667,
+      "frame": 3388,
+      "scene_id": "scene_03_open_create_modal"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 56466.667,
+      "frame": 3388,
+      "from": [
+        893.859375,
+        283.5
+      ],
+      "to": [
+        842.859375,
+        139.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 57350,
+      "frame": 3441,
+      "at": [
+        842.859375,
+        139.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 57433.333,
+      "frame": 3446,
+      "at": [
+        842.859375,
+        139.5
+      ],
+      "label": "button:has-text('Catat Kas Baru')",
+      "bbox": [
+        740.15625,
+        115.5,
+        205.40625,
+        48
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 57566.667,
+      "frame": 3454,
+      "selector": "text=Catat Transaksi Kas Baru",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 59533.333,
+      "frame": 3572,
+      "scene_id": "scene_03_open_create_modal"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 60233.333,
+      "frame": 3614,
+      "scene_id": "scene_03_open_create_modal"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 60233.333,
+      "frame": 3614,
+      "scene_id": "scene_04_fill_expense_transaction"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 60233.333,
+      "frame": 3614,
+      "scene_id": "scene_04_fill_expense_transaction",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_04_fill_expense_transaction.wav",
+      "duration_ms": 16168,
+      "at_ms": 60433.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 76616.667,
+      "frame": 4597,
+      "scene_id": "scene_04_fill_expense_transaction"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 76916.667,
+      "frame": 4615,
+      "scene_id": "scene_04_fill_expense_transaction"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 76916.667,
+      "frame": 4615,
+      "from": [
+        474,
+        868.5
+      ],
+      "to": [
+        423,
+        724.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 77800,
+      "frame": 4668,
+      "at": [
+        423,
+        724.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 77883.333,
+      "frame": 4673,
+      "at": [
+        423,
+        724.5
+      ],
+      "label": "button:has-text('PENGELUARAN (KAS KELUAR)')",
+      "bbox": [
+        252,
+        696,
+        342,
+        57
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 78316.667,
+      "frame": 4699,
+      "from": [
+        423,
+        724.5
+      ],
+      "to": [
+        600,
+        838.5
+      ],
+      "dist_px": 210.5,
+      "move_ms": 758,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 79266.667,
+      "frame": 4756,
+      "at": [
+        600,
+        838.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 79350,
+      "frame": 4761,
+      "at": [
+        600,
+        838.5
+      ],
+      "label": "#category",
+      "bbox": null
+    },
+    {
+      "type": "dropdown_open",
+      "vt_ms": 79483.333,
+      "frame": 4769,
+      "options": 7
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 80116.667,
+      "frame": 4807,
+      "from": [
+        600,
+        838.5
+      ],
+      "to": [
+        258,
+        988.9453125
+      ],
+      "dist_px": 373.6,
+      "move_ms": 878.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 81183.333,
+      "frame": 4871,
+      "at": [
+        258,
+        988.9453125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 81266.667,
+      "frame": 4876,
+      "at": [
+        258,
+        988.9453125
+      ],
+      "label": "option:listrik_air",
+      "bbox": null
+    },
+    {
+      "type": "select_commit",
+      "vt_ms": 81266.667,
+      "frame": 4876,
+      "value": "listrik_air"
+    },
+    {
+      "type": "dropdown_close",
+      "vt_ms": 81716.667,
+      "frame": 4903
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 82016.667,
+      "frame": 4921,
+      "from": [
+        258,
+        988.9453125
+      ],
+      "to": [
+        353.70000000000005,
+        949.5
+      ],
+      "dist_px": 103.5,
+      "move_ms": 622.5,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 82833.333,
+      "frame": 4970,
+      "at": [
+        353.70000000000005,
+        949.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 82916.667,
+      "frame": 4975,
+      "at": [
+        353.70000000000005,
+        949.5
+      ],
+      "label": "#amount",
+      "bbox": [
+        252,
+        924,
+        339,
+        51
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 83283.333,
+      "frame": 4997,
+      "target": "#amount",
+      "text_len": 6,
+      "bbox": [
+        252,
+        924,
+        339,
+        51
+      ],
+      "end_vt_ms": 83933.333
+    },
+    {
+      "type": "key",
+      "vt_ms": 83283.333,
+      "frame": 4997,
+      "ch": "2",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 83383.333,
+      "frame": 5003,
+      "ch": "5",
+      "i": 1
+    },
+    {
+      "type": "key",
+      "vt_ms": 83483.333,
+      "frame": 5009,
+      "ch": "0",
+      "i": 2
+    },
+    {
+      "type": "key",
+      "vt_ms": 83616.667,
+      "frame": 5017,
+      "ch": "0",
+      "i": 3
+    },
+    {
+      "type": "key",
+      "vt_ms": 83733.333,
+      "frame": 5024,
+      "ch": "0",
+      "i": 4
+    },
+    {
+      "type": "key",
+      "vt_ms": 83833.333,
+      "frame": 5030,
+      "ch": "0",
+      "i": 5
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 83933.333,
+      "frame": 5036,
+      "target": "#amount"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 84233.333,
+      "frame": 5054,
+      "from": [
+        761.7,
+        1249.875
+      ],
+      "to": [
+        710.7,
+        1105.875
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 85116.667,
+      "frame": 5107,
+      "at": [
+        710.7,
+        1105.875
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 85200,
+      "frame": 5112,
+      "at": [
+        710.7,
+        1105.875
+      ],
+      "label": "#reference_number",
+      "bbox": [
+        609,
+        1080.375,
+        339,
+        51
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 85566.667,
+      "frame": 5134,
+      "target": "#reference_number",
+      "text_len": 13,
+      "bbox": [
+        609,
+        1080.375,
+        339,
+        51
+      ],
+      "end_vt_ms": 87216.667
+    },
+    {
+      "type": "key",
+      "vt_ms": 85566.667,
+      "frame": 5134,
+      "ch": "N",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 85666.667,
+      "frame": 5140,
+      "ch": "O",
+      "i": 1
+    },
+    {
+      "type": "key",
+      "vt_ms": 85783.333,
+      "frame": 5147,
+      "ch": "T",
+      "i": 2
+    },
+    {
+      "type": "key",
+      "vt_ms": 85883.333,
+      "frame": 5153,
+      "ch": "A",
+      "i": 3
+    },
+    {
+      "type": "key",
+      "vt_ms": 86016.667,
+      "frame": 5161,
+      "ch": "-",
+      "i": 4
+    },
+    {
+      "type": "key",
+      "vt_ms": 86150,
+      "frame": 5169,
+      "ch": "P",
+      "i": 5
+    },
+    {
+      "type": "key",
+      "vt_ms": 86283.333,
+      "frame": 5177,
+      "ch": "L",
+      "i": 6
+    },
+    {
+      "type": "key",
+      "vt_ms": 86416.667,
+      "frame": 5185,
+      "ch": "N",
+      "i": 7
+    },
+    {
+      "type": "key",
+      "vt_ms": 86533.333,
+      "frame": 5192,
+      "ch": "-",
+      "i": 8
+    },
+    {
+      "type": "key",
+      "vt_ms": 86666.667,
+      "frame": 5200,
+      "ch": "1",
+      "i": 9
+    },
+    {
+      "type": "key",
+      "vt_ms": 86816.667,
+      "frame": 5209,
+      "ch": "0",
+      "i": 10
+    },
+    {
+      "type": "key",
+      "vt_ms": 86933.333,
+      "frame": 5216,
+      "ch": "2",
+      "i": 11
+    },
+    {
+      "type": "key",
+      "vt_ms": 87083.333,
+      "frame": 5225,
+      "ch": "6",
+      "i": 12
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 87216.667,
+      "frame": 5233,
+      "target": "#reference_number"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 87516.667,
+      "frame": 5251,
+      "from": [
+        511.79999999999995,
+        1372.875
+      ],
+      "to": [
+        460.79999999999995,
+        1228.875
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 88400,
+      "frame": 5304,
+      "at": [
+        460.79999999999995,
+        1228.875
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 88483.333,
+      "frame": 5309,
+      "at": [
+        460.79999999999995,
+        1228.875
+      ],
+      "label": "#description",
+      "bbox": [
+        252,
+        1191.375,
+        696,
+        75
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 88850,
+      "frame": 5331,
+      "target": "#description",
+      "text_len": 51,
+      "bbox": [
+        252,
+        1191.375,
+        696,
+        75
+      ],
+      "end_vt_ms": 95716.667
+    },
+    {
+      "type": "key",
+      "vt_ms": 88850,
+      "frame": 5331,
+      "ch": "B",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 88950,
+      "frame": 5337,
+      "ch": "i",
+      "i": 1
+    },
+    {
+      "type": "key",
+      "vt_ms": 89066.667,
+      "frame": 5344,
+      "ch": "a",
+      "i": 2
+    },
+    {
+      "type": "key",
+      "vt_ms": 89183.333,
+      "frame": 5351,
+      "ch": "y",
+      "i": 3
+    },
+    {
+      "type": "key",
+      "vt_ms": 89300,
+      "frame": 5358,
+      "ch": "a",
+      "i": 4
+    },
+    {
+      "type": "key",
+      "vt_ms": 89400,
+      "frame": 5364,
+      "ch": " ",
+      "i": 5
+    },
+    {
+      "type": "key",
+      "vt_ms": 89600,
+      "frame": 5376,
+      "ch": "o",
+      "i": 6
+    },
+    {
+      "type": "key",
+      "vt_ms": 89716.667,
+      "frame": 5383,
+      "ch": "p",
+      "i": 7
+    },
+    {
+      "type": "key",
+      "vt_ms": 89866.667,
+      "frame": 5392,
+      "ch": "e",
+      "i": 8
+    },
+    {
+      "type": "key",
+      "vt_ms": 90016.667,
+      "frame": 5401,
+      "ch": "r",
+      "i": 9
+    },
+    {
+      "type": "key",
+      "vt_ms": 90133.333,
+      "frame": 5408,
+      "ch": "a",
+      "i": 10
+    },
+    {
+      "type": "key",
+      "vt_ms": 90233.333,
+      "frame": 5414,
+      "ch": "s",
+      "i": 11
+    },
+    {
+      "type": "key",
+      "vt_ms": 90383.333,
+      "frame": 5423,
+      "ch": "i",
+      "i": 12
+    },
+    {
+      "type": "key",
+      "vt_ms": 90466.667,
+      "frame": 5428,
+      "ch": "o",
+      "i": 13
+    },
+    {
+      "type": "key",
+      "vt_ms": 90583.333,
+      "frame": 5435,
+      "ch": "n",
+      "i": 14
+    },
+    {
+      "type": "key",
+      "vt_ms": 90716.667,
+      "frame": 5443,
+      "ch": "a",
+      "i": 15
+    },
+    {
+      "type": "key",
+      "vt_ms": 90816.667,
+      "frame": 5449,
+      "ch": "l",
+      "i": 16
+    },
+    {
+      "type": "key",
+      "vt_ms": 90950,
+      "frame": 5457,
+      "ch": " ",
+      "i": 17
+    },
+    {
+      "type": "key",
+      "vt_ms": 91100,
+      "frame": 5466,
+      "ch": "l",
+      "i": 18
+    },
+    {
+      "type": "key",
+      "vt_ms": 91233.333,
+      "frame": 5474,
+      "ch": "i",
+      "i": 19
+    },
+    {
+      "type": "key",
+      "vt_ms": 91333.333,
+      "frame": 5480,
+      "ch": "s",
+      "i": 20
+    },
+    {
+      "type": "key",
+      "vt_ms": 91433.333,
+      "frame": 5486,
+      "ch": "t",
+      "i": 21
+    },
+    {
+      "type": "key",
+      "vt_ms": 91566.667,
+      "frame": 5494,
+      "ch": "r",
+      "i": 22
+    },
+    {
+      "type": "key",
+      "vt_ms": 91716.667,
+      "frame": 5503,
+      "ch": "i",
+      "i": 23
+    },
+    {
+      "type": "key",
+      "vt_ms": 91866.667,
+      "frame": 5512,
+      "ch": "k",
+      "i": 24
+    },
+    {
+      "type": "key",
+      "vt_ms": 92016.667,
+      "frame": 5521,
+      "ch": " ",
+      "i": 25
+    },
+    {
+      "type": "key",
+      "vt_ms": 92166.667,
+      "frame": 5530,
+      "ch": "d",
+      "i": 26
+    },
+    {
+      "type": "key",
+      "vt_ms": 92266.667,
+      "frame": 5536,
+      "ch": "a",
+      "i": 27
+    },
+    {
+      "type": "key",
+      "vt_ms": 92516.667,
+      "frame": 5551,
+      "ch": "n",
+      "i": 28
+    },
+    {
+      "type": "key",
+      "vt_ms": 92633.333,
+      "frame": 5558,
+      "ch": " ",
+      "i": 29
+    },
+    {
+      "type": "key",
+      "vt_ms": 92950,
+      "frame": 5577,
+      "ch": "i",
+      "i": 30
+    },
+    {
+      "type": "key",
+      "vt_ms": 93100,
+      "frame": 5586,
+      "ch": "n",
+      "i": 31
+    },
+    {
+      "type": "key",
+      "vt_ms": 93200,
+      "frame": 5592,
+      "ch": "t",
+      "i": 32
+    },
+    {
+      "type": "key",
+      "vt_ms": 93316.667,
+      "frame": 5599,
+      "ch": "e",
+      "i": 33
+    },
+    {
+      "type": "key",
+      "vt_ms": 93450,
+      "frame": 5607,
+      "ch": "r",
+      "i": 34
+    },
+    {
+      "type": "key",
+      "vt_ms": 93550,
+      "frame": 5613,
+      "ch": "n",
+      "i": 35
+    },
+    {
+      "type": "key",
+      "vt_ms": 93683.333,
+      "frame": 5621,
+      "ch": "e",
+      "i": 36
+    },
+    {
+      "type": "key",
+      "vt_ms": 93783.333,
+      "frame": 5627,
+      "ch": "t",
+      "i": 37
+    },
+    {
+      "type": "key",
+      "vt_ms": 93900,
+      "frame": 5634,
+      "ch": " ",
+      "i": 38
+    },
+    {
+      "type": "key",
+      "vt_ms": 94083.333,
+      "frame": 5645,
+      "ch": "W",
+      "i": 39
+    },
+    {
+      "type": "key",
+      "vt_ms": 94200,
+      "frame": 5652,
+      "ch": "i",
+      "i": 40
+    },
+    {
+      "type": "key",
+      "vt_ms": 94316.667,
+      "frame": 5659,
+      "ch": "F",
+      "i": 41
+    },
+    {
+      "type": "key",
+      "vt_ms": 94466.667,
+      "frame": 5668,
+      "ch": "i",
+      "i": 42
+    },
+    {
+      "type": "key",
+      "vt_ms": 94566.667,
+      "frame": 5674,
+      "ch": " ",
+      "i": 43
+    },
+    {
+      "type": "key",
+      "vt_ms": 94716.667,
+      "frame": 5683,
+      "ch": "a",
+      "i": 44
+    },
+    {
+      "type": "key",
+      "vt_ms": 94816.667,
+      "frame": 5689,
+      "ch": "p",
+      "i": 45
+    },
+    {
+      "type": "key",
+      "vt_ms": 94916.667,
+      "frame": 5695,
+      "ch": "o",
+      "i": 46
+    },
+    {
+      "type": "key",
+      "vt_ms": 95183.333,
+      "frame": 5711,
+      "ch": "t",
+      "i": 47
+    },
+    {
+      "type": "key",
+      "vt_ms": 95333.333,
+      "frame": 5720,
+      "ch": "e",
+      "i": 48
+    },
+    {
+      "type": "key",
+      "vt_ms": 95433.333,
+      "frame": 5726,
+      "ch": "k",
+      "i": 49
+    },
+    {
+      "type": "key",
+      "vt_ms": 95550,
+      "frame": 5733,
+      "ch": ".",
+      "i": 50
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 95716.667,
+      "frame": 5743,
+      "target": "#description"
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 96316.667,
+      "frame": 5779,
+      "scene_id": "scene_04_fill_expense_transaction"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 97116.667,
+      "frame": 5827,
+      "scene_id": "scene_04_fill_expense_transaction"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 97116.667,
+      "frame": 5827,
+      "scene_id": "scene_05_submit_and_verify_table"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 97116.667,
+      "frame": 5827,
+      "scene_id": "scene_05_submit_and_verify_table",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_05_submit_and_verify_table.wav",
+      "duration_ms": 11992,
+      "at_ms": 97316.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 109316.667,
+      "frame": 6559,
+      "scene_id": "scene_05_submit_and_verify_table"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 109616.667,
+      "frame": 6577,
+      "scene_id": "scene_05_submit_and_verify_table"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 109616.667,
+      "frame": 6577,
+      "from": [
+        853.04296875,
+        1497.375
+      ],
+      "to": [
+        802.04296875,
+        1353.375
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 110500,
+      "frame": 6630,
+      "at": [
+        802.04296875,
+        1353.375
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 110583.333,
+      "frame": 6635,
+      "at": [
+        802.04296875,
+        1353.375
+      ],
+      "label": "button:has-text('Simpan Transaksi Kas')",
+      "bbox": [
+        656.0859375,
+        1327.875,
+        291.9140625,
+        51
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 110716.667,
+      "frame": 6643,
+      "selector": "text=Catatan Transaksi Arus Kas Operasional",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 112266.667,
+      "frame": 6736,
+      "from": [
+        802.04296875,
+        1353.375
+      ],
+      "to": [
+        976.13671875,
+        1762.5
+      ],
+      "dist_px": 444.6,
+      "move_ms": 916.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 113383.333,
+      "frame": 6803,
+      "at": [
+        976.13671875,
+        1762.5
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 115200,
+      "frame": 6912,
+      "scene_id": "scene_05_submit_and_verify_table"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 116100,
+      "frame": 6966,
+      "scene_id": "scene_05_submit_and_verify_table"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 116100,
+      "frame": 6966,
+      "scene_id": "scene_06_filter_and_export_reports"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 116100,
+      "frame": 6966,
+      "scene_id": "scene_06_filter_and_export_reports",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_06_filter_and_export_reports.wav",
+      "duration_ms": 12952,
+      "at_ms": 116300
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 129266.667,
+      "frame": 7756,
+      "scene_id": "scene_06_filter_and_export_reports"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 129566.667,
+      "frame": 7774,
+      "scene_id": "scene_06_filter_and_export_reports"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 129566.667,
+      "frame": 7774,
+      "from": [
+        958.25390625,
+        702
+      ],
+      "to": [
+        907.25390625,
+        558
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 130450,
+      "frame": 7827,
+      "at": [
+        907.25390625,
+        558
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 130533.333,
+      "frame": 7832,
+      "at": [
+        907.25390625,
+        558
+      ],
+      "label": "button:has-text('Harian')",
+      "bbox": [
+        861.09375,
+        540,
+        92.3203125,
+        36
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 131266.667,
+      "frame": 7876,
+      "from": [
+        907.25390625,
+        558
+      ],
+      "to": [
+        806.91796875,
+        558
+      ],
+      "dist_px": 100.3,
+      "move_ms": 617,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 132083.333,
+      "frame": 7925,
+      "at": [
+        806.91796875,
+        558
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 132166.667,
+      "frame": 7930,
+      "at": [
+        806.91796875,
+        558
+      ],
+      "label": "button:has-text('Bulanan')",
+      "bbox": [
+        754.265625,
+        540,
+        105.3046875,
+        36
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 132900,
+      "frame": 7974,
+      "from": [
+        806.91796875,
+        558
+      ],
+      "to": [
+        1014.17578125,
+        139.5
+      ],
+      "dist_px": 467,
+      "move_ms": 927.7,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 134016.667,
+      "frame": 8041,
+      "at": [
+        1014.17578125,
+        139.5
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 134616.667,
+      "frame": 8077,
+      "from": [
+        1014.17578125,
+        139.5
+      ],
+      "to": [
+        830.953125,
+        202.5
+      ],
+      "dist_px": 193.8,
+      "move_ms": 741.2,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 135550,
+      "frame": 8133,
+      "at": [
+        830.953125,
+        202.5
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 136966.667,
+      "frame": 8218,
+      "scene_id": "scene_06_filter_and_export_reports"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 137766.667,
+      "frame": 8266,
+      "scene_id": "scene_06_filter_and_export_reports"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 137766.667,
+      "frame": 8266,
+      "scene_id": "scene_07_closing"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 137766.667,
+      "frame": 8266,
+      "scene_id": "scene_07_closing",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_07_closing.wav",
+      "duration_ms": 12280,
+      "at_ms": 137966.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 150250,
+      "frame": 9015,
+      "scene_id": "scene_07_closing"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 150550,
+      "frame": 9033,
+      "scene_id": "scene_07_closing"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 150550,
+      "frame": 9033,
+      "from": [
+        427.078125,
+        285
+      ],
+      "to": [
+        376.078125,
+        141
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 151433.333,
+      "frame": 9086,
+      "at": [
+        376.078125,
+        141
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 153550,
+      "frame": 9213,
+      "scene_id": "scene_07_closing"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 154750,
+      "frame": 9285,
+      "scene_id": "scene_07_closing"
+    }
+  ]
+}

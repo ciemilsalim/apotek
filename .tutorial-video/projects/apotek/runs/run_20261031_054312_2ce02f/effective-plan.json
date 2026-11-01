@@ -1,0 +1,276 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Monitoring Kadaluarsa & Karantina Obat oleh Operator — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "narration": "Halo Rekan-Rekan Petugas Farmasi dan Operator, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari cara memantau tanggal kedaluwarsa obat serta memproses tindakan retur dan karantina melalui layar tablet.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Petugas Farmasi dan Operator, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita akan mempelajari cara memantau tanggal kedaluwarsa obat serta memproses tindakan retur dan karantina melalui layar tablet.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Petugas Stok')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Dewi Lestari (Operator)"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_nav_expiries_overview",
+      "narration": "Setelah masuk ke Beranda Utama, ketuk kartu menu Pantau Kadaluarsa. Halaman ini menyediakan ringkasan visual empat kategori masa simpan, yaitu obat yang sudah kedaluwarsa, masa kritis di bawah tiga puluh hari, status waspada, dan stok aman.",
+      "narration_segments": [
+        {
+          "text": "Setelah masuk ke Beranda Utama, ketuk kartu menu Pantau Kadaluarsa.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Halaman ini menyediakan ringkasan visual empat kategori masa simpan, yaitu obat yang sudah kedaluwarsa, masa kritis di bawah tiga puluh hari, status waspada, dan stok aman.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "main a[href*='expiries']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Monitoring Tanggal Kadaluarsa"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Sudah Kadaluarsa"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Kritis (≤ 30 Hari)"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_03_filter_expired_batch",
+      "narration": "Untuk memeriksa obat yang telah melewati tanggal kedaluwarsa, ketuk tombol tab Kadaluarsa. Tabel akan menampilkan nomor lot, tanggal kedaluwarsa, dan sisa stok aktif. Selanjutnya, ketuk tombol Karantina atau Retur pada batch terkait.",
+      "narration_segments": [
+        {
+          "text": "Untuk memeriksa obat yang telah melewati tanggal kedaluwarsa, ketuk tombol tab Kadaluarsa.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Tabel akan menampilkan nomor lot, tanggal kedaluwarsa, dan sisa stok aktif. Selanjutnya, ketuk tombol Karantina atau Retur pada batch terkait.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Kadaluarsa')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "tr:has-text('EXP-AMX-2026')"
+        },
+        {
+          "do": "hold",
+          "ms": 900
+        },
+        {
+          "do": "tap",
+          "target": "tr:has-text('EXP-AMX-2026') button:has-text('Karantina / Retur')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Karantina / Retur Obat"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_04_submit_quarantine",
+      "narration": "Pada jendela karantina, pilih alasan tindakan seperti Retur ke Distributor atau Berita Acara Pemusnahan, lalu isi keterangan nomor surat retur. Setelah itu, ketuk tombol Keluarkan dari Stok Kasir agar obat otomatis tidak dapat dijual.",
+      "narration_segments": [
+        {
+          "text": "Pada jendela karantina, pilih alasan tindakan seperti Retur ke Distributor atau Berita Acara Pemusnahan, lalu isi keterangan nomor surat retur.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Setelah itu, ketuk tombol Keluarkan dari Stok Kasir agar obat otomatis tidak dapat dijual.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "type",
+          "target": "input#quarantine_notes",
+          "text": "Retur distributor PBF Kimia Farma no. RT-2026/10"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Keluarkan dari Stok Kasir')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=berhasil dikarantina"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_05_inspect_critical_and_search",
+      "narration": "Selanjutnya, beralihlah ke tab Kritis tiga puluh hari untuk memantau batch yang mendekati kedaluwarsa. Kita juga dapat mencari produk secara spesifik menggunakan kolom pencarian, serta mengunduh rekap Berita Acara dalam format CSV.",
+      "narration_segments": [
+        {
+          "text": "Selanjutnya, beralihlah ke tab Kritis tiga puluh hari untuk memantau batch yang mendekati kedaluwarsa.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Kita juga dapat mencari produk secara spesifik menggunakan kolom pencarian, serta mengunduh rekap Berita Acara dalam format CSV.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Kritis (≤ 30 Hari)')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "tr:has-text('CRT-OBH-2026')"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder*='Cari nama obat']",
+          "text": "OBH"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Cari')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "tr:has-text('CRT-OBH-2026')"
+        },
+        {
+          "do": "hold",
+          "ms": 1500
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_06_closing",
+      "narration": "Dengan pemantauan kedaluwarsa berkala dan tindakan karantina yang cepat, apotek dapat meminimalkan kerugian finansial serta menjamin keamanan setiap pasien. Terima kasih telah mengikuti panduan ini, dan selamat bertugas.",
+      "narration_segments": [
+        {
+          "text": "Dengan pemantauan kedaluwarsa berkala dan tindakan karantina yang cepat, apotek dapat meminimalkan kerugian finansial serta menjamin keamanan setiap pasien.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Terima kasih telah mengikuti panduan ini, dan selamat bertugas.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "hold",
+          "ms": 2000
+        }
+      ],
+      "result_hold_ms": 2200
+    }
+  ]
+}

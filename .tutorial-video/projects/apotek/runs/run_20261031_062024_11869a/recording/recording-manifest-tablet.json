@@ -1,0 +1,43 @@
+{
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "mode": "tablet",
+  "capture_method": "Per-virtual-frame CDP Page.captureScreenshot of the live Chromium compositor; fake clock + virtual animation timeline",
+  "video_pipeline": "B (continuous browser capture) -> libx264 CFR",
+  "evidence_pipeline": "A (clean screenshots in evidence/, never used as video frames)",
+  "fps": 60,
+  "frames": 10643,
+  "duration_ms": 177383.333,
+  "frame_sources": {
+    "cdp_live_capture": 10643,
+    "still_image": 0,
+    "repeated": 0,
+    "interpolated": 0
+  },
+  "mobile": false,
+  "tablet": true,
+  "touch": true,
+  "viewport": [
+    800,
+    1280
+  ],
+  "dsf": 1.5,
+  "output": [
+    1200,
+    1920
+  ],
+  "video": "recording/continuous-tablet-60fps.mp4",
+  "video_sha256": "cd70ced860f2b94c7695a2618e983c895610810267630f2b39b7d4736fe161f1",
+  "wall_clock_capture_s": 625.2,
+  "capture_speed_x_realtime": 0.284,
+  "scenes": [
+    "scene_01_intro_login",
+    "scene_02_nav_prescriptions_overview",
+    "scene_03_open_create_prescription",
+    "scene_04_fill_doctor_patient_info",
+    "scene_05_compose_formula_and_ingredients",
+    "scene_06_submit_and_view_details",
+    "scene_07_mark_processed_and_print_etiket"
+  ],
+  "warnings": [],
+  "created_at": "2026-10-30T22:31:38.301Z"
+}

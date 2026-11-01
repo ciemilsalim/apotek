@@ -1,0 +1,468 @@
+{
+  "version": "1.0.0",
+  "project_id": "apotek",
+  "project_name": "Apotek Sehat",
+  "framework": "laravel",
+  "app_type": "web",
+  "base_url": "http://apotek.test",
+  "local_server_cmd": "php artisan serve --port 8000",
+  "mode": "dual",
+  "viewport": {
+    "width": 414,
+    "height": 736
+  },
+  "target_resolution": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "reaction_delay_ms": 300,
+  "result_hold_ms": 1200,
+  "color_scheme": "light",
+  "auth": {
+    "type": "form_login",
+    "login_url": "http://apotek.test/login",
+    "email_selector": "#email",
+    "password_selector": "#password",
+    "submit_selector": "button[type='submit']",
+    "email_env": "TUTORIAL_EMAIL",
+    "password_env": "TUTORIAL_PASSWORD",
+    "default_email": "admin@apotek.test",
+    "default_password": "password",
+    "available_test_accounts": [
+      {
+        "email": "admin@apotek.test",
+        "password": "password",
+        "role": "admin",
+        "name": "Budi Santoso (Admin)"
+      },
+      {
+        "email": "operator@apotek.test",
+        "password": "password",
+        "role": "operator",
+        "name": "Dewi Lestari (Operator)"
+      },
+      {
+        "email": "kasir@apotek.test",
+        "password": "password",
+        "role": "kasir",
+        "name": "Rian Pratama (Kasir)"
+      }
+    ]
+  },
+  "navigation_rules": {
+    "default_wait_selector": "body",
+    "page_load_timeout_ms": 20000
+  },
+  "workflows": [
+    {
+      "workflow_id": "flow_dashboard",
+      "name": "Dashboard Utama & Ringkasan",
+      "target_users": [
+        "user"
+      ],
+      "description": "Menampilkan ringkasan metrik operasional, grafik statistik, dan pintasan fitur utama.",
+      "path": "/dashboard",
+      "controllers": [
+        "app/Http/Controllers/DashboardController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Dashboard.jsx"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/dashboard"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_profile",
+      "name": "Pengaturan Profil Akun Pengguna",
+      "target_users": [
+        "user"
+      ],
+      "description": "Memperbarui informasi profil pribadi dan kata sandi akun pengguna.",
+      "path": "/profile",
+      "controllers": [
+        "app/Http/Controllers/ProfileController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Profile"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/profile"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_users",
+      "name": "Manajemen Pengguna & Hak Akses Peran",
+      "target_users": [
+        "admin"
+      ],
+      "description": "Mengelola akun staf, penetapan peran (Admin, Operator, Kasir), dan status keaktifan.",
+      "path": "/users",
+      "controllers": [
+        "app/Http/Controllers/UserController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Users"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/users"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_settings_pharmacy",
+      "name": "Pengaturan Profil & Identitas Instansi",
+      "target_users": [
+        "admin"
+      ],
+      "description": "Mengonfigurasi nama instansi/apotek, alamat, kontak, dan catatan kaki struk.",
+      "path": "/settings/pharmacy",
+      "controllers": [
+        "app/Http/Controllers/PharmacyProfileController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Settings"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/settings/pharmacy"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_categories",
+      "name": "Manajemen Kategori Obat & Produk",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "description": "Mengelola pengelompokan kategori obat dan produk untuk kemudahan katalog.",
+      "path": "/categories",
+      "controllers": [
+        "app/Http/Controllers/CategoryController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Categories"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/categories"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_medicines",
+      "name": "Manajemen Katalog Obat & Stok",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "description": "Mengelola data master obat, harga beli/jual, batch kadaluarsa, serta penyesuaian stok.",
+      "path": "/medicines",
+      "controllers": [
+        "app/Http/Controllers/MedicineController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Medicines"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/medicines"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_medicines_adjustments_history",
+      "name": "Riwayat Penyesuaian Stok (Stock Opname)",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "description": "Memantau log keluar-masuk dan koreksi stok obat secara teraudit.",
+      "path": "/medicines/adjustments/history",
+      "controllers": [
+        "app/Http/Controllers/MedicineController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Medicines"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/medicines/adjustments/history"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_expiries",
+      "name": "Monitoring & Karantina Obat Kadaluarsa (FEFO)",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "description": "Memantau peringatan dini batch obat mendekati kadaluarsa dan proses karantina stok.",
+      "path": "/expiries",
+      "controllers": [
+        "app/Http/Controllers/ExpiryController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Expiries"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/expiries"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_prescriptions",
+      "name": "Pelayanan Resep Dokter & Obat Racikan",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "description": "Mengelola daftar resep dokter, peracikan obat, pembaruan status, dan pencetakan etiket.",
+      "path": "/prescriptions",
+      "controllers": [
+        "app/Http/Controllers/PrescriptionController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Prescriptions"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/prescriptions"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_prescriptions_create",
+      "name": "Input Resep Dokter & Kalkulasi Racikan Baru",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "description": "Mencatat resep baru dari dokter beserta komposisi obat non-racikan maupun racikan.",
+      "path": "/prescriptions/create",
+      "controllers": [
+        "app/Http/Controllers/PrescriptionController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Prescriptions"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/prescriptions/create"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_reports",
+      "name": "Laporan Penjualan & Rekapitulasi Operasional",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "description": "Meninjau laporan penjualan harian/bulanan serta ekspor dokumen PDF dan Excel.",
+      "path": "/reports",
+      "controllers": [
+        "app/Http/Controllers/ReportController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Reports",
+        "resources/views/reports"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/reports"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_reports_profit_loss",
+      "name": "Laporan Laba Rugi (Income Statement)",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "description": "Menganalisis pendapatan penjualan, harga pokok (HPP), beban operasional, dan laba bersih.",
+      "path": "/reports/profit-loss",
+      "controllers": [
+        "app/Http/Controllers/ProfitLossController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Reports",
+        "resources/views/reports"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/reports/profit-loss"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_finance",
+      "name": "Manajemen Keuangan & Arus Kas",
+      "target_users": [
+        "admin",
+        "operator"
+      ],
+      "description": "Mencatat pemasukan dan pengeluaran kas operasional serta memantau saldo arus kas.",
+      "path": "/finance",
+      "controllers": [
+        "app/Http/Controllers/FinanceController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Finance"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/finance"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_pos",
+      "name": "Kasir (POS) & Transaksi Penjualan",
+      "target_users": [
+        "admin",
+        "kasir"
+      ],
+      "description": "Melayani transaksi penjualan kasir, pencarian produk/obat, keranjang belanja, dan pembayaran.",
+      "path": "/pos",
+      "controllers": [
+        "app/Http/Controllers/PosController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Pos"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/pos"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    },
+    {
+      "workflow_id": "flow_pos_history",
+      "name": "Riwayat Transaksi & Struk Penjualan",
+      "target_users": [
+        "admin",
+        "kasir"
+      ],
+      "description": "Meninjau daftar transaksi penjualan yang telah selesai beserta cetak ulang struk.",
+      "path": "/pos/history",
+      "controllers": [
+        "app/Http/Controllers/PosController.php"
+      ],
+      "views": [
+        "resources/js/Pages/Pos"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "url": "/pos/history"
+        },
+        {
+          "do": "wait_for",
+          "selector": "body"
+        }
+      ]
+    }
+  ],
+  "desktop_viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "desktop_target_resolution": [
+    1920,
+    1080
+  ],
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ]
+}

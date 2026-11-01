@@ -1,0 +1,303 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Cara Login Admin, Kasir, dan Operator — Apotek Sehat",
+  "mode": "triple",
+  "fps": 60,
+  "target_resolution": [
+    1080,
+    1920
+  ],
+  "viewport": {
+    "width": 414,
+    "height": 736
+  },
+  "desktop_viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "desktop_target_resolution": [
+    1920,
+    1080
+  ],
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "narration": "Halo Rekan-Rekan Staf Farmasi dan Kasir, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita bersama-sama akan mempelajari cara login untuk peran Kasir, Petugas Stok atau Operator, serta Admin Apotek.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Staf Farmasi dan Kasir, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita bersama-sama akan mempelajari cara login untuk peran Kasir, Petugas Stok atau Operator, serta Admin Apotek.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "#email",
+          "hold_ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[aria-label='Tampilkan kata sandi']"
+        },
+        {
+          "do": "hold",
+          "ms": 500
+        },
+        {
+          "do": "tap",
+          "target": "button[aria-label='Sembunyikan kata sandi']"
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_login_kasir",
+      "narration": "Pertama, untuk masuk sebagai Kasir Penjualan, silakan pilih tombol peran Kasir, atau ketik email kasir, lalu tekan tombol Masuk ke Sistem Apotek.",
+      "narration_segments": [
+        {
+          "text": "Pertama, untuk masuk sebagai Kasir Penjualan, silakan pilih tombol peran Kasir,",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "atau ketik email kasir, lalu tekan tombol Masuk ke Sistem Apotek.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Kasir')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "[data-tour='dashboard-welcome']",
+          "budget_ms": 8000
+        }
+      ],
+      "result_hold_ms": 1100
+    },
+    {
+      "scene_id": "scene_03_verify_kasir_and_logout",
+      "narration": "Bagus, kita telah masuk di Beranda Kasir Penjualan. Di sini tersedia menu Kasir Transaksi dan Riwayat Struk. Selanjutnya, mari kita keluar akun untuk beralih ke peran Operator.",
+      "narration_segments": [
+        {
+          "text": "Bagus, kita telah masuk di Beranda Kasir Penjualan, dengan akses menu Kasir Transaksi dan Riwayat Struk.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Selanjutnya, mari kita keluar akun untuk beralih ke peran Operator.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "[data-tour='dashboard-pos']",
+          "hold_ms": 450
+        },
+        {
+          "do": "tap",
+          "target": "header button[title='Keluar Akun']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "#email",
+          "budget_ms": 8000
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_04_login_operator",
+      "narration": "Kedua, untuk masuk sebagai Operator atau Petugas Stok, silakan pilih peran Petugas Stok, atau ketik alamat email operator secara langsung, lalu tekan tombol Masuk.",
+      "narration_segments": [
+        {
+          "text": "Kedua, untuk masuk sebagai Operator atau Petugas Stok, silakan pilih peran Petugas Stok,",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "atau ketik alamat email operator secara langsung, lalu tekan tombol Masuk.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Petugas Stok')"
+        },
+        {
+          "do": "hold",
+          "ms": 300
+        },
+        {
+          "do": "clear",
+          "target": "#email"
+        },
+        {
+          "do": "type",
+          "target": "#email",
+          "text": "operator@apotek.test"
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "[data-tour='dashboard-medicines']",
+          "budget_ms": 8000
+        }
+      ],
+      "result_hold_ms": 1100
+    },
+    {
+      "scene_id": "scene_05_verify_operator_and_logout",
+      "narration": "Kita kini berada di Beranda Petugas Stok. Peran Operator memiliki akses ke Katalog Obat, Kategori, Pantau Kadaluarsa, Resep, dan Laporan. Mari kita keluar akun kembali.",
+      "narration_segments": [
+        {
+          "text": "Kita kini berada di Beranda Petugas Stok, yang memiliki akses ke Katalog Obat, Pantau Kadaluarsa, Resep, dan Laporan.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Mari kita keluar akun kembali untuk mencoba login sebagai Admin Apotek.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "[data-tour='dashboard-medicines']",
+          "hold_ms": 400
+        },
+        {
+          "do": "move",
+          "target": "[data-tour='dashboard-expiries']",
+          "hold_ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "header button[title='Keluar Akun']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "#email",
+          "budget_ms": 8000
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_06_login_admin",
+      "narration": "Ketiga, untuk masuk sebagai Admin Apotek yang memegang hak akses penuh, silakan klik tombol peran Admin Apotek, kemudian tekan tombol Masuk ke Sistem Apotek.",
+      "narration_segments": [
+        {
+          "text": "Ketiga, untuk masuk sebagai Admin Apotek yang memegang hak akses penuh,",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "silakan klik tombol peran Admin Apotek, kemudian tekan tombol Masuk ke Sistem Apotek.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Admin Apotek')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "[data-tour='dashboard-welcome']",
+          "budget_ms": 8000
+        }
+      ],
+      "result_hold_ms": 1100
+    },
+    {
+      "scene_id": "scene_07_verify_admin_closing",
+      "narration": "Luar biasa! Sebagai Admin Apotek, seluruh dua belas menu layanan aktif sepenuhnya, termasuk Kelola Akun Staf dan Profil Apotek. Terima kasih dan selamat bertugas di Apotek Sehat.",
+      "narration_segments": [
+        {
+          "text": "Luar biasa, sebagai Admin Apotek, seluruh dua belas menu layanan aktif sepenuhnya, termasuk Kelola Akun Staf dan Profil Apotek.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Terima kasih telah mengikuti panduan ini, dan selamat bertugas di Apotek Sehat.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "scroll",
+          "by": 220
+        },
+        {
+          "do": "move",
+          "target": "a:has-text('Kelola Akun Staf')",
+          "hold_ms": 500
+        },
+        {
+          "do": "move",
+          "target": "a:has-text('Profil & Identitas Apotek')",
+          "hold_ms": 500
+        }
+      ],
+      "result_hold_ms": 2200
+    }
+  ]
+}

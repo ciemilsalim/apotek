@@ -305,41 +305,47 @@ export default function ReportsIndex({ title, sales, filters, summary }) {
                     <table className="min-w-full text-left text-xs">
                         <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                             <tr>
-                                <th className="px-5 py-3.5">No. Faktur</th>
-                                <th className="px-5 py-3.5">Waktu</th>
-                                <th className="px-5 py-3.5">Kasir</th>
-                                <th className="px-5 py-3.5">Pelanggan</th>
-                                <th className="px-5 py-3.5 text-center">Metode</th>
-                                <th className="px-5 py-3.5 text-center">Item</th>
-                                <th className="px-5 py-3.5 text-right">Total Akhir</th>
+                                <th className="px-3 lg:px-4 py-3.5">No. Faktur</th>
+                                <th className="px-2.5 lg:px-4 py-3.5">Waktu</th>
+                                <th className="hidden lg:table-cell px-4 py-3.5">Kasir</th>
+                                <th className="px-2.5 lg:px-4 py-3.5">Pelanggan</th>
+                                <th className="hidden lg:table-cell px-4 py-3.5 text-center">Metode</th>
+                                <th className="px-2 lg:px-3 py-3.5 text-center">Item</th>
+                                <th className="px-2.5 lg:px-4 py-3.5 text-right">Total Akhir</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
                             {sales.data && sales.data.length > 0 ? (
                                 sales.data.map((sale) => (
                                     <tr key={sale.id} className="hover:bg-slate-50 transition">
-                                        <td className="px-5 py-4 font-mono font-bold text-red-600">
+                                        <td className="px-3 lg:px-4 py-3.5 font-mono font-bold text-red-600">
                                             {sale.invoice_number}
                                         </td>
-                                        <td className="px-5 py-4 text-slate-500">
-                                            {new Date(sale.created_at).toLocaleString('id-ID')}
+                                        <td className="px-2.5 lg:px-4 py-3.5 text-slate-500 whitespace-nowrap">
+                                            <div>{new Date(sale.created_at).toLocaleString('id-ID')}</div>
+                                            <div className="lg:hidden text-[10px] text-slate-400 mt-0.5">
+                                                Kasir: {sale.user?.name || '-'}
+                                            </div>
                                         </td>
-                                        <td className="px-5 py-4 font-medium text-slate-800">
+                                        <td className="hidden lg:table-cell px-4 py-3.5 font-medium text-slate-800">
                                             {sale.user?.name || '-'}
                                         </td>
-                                        <td className="px-5 py-4 font-medium text-slate-800">
+                                        <td className="px-2.5 lg:px-4 py-3.5 font-medium text-slate-800">
                                             {sale.customer_name}
                                         </td>
-                                        <td className="px-5 py-4 text-center">
+                                        <td className="hidden lg:table-cell px-4 py-3.5 text-center">
                                             <span className="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-600">
                                                 {sale.payment_method}
                                             </span>
                                         </td>
-                                        <td className="px-5 py-4 text-center font-bold">
+                                        <td className="px-2 lg:px-3 py-3.5 text-center font-bold">
                                             {sale.items?.reduce((s, i) => s + i.quantity, 0) || 0}
                                         </td>
-                                        <td className="px-5 py-4 text-right font-black text-sm text-slate-900">
-                                            {formatCurrency(sale.total_amount)}
+                                        <td className="px-2.5 lg:px-4 py-3.5 text-right font-black text-sm text-slate-900 whitespace-nowrap">
+                                            <div>{formatCurrency(sale.total_amount)}</div>
+                                            <div className="lg:hidden text-[10px] uppercase font-bold text-slate-400">
+                                                {sale.payment_method}
+                                            </div>
                                         </td>
                                     </tr>
                                 ))

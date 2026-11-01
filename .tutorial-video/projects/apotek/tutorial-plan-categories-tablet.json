@@ -1,0 +1,308 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Menambahkan Kategori Obat — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "narration": "Halo Rekan-Rekan Staf Farmasi dan Operator, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita bersama-sama akan mempelajari cara menambahkan dan mengelola kategori obat secara rapi melalui tampilan layar tablet.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Staf Farmasi dan Operator, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita bersama-sama akan mempelajari cara menambahkan dan mengelola kategori obat secara rapi melalui tampilan layar tablet.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Admin Apotek')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Budi Santoso (Admin)"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_nav_categories",
+      "narration": "Setelah berhasil masuk ke Beranda Utama, seluruh menu layanan apotek tersusun rapi untuk layar sentuh tablet. Silakan ketuk kartu menu Kategori Obat untuk membuka halaman pengelompokan jenis sediaan farmasi.",
+      "narration_segments": [
+        {
+          "text": "Setelah berhasil masuk ke Beranda Utama, seluruh menu layanan apotek tersusun rapi untuk layar sentuh tablet.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Silakan ketuk kartu menu Kategori Obat untuk membuka halaman pengelompokan jenis sediaan farmasi.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "main a[href*='categories']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "input[placeholder*='Cari nama kategori']"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_03_create_category_1",
+      "narration": "Pertama, kita akan menambahkan kategori obat baru, yaitu Obat Tetes Mata dan Telinga. Ketuk tombol Tambah Kategori di sudut kanan atas, lalu isi nama kategori beserta deskripsi singkat kegunaannya.",
+      "narration_segments": [
+        {
+          "text": "Pertama, kita akan menambahkan kategori obat baru, yaitu Obat Tetes Mata dan Telinga.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Ketuk tombol Tambah Kategori di sudut kanan atas, lalu isi nama kategori beserta deskripsi singkat kegunaannya.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": ".lg\\:hidden button:has-text('Tambah Kategori')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Tambah Kategori Baru"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder='Contoh: Salep & Kulit']",
+          "text": "Obat Tetes Mata & Telinga"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "textarea[placeholder*='Keterangan obat-obatan']",
+          "text": "Sediaan steril tetes mata dan telinga"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Simpan Kategori')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Kategori obat berhasil ditambahkan."
+        },
+        {
+          "do": "wait_for",
+          "selector": "table >> text=Obat Tetes Mata & Telinga"
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_04_create_category_2",
+      "narration": "Kedua, mari kita tambahkan satu kategori lagi untuk kelompok Herbal dan Fitofarmaka. Buka kembali formulir Tambah Kategori, lengkapi nama serta catatan klasifikasinya, kemudian ketuk tombol Simpan Kategori.",
+      "narration_segments": [
+        {
+          "text": "Kedua, mari kita tambahkan satu kategori lagi untuk kelompok Herbal dan Fitofarmaka.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Buka kembali formulir Tambah Kategori, lengkapi nama serta catatan klasifikasinya, kemudian ketuk tombol Simpan Kategori.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "hold",
+          "ms": 500
+        },
+        {
+          "do": "tap",
+          "target": ".lg\\:hidden button:has-text('Tambah Kategori')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Tambah Kategori Baru"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder='Contoh: Salep & Kulit']",
+          "text": "Herbal & Fitofarmaka"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "textarea[placeholder*='Keterangan obat-obatan']",
+          "text": "Obat tradisional terstandar dan ekstrak alami"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Simpan Kategori')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Kategori obat berhasil ditambahkan."
+        },
+        {
+          "do": "wait_for",
+          "selector": "table >> text=Herbal & Fitofarmaka"
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_05_search_category",
+      "narration": "Bagus sekali, kedua kategori baru kini telah tampil pada tabel daftar kategori obat. Kita juga dapat memanfaatkan kolom pencarian di bagian atas untuk menemukan kategori tertentu secara cepat dan akurat.",
+      "narration_segments": [
+        {
+          "text": "Bagus sekali, kedua kategori baru kini telah tampil pada tabel daftar kategori obat.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Kita juga dapat memanfaatkan kolom pencarian di bagian atas untuk menemukan kategori tertentu secara cepat dan akurat.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "type",
+          "target": "input[placeholder*='Cari nama kategori']",
+          "text": "Herbal"
+        },
+        {
+          "do": "hold",
+          "ms": 300
+        },
+        {
+          "do": "tap",
+          "target": "form button:has-text('Cari')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "table >> text=Herbal & Fitofarmaka"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_06_closing",
+      "narration": "Pengelompokan kategori yang terstruktur akan memudahkan pencarian stok obat serta pelaporan inventaris apotek setiap hari. Terima kasih telah mengikuti panduan ini, dan selamat bertugas melayani kesehatan masyarakat.",
+      "narration_segments": [
+        {
+          "text": "Pengelompokan kategori yang terstruktur akan memudahkan pencarian stok obat serta pelaporan inventaris apotek setiap hari.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Terima kasih telah mengikuti panduan ini, dan selamat bertugas melayani kesehatan masyarakat.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "hold",
+          "ms": 2000
+        }
+      ],
+      "result_hold_ms": 2200
+    }
+  ]
+}
+

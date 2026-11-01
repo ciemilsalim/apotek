@@ -1,0 +1,1154 @@
+{
+  "fps": 60,
+  "frame_ms": 16.666666666666668,
+  "dsf": 1.5,
+  "viewport": [
+    800,
+    1280
+  ],
+  "output": [
+    1200,
+    1920
+  ],
+  "mode": "tablet",
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "start_ms": 0,
+      "narration_start_ms": 200,
+      "narration_end_ms": 13704,
+      "action_start_ms": 14016.667,
+      "action_end_ms": 17866.667,
+      "end_ms": 18766.667
+    },
+    {
+      "scene_id": "scene_02_login_kasir",
+      "start_ms": 18766.667,
+      "narration_start_ms": 18966.667,
+      "narration_end_ms": 29320.667,
+      "action_start_ms": 29633.333,
+      "action_end_ms": 33583.333,
+      "end_ms": 34683.333
+    },
+    {
+      "scene_id": "scene_03_verify_kasir_and_logout",
+      "start_ms": 34683.333,
+      "narration_start_ms": 34883.333,
+      "narration_end_ms": 46327.333,
+      "action_start_ms": 46633.333,
+      "action_end_ms": 50666.667,
+      "end_ms": 51566.667
+    },
+    {
+      "scene_id": "scene_04_login_operator",
+      "start_ms": 51566.667,
+      "narration_start_ms": 51766.667,
+      "narration_end_ms": 62648.667,
+      "action_start_ms": 62950,
+      "action_end_ms": 70900,
+      "end_ms": 72000
+    },
+    {
+      "scene_id": "scene_05_verify_operator_and_logout",
+      "start_ms": 72000,
+      "narration_start_ms": 72200,
+      "narration_end_ms": 84916,
+      "action_start_ms": 85216.667,
+      "action_end_ms": 90666.667,
+      "end_ms": 91566.667
+    },
+    {
+      "scene_id": "scene_06_login_admin",
+      "start_ms": 91566.667,
+      "narration_start_ms": 91766.667,
+      "narration_end_ms": 102168.667,
+      "action_start_ms": 102483.333,
+      "action_end_ms": 106433.333,
+      "end_ms": 107533.333
+    },
+    {
+      "scene_id": "scene_07_verify_admin_closing",
+      "start_ms": 107533.333,
+      "narration_start_ms": 107733.333,
+      "narration_end_ms": 121261.333,
+      "action_start_ms": 121566.667,
+      "action_end_ms": 125083.333,
+      "end_ms": 127283.333
+    }
+  ],
+  "events": [
+    {
+      "type": "scene_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_035746_c6820d\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 13504,
+      "at_ms": 200
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 13716.667,
+      "frame": 823,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 14016.667,
+      "frame": 841,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 14016.667,
+      "frame": 841,
+      "from": [
+        651,
+        1120.125
+      ],
+      "to": [
+        600,
+        976.125
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 14900,
+      "frame": 894,
+      "at": [
+        600,
+        976.125
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 15250,
+      "frame": 915,
+      "from": [
+        600,
+        976.125
+      ],
+      "to": [
+        946.5,
+        1090.125
+      ],
+      "dist_px": 364.8,
+      "move_ms": 873.7,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 16316.667,
+      "frame": 979,
+      "at": [
+        946.5,
+        1090.125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 16400,
+      "frame": 984,
+      "at": [
+        946.5,
+        1090.125
+      ],
+      "label": "button[aria-label='Tampilkan kata sandi']",
+      "bbox": [
+        925.5,
+        1069.125,
+        42,
+        42
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 17033.333,
+      "frame": 1022,
+      "from": [
+        946.5,
+        1090.125
+      ],
+      "to": [
+        946.5,
+        1090.125
+      ],
+      "dist_px": 0
+    },
+    {
+      "type": "tap",
+      "vt_ms": 17116.667,
+      "frame": 1027,
+      "at": [
+        946.5,
+        1090.125
+      ],
+      "label": "button[aria-label='Sembunyikan kata sandi']",
+      "bbox": [
+        925.5,
+        1069.125,
+        42,
+        42
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 17866.667,
+      "frame": 1072,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 18766.667,
+      "frame": 1126,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 18766.667,
+      "frame": 1126,
+      "scene_id": "scene_02_login_kasir"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 18766.667,
+      "frame": 1126,
+      "scene_id": "scene_02_login_kasir",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_035746_c6820d\\audio\\scene_02_login_kasir.wav",
+      "duration_ms": 10354,
+      "at_ms": 18966.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 29333.333,
+      "frame": 1760,
+      "scene_id": "scene_02_login_kasir"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 29633.333,
+      "frame": 1778,
+      "scene_id": "scene_02_login_kasir"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 29633.333,
+      "frame": 1778,
+      "from": [
+        406.9921875,
+        965.625
+      ],
+      "to": [
+        355.9921875,
+        821.625
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 30516.667,
+      "frame": 1831,
+      "at": [
+        355.9921875,
+        821.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 30600,
+      "frame": 1836,
+      "at": [
+        355.9921875,
+        821.625
+      ],
+      "label": "button:has-text('Kasir')",
+      "bbox": [
+        240,
+        781.125,
+        231.984375,
+        81
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 31083.333,
+      "frame": 1865,
+      "from": [
+        355.9921875,
+        821.625
+      ],
+      "to": [
+        600,
+        1232.625
+      ],
+      "dist_px": 478,
+      "move_ms": 932.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 32200,
+      "frame": 1932,
+      "at": [
+        600,
+        1232.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 32283.333,
+      "frame": 1937,
+      "at": [
+        600,
+        1232.625
+      ],
+      "label": "button[type='submit']",
+      "bbox": [
+        217.5,
+        1199.625,
+        765,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 32416.667,
+      "frame": 1945,
+      "selector": "[data-tour='dashboard-welcome']",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 33583.333,
+      "frame": 2015,
+      "scene_id": "scene_02_login_kasir"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 34683.333,
+      "frame": 2081,
+      "scene_id": "scene_02_login_kasir"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 34683.333,
+      "frame": 2081,
+      "scene_id": "scene_03_verify_kasir_and_logout"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 34683.333,
+      "frame": 2081,
+      "scene_id": "scene_03_verify_kasir_and_logout",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_035746_c6820d\\audio\\scene_03_verify_kasir_and_logout.wav",
+      "duration_ms": 11444,
+      "at_ms": 34883.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 46333.333,
+      "frame": 2780,
+      "scene_id": "scene_03_verify_kasir_and_logout"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 46633.333,
+      "frame": 2798,
+      "scene_id": "scene_03_verify_kasir_and_logout"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 46633.333,
+      "frame": 2798,
+      "from": [
+        220.125,
+        774
+      ],
+      "to": [
+        169.125,
+        630
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 47516.667,
+      "frame": 2851,
+      "at": [
+        169.125,
+        630
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 47966.667,
+      "frame": 2878,
+      "from": [
+        169.125,
+        630
+      ],
+      "to": [
+        1138.5,
+        47.25
+      ],
+      "dist_px": 1131.1,
+      "move_ms": 1128.1,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 49283.333,
+      "frame": 2957,
+      "at": [
+        1138.5,
+        47.25
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 49366.667,
+      "frame": 2962,
+      "at": [
+        1138.5,
+        47.25
+      ],
+      "label": "header button[title='Keluar Akun']",
+      "bbox": [
+        1113,
+        21.75,
+        51,
+        51
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 49500,
+      "frame": 2970,
+      "selector": "#email",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 50666.667,
+      "frame": 3040,
+      "scene_id": "scene_03_verify_kasir_and_logout"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 51566.667,
+      "frame": 3094,
+      "scene_id": "scene_03_verify_kasir_and_logout"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 51566.667,
+      "frame": 3094,
+      "scene_id": "scene_04_login_operator"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 51566.667,
+      "frame": 3094,
+      "scene_id": "scene_04_login_operator",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_035746_c6820d\\audio\\scene_04_login_operator.wav",
+      "duration_ms": 10882,
+      "at_ms": 51766.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 62650,
+      "frame": 3759,
+      "scene_id": "scene_04_login_operator"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 62950,
+      "frame": 3777,
+      "scene_id": "scene_04_login_operator"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 62950,
+      "frame": 3777,
+      "from": [
+        650.98828125,
+        965.625
+      ],
+      "to": [
+        599.98828125,
+        821.625
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 63833.333,
+      "frame": 3830,
+      "at": [
+        599.98828125,
+        821.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 63916.667,
+      "frame": 3835,
+      "at": [
+        599.98828125,
+        821.625
+      ],
+      "label": "button:has-text('Petugas Stok')",
+      "bbox": [
+        483.984375,
+        781.125,
+        232.0078125,
+        81
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 64350,
+      "frame": 3861,
+      "from": [
+        599.98828125,
+        821.625
+      ],
+      "to": [
+        447,
+        976.125
+      ],
+      "dist_px": 217.4,
+      "move_ms": 764.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 65300,
+      "frame": 3918,
+      "at": [
+        447,
+        976.125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 65383.333,
+      "frame": 3923,
+      "at": [
+        447,
+        976.125
+      ],
+      "label": "#email",
+      "bbox": [
+        217.5,
+        944.625,
+        765,
+        63
+      ]
+    },
+    {
+      "type": "type_start",
+      "vt_ms": 65883.333,
+      "frame": 3953,
+      "target": "#email",
+      "text_len": 20,
+      "bbox": [
+        217.5,
+        944.625,
+        765,
+        63
+      ],
+      "end_vt_ms": 68633.333
+    },
+    {
+      "type": "key",
+      "vt_ms": 65883.333,
+      "frame": 3953,
+      "ch": "o",
+      "i": 0
+    },
+    {
+      "type": "key",
+      "vt_ms": 65983.333,
+      "frame": 3959,
+      "ch": "p",
+      "i": 1
+    },
+    {
+      "type": "key",
+      "vt_ms": 66083.333,
+      "frame": 3965,
+      "ch": "e",
+      "i": 2
+    },
+    {
+      "type": "key",
+      "vt_ms": 66316.667,
+      "frame": 3979,
+      "ch": "r",
+      "i": 3
+    },
+    {
+      "type": "key",
+      "vt_ms": 66466.667,
+      "frame": 3988,
+      "ch": "a",
+      "i": 4
+    },
+    {
+      "type": "key",
+      "vt_ms": 66583.333,
+      "frame": 3995,
+      "ch": "t",
+      "i": 5
+    },
+    {
+      "type": "key",
+      "vt_ms": 66716.667,
+      "frame": 4003,
+      "ch": "o",
+      "i": 6
+    },
+    {
+      "type": "key",
+      "vt_ms": 66866.667,
+      "frame": 4012,
+      "ch": "r",
+      "i": 7
+    },
+    {
+      "type": "key",
+      "vt_ms": 66983.333,
+      "frame": 4019,
+      "ch": "@",
+      "i": 8
+    },
+    {
+      "type": "key",
+      "vt_ms": 67150,
+      "frame": 4029,
+      "ch": "a",
+      "i": 9
+    },
+    {
+      "type": "key",
+      "vt_ms": 67283.333,
+      "frame": 4037,
+      "ch": "p",
+      "i": 10
+    },
+    {
+      "type": "key",
+      "vt_ms": 67400,
+      "frame": 4044,
+      "ch": "o",
+      "i": 11
+    },
+    {
+      "type": "key",
+      "vt_ms": 67550,
+      "frame": 4053,
+      "ch": "t",
+      "i": 12
+    },
+    {
+      "type": "key",
+      "vt_ms": 67650,
+      "frame": 4059,
+      "ch": "e",
+      "i": 13
+    },
+    {
+      "type": "key",
+      "vt_ms": 67800,
+      "frame": 4068,
+      "ch": "k",
+      "i": 14
+    },
+    {
+      "type": "key",
+      "vt_ms": 67933.333,
+      "frame": 4076,
+      "ch": ".",
+      "i": 15
+    },
+    {
+      "type": "key",
+      "vt_ms": 68133.333,
+      "frame": 4088,
+      "ch": "t",
+      "i": 16
+    },
+    {
+      "type": "key",
+      "vt_ms": 68233.333,
+      "frame": 4094,
+      "ch": "e",
+      "i": 17
+    },
+    {
+      "type": "key",
+      "vt_ms": 68383.333,
+      "frame": 4103,
+      "ch": "s",
+      "i": 18
+    },
+    {
+      "type": "key",
+      "vt_ms": 68500,
+      "frame": 4110,
+      "ch": "t",
+      "i": 19
+    },
+    {
+      "type": "type_end",
+      "vt_ms": 68633.333,
+      "frame": 4118,
+      "target": "#email"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 68633.333,
+      "frame": 4118,
+      "from": [
+        651,
+        1376.625
+      ],
+      "to": [
+        600,
+        1232.625
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 69516.667,
+      "frame": 4171,
+      "at": [
+        600,
+        1232.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 69600,
+      "frame": 4176,
+      "at": [
+        600,
+        1232.625
+      ],
+      "label": "button[type='submit']",
+      "bbox": [
+        217.5,
+        1199.625,
+        765,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 69733.333,
+      "frame": 4184,
+      "selector": "[data-tour='dashboard-medicines']",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 70900,
+      "frame": 4254,
+      "scene_id": "scene_04_login_operator"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 72000,
+      "frame": 4320,
+      "scene_id": "scene_04_login_operator"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 72000,
+      "frame": 4320,
+      "scene_id": "scene_05_verify_operator_and_logout"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 72000,
+      "frame": 4320,
+      "scene_id": "scene_05_verify_operator_and_logout",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_035746_c6820d\\audio\\scene_05_verify_operator_and_logout.wav",
+      "duration_ms": 12716,
+      "at_ms": 72200
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 84916.667,
+      "frame": 5095,
+      "scene_id": "scene_05_verify_operator_and_logout"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 85216.667,
+      "frame": 5113,
+      "scene_id": "scene_05_verify_operator_and_logout"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 85216.667,
+      "frame": 5113,
+      "from": [
+        220.125,
+        774
+      ],
+      "to": [
+        169.125,
+        630
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 86100,
+      "frame": 5166,
+      "at": [
+        169.125,
+        630
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 86500,
+      "frame": 5190,
+      "from": [
+        169.125,
+        630
+      ],
+      "to": [
+        743.625,
+        630
+      ],
+      "dist_px": 574.5,
+      "move_ms": 973.8,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 87666.667,
+      "frame": 5260,
+      "at": [
+        743.625,
+        630
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 88066.667,
+      "frame": 5284,
+      "from": [
+        743.625,
+        630
+      ],
+      "to": [
+        1138.5,
+        47.25
+      ],
+      "dist_px": 703.9,
+      "move_ms": 1019.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 89283.333,
+      "frame": 5357,
+      "at": [
+        1138.5,
+        47.25
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 89366.667,
+      "frame": 5362,
+      "at": [
+        1138.5,
+        47.25
+      ],
+      "label": "header button[title='Keluar Akun']",
+      "bbox": [
+        1113,
+        21.75,
+        51,
+        51
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 89500,
+      "frame": 5370,
+      "selector": "#email",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 90666.667,
+      "frame": 5440,
+      "scene_id": "scene_05_verify_operator_and_logout"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 91566.667,
+      "frame": 5494,
+      "scene_id": "scene_05_verify_operator_and_logout"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 91566.667,
+      "frame": 5494,
+      "scene_id": "scene_06_login_admin"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 91566.667,
+      "frame": 5494,
+      "scene_id": "scene_06_login_admin",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_035746_c6820d\\audio\\scene_06_login_admin.wav",
+      "duration_ms": 10402,
+      "at_ms": 91766.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 102183.333,
+      "frame": 6131,
+      "scene_id": "scene_06_login_admin"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 102483.333,
+      "frame": 6149,
+      "scene_id": "scene_06_login_admin"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 102483.333,
+      "frame": 6149,
+      "from": [
+        894.99609375,
+        965.625
+      ],
+      "to": [
+        843.99609375,
+        821.625
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 103366.667,
+      "frame": 6202,
+      "at": [
+        843.99609375,
+        821.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 103450,
+      "frame": 6207,
+      "at": [
+        843.99609375,
+        821.625
+      ],
+      "label": "button:has-text('Admin Apotek')",
+      "bbox": [
+        727.9921875,
+        781.125,
+        232.0078125,
+        81
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 103933.333,
+      "frame": 6236,
+      "from": [
+        843.99609375,
+        821.625
+      ],
+      "to": [
+        600,
+        1232.625
+      ],
+      "dist_px": 478,
+      "move_ms": 932.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 105050,
+      "frame": 6303,
+      "at": [
+        600,
+        1232.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 105133.333,
+      "frame": 6308,
+      "at": [
+        600,
+        1232.625
+      ],
+      "label": "button[type='submit']",
+      "bbox": [
+        217.5,
+        1199.625,
+        765,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 105266.667,
+      "frame": 6316,
+      "selector": "[data-tour='dashboard-welcome']",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 106433.333,
+      "frame": 6386,
+      "scene_id": "scene_06_login_admin"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 107533.333,
+      "frame": 6452,
+      "scene_id": "scene_06_login_admin"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 107533.333,
+      "frame": 6452,
+      "scene_id": "scene_07_verify_admin_closing"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 107533.333,
+      "frame": 6452,
+      "scene_id": "scene_07_verify_admin_closing",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_035746_c6820d\\audio\\scene_07_verify_admin_closing.wav",
+      "duration_ms": 13528,
+      "at_ms": 107733.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 121266.667,
+      "frame": 7276,
+      "scene_id": "scene_07_verify_admin_closing"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 121566.667,
+      "frame": 7294,
+      "scene_id": "scene_07_verify_admin_closing"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 121566.667,
+      "frame": 7294,
+      "from": [
+        794.625,
+        1195.5
+      ],
+      "to": [
+        743.625,
+        1051.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 122450,
+      "frame": 7347,
+      "at": [
+        743.625,
+        1051.5
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 122950,
+      "frame": 7377,
+      "from": [
+        743.625,
+        1051.5
+      ],
+      "to": [
+        1030.875,
+        1051.5
+      ],
+      "dist_px": 287.3,
+      "move_ms": 822.5,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 123966.667,
+      "frame": 7438,
+      "at": [
+        1030.875,
+        1051.5
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 125083.333,
+      "frame": 7505,
+      "scene_id": "scene_07_verify_admin_closing"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 127283.333,
+      "frame": 7637,
+      "scene_id": "scene_07_verify_admin_closing"
+    }
+  ]
+}

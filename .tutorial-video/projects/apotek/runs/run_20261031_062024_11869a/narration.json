@@ -1,0 +1,1227 @@
+{
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "scenes": {
+    "scene_01_intro_login": {
+      "text": "Halo Rekan-Rekan Farmasi dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari alur lengkap pengelolaan Resep Dokter dan pembuatan Obat Racikan Klinik melalui layar tablet.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_062024_11869a\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 13048.0,
+      "words": [
+        {
+          "w": "Halo",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "Rekan-Rekan",
+          "s": 337.5,
+          "e": 787.5
+        },
+        {
+          "w": "Farmasi",
+          "s": 787.5,
+          "e": 1237.5
+        },
+        {
+          "w": "dan",
+          "s": 1237.5,
+          "e": 1400.0
+        },
+        {
+          "w": "Staf",
+          "s": 1400.0,
+          "e": 1675.0
+        },
+        {
+          "w": "Apotek",
+          "s": 1675.0,
+          "e": 2012.5
+        },
+        {
+          "w": "Sehat",
+          "s": 2012.5,
+          "e": 2525.0
+        },
+        {
+          "w": "selamat",
+          "s": 2787.5,
+          "e": 3125.0
+        },
+        {
+          "w": "datang",
+          "s": 3125.0,
+          "e": 3450.0
+        },
+        {
+          "w": "di",
+          "s": 3450.0,
+          "e": 3525.0
+        },
+        {
+          "w": "panduan",
+          "s": 3525.0,
+          "e": 3850.0
+        },
+        {
+          "w": "aplikasi",
+          "s": 3850.0,
+          "e": 4350.0
+        },
+        {
+          "w": "Apotek",
+          "s": 4350.0,
+          "e": 4712.5
+        },
+        {
+          "w": "Sehat",
+          "s": 4712.5,
+          "e": 5187.5
+        },
+        {
+          "w": "Hari",
+          "s": 6404.0,
+          "e": 6641.5
+        },
+        {
+          "w": "ini",
+          "s": 6641.5,
+          "e": 6929.0
+        },
+        {
+          "w": "kita",
+          "s": 6929.0,
+          "e": 7141.5
+        },
+        {
+          "w": "akan",
+          "s": 7141.5,
+          "e": 7329.0
+        },
+        {
+          "w": "mempelajari",
+          "s": 7329.0,
+          "e": 7779.0
+        },
+        {
+          "w": "alur",
+          "s": 7779.0,
+          "e": 8054.0
+        },
+        {
+          "w": "lengkap",
+          "s": 8054.0,
+          "e": 8354.0
+        },
+        {
+          "w": "pengelolaan",
+          "s": 8354.0,
+          "e": 8791.5
+        },
+        {
+          "w": "Resep",
+          "s": 8791.5,
+          "e": 9066.5
+        },
+        {
+          "w": "Dokter",
+          "s": 9066.5,
+          "e": 9441.5
+        },
+        {
+          "w": "dan",
+          "s": 9441.5,
+          "e": 9641.5
+        },
+        {
+          "w": "pembuatan",
+          "s": 9641.5,
+          "e": 10016.5
+        },
+        {
+          "w": "Obat",
+          "s": 10016.5,
+          "e": 10279.0
+        },
+        {
+          "w": "Racikan",
+          "s": 10279.0,
+          "e": 10679.0
+        },
+        {
+          "w": "Klinik",
+          "s": 10679.0,
+          "e": 11041.5
+        },
+        {
+          "w": "melalui",
+          "s": 11041.5,
+          "e": 11379.0
+        },
+        {
+          "w": "layar",
+          "s": 11379.0,
+          "e": 11654.0
+        },
+        {
+          "w": "tablet",
+          "s": 11654.0,
+          "e": 12204.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "be87e9c0abf9842c54f60dd1f301464a14cfd100aa1de99f76d6b149010dba5b"
+    },
+    "scene_02_nav_prescriptions_overview": {
+      "text": "Mulai dari Beranda Utama, ketuk kartu menu Resep dan Racikan. Di halaman ini, kita dapat memantau antrean resep yang masuk, status peracikan obat, resep yang siap ditebus di kasir, serta riwayat penyerahan obat ke pasien.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_062024_11869a\\audio\\scene_02_nav_prescriptions_overview.wav",
+      "duration_ms": 14348.0,
+      "words": [
+        {
+          "w": "Mulai",
+          "s": 112.5,
+          "e": 362.5
+        },
+        {
+          "w": "dari",
+          "s": 362.5,
+          "e": 550.0
+        },
+        {
+          "w": "Beranda",
+          "s": 550.0,
+          "e": 812.5
+        },
+        {
+          "w": "Utama",
+          "s": 812.5,
+          "e": 1400.0
+        },
+        {
+          "w": "ketuk",
+          "s": 1687.5,
+          "e": 1912.5
+        },
+        {
+          "w": "kartu",
+          "s": 1912.5,
+          "e": 2162.5
+        },
+        {
+          "w": "menu",
+          "s": 2162.5,
+          "e": 2337.5
+        },
+        {
+          "w": "Resep",
+          "s": 2337.5,
+          "e": 2650.0
+        },
+        {
+          "w": "dan",
+          "s": 2650.0,
+          "e": 2825.0
+        },
+        {
+          "w": "Racikan",
+          "s": 2825.0,
+          "e": 3450.0
+        },
+        {
+          "w": "Di",
+          "s": 4668.5,
+          "e": 4806.0
+        },
+        {
+          "w": "halaman",
+          "s": 4806.0,
+          "e": 5093.5
+        },
+        {
+          "w": "ini",
+          "s": 5093.5,
+          "e": 5543.5
+        },
+        {
+          "w": "kita",
+          "s": 5831.0,
+          "e": 6056.0
+        },
+        {
+          "w": "dapat",
+          "s": 6056.0,
+          "e": 6293.5
+        },
+        {
+          "w": "memantau",
+          "s": 6293.5,
+          "e": 6656.0
+        },
+        {
+          "w": "antrean",
+          "s": 6656.0,
+          "e": 6981.0
+        },
+        {
+          "w": "resep",
+          "s": 6981.0,
+          "e": 7268.5
+        },
+        {
+          "w": "yang",
+          "s": 7268.5,
+          "e": 7406.0
+        },
+        {
+          "w": "masuk",
+          "s": 7406.0,
+          "e": 7856.0
+        },
+        {
+          "w": "status",
+          "s": 8118.5,
+          "e": 8493.5
+        },
+        {
+          "w": "peracikan",
+          "s": 8493.5,
+          "e": 8893.5
+        },
+        {
+          "w": "obat",
+          "s": 8893.5,
+          "e": 9318.5
+        },
+        {
+          "w": "resep",
+          "s": 9568.5,
+          "e": 9906.0
+        },
+        {
+          "w": "yang",
+          "s": 9906.0,
+          "e": 10043.5
+        },
+        {
+          "w": "siap",
+          "s": 10043.5,
+          "e": 10268.5
+        },
+        {
+          "w": "ditebus",
+          "s": 10268.5,
+          "e": 10631.0
+        },
+        {
+          "w": "di",
+          "s": 10631.0,
+          "e": 10706.0
+        },
+        {
+          "w": "kasir",
+          "s": 10706.0,
+          "e": 11243.5
+        },
+        {
+          "w": "serta",
+          "s": 11481.0,
+          "e": 11793.5
+        },
+        {
+          "w": "riwayat",
+          "s": 11793.5,
+          "e": 12143.5
+        },
+        {
+          "w": "penyerahan",
+          "s": 12143.5,
+          "e": 12531.0
+        },
+        {
+          "w": "obat",
+          "s": 12531.0,
+          "e": 12843.5
+        },
+        {
+          "w": "ke",
+          "s": 12843.5,
+          "e": 12906.0
+        },
+        {
+          "w": "pasien",
+          "s": 12906.0,
+          "e": 13493.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "a4c5fbe35a31f65813ba4d2056ce14e95efdada7bc332561efdffe47aa38cedb"
+    },
+    "scene_03_open_create_prescription": {
+      "text": "Untuk mencatat resep baru yang dibawa pasien, ketuk tombol Buat Resep Racikan Baru. Sistem akan membuka formulir digital penyusunan formula obat klinik yang terhubung langsung dengan katalog stok obat apotek.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_062024_11869a\\audio\\scene_03_open_create_prescription.wav",
+      "duration_ms": 12044.0,
+      "words": [
+        {
+          "w": "Untuk",
+          "s": 112.5,
+          "e": 375.0
+        },
+        {
+          "w": "mencatat",
+          "s": 375.0,
+          "e": 712.5
+        },
+        {
+          "w": "resep",
+          "s": 712.5,
+          "e": 987.5
+        },
+        {
+          "w": "baru",
+          "s": 987.5,
+          "e": 1225.0
+        },
+        {
+          "w": "yang",
+          "s": 1225.0,
+          "e": 1362.5
+        },
+        {
+          "w": "dibawa",
+          "s": 1362.5,
+          "e": 1637.5
+        },
+        {
+          "w": "pasien",
+          "s": 1637.5,
+          "e": 2175.0
+        },
+        {
+          "w": "ketuk",
+          "s": 2487.5,
+          "e": 2712.5
+        },
+        {
+          "w": "tombol",
+          "s": 2712.5,
+          "e": 3050.0
+        },
+        {
+          "w": "Buat",
+          "s": 3050.0,
+          "e": 3250.0
+        },
+        {
+          "w": "Resep",
+          "s": 3250.0,
+          "e": 3537.5
+        },
+        {
+          "w": "Racikan",
+          "s": 3537.5,
+          "e": 3912.5
+        },
+        {
+          "w": "Baru",
+          "s": 3912.5,
+          "e": 4350.0
+        },
+        {
+          "w": "Sistem",
+          "s": 5568.0,
+          "e": 5968.0
+        },
+        {
+          "w": "akan",
+          "s": 5968.0,
+          "e": 6143.0
+        },
+        {
+          "w": "membuka",
+          "s": 6143.0,
+          "e": 6418.0
+        },
+        {
+          "w": "formulir",
+          "s": 6418.0,
+          "e": 6843.0
+        },
+        {
+          "w": "digital",
+          "s": 6843.0,
+          "e": 7255.5
+        },
+        {
+          "w": "penyusunan",
+          "s": 7255.5,
+          "e": 7730.5
+        },
+        {
+          "w": "formula",
+          "s": 7730.5,
+          "e": 8080.5
+        },
+        {
+          "w": "obat",
+          "s": 8080.5,
+          "e": 8330.5
+        },
+        {
+          "w": "klinik",
+          "s": 8330.5,
+          "e": 8693.0
+        },
+        {
+          "w": "yang",
+          "s": 8693.0,
+          "e": 8830.5
+        },
+        {
+          "w": "terhubung",
+          "s": 8830.5,
+          "e": 9193.0
+        },
+        {
+          "w": "langsung",
+          "s": 9193.0,
+          "e": 9593.0
+        },
+        {
+          "w": "dengan",
+          "s": 9593.0,
+          "e": 9818.0
+        },
+        {
+          "w": "katalog",
+          "s": 9818.0,
+          "e": 10180.5
+        },
+        {
+          "w": "stok",
+          "s": 10180.5,
+          "e": 10443.0
+        },
+        {
+          "w": "obat",
+          "s": 10443.0,
+          "e": 10705.5
+        },
+        {
+          "w": "apotek",
+          "s": 10705.5,
+          "e": 11205.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "685f291c09035cbbdfcd3c06b427d5901b4dc74d52079e221c8b18dc9cbd28a2"
+    },
+    "scene_04_fill_doctor_patient_info": {
+      "text": "Pertama, lengkapi data dokter perujuk dan data pasien. Ketikkan nama dokter beserta nomor SIP, lalu isi nama pasien anak, usia atau berat badan, dan nomor telepon keluarga untuk keperluan rekam farmasi.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_062024_11869a\\audio\\scene_04_fill_doctor_patient_info.wav",
+      "duration_ms": 13584.0,
+      "words": [
+        {
+          "w": "Pertama",
+          "s": 112.5,
+          "e": 762.5
+        },
+        {
+          "w": "lengkapi",
+          "s": 1075.0,
+          "e": 1487.5
+        },
+        {
+          "w": "data",
+          "s": 1487.5,
+          "e": 1700.0
+        },
+        {
+          "w": "dokter",
+          "s": 1700.0,
+          "e": 1975.0
+        },
+        {
+          "w": "perujuk",
+          "s": 1975.0,
+          "e": 2400.0
+        },
+        {
+          "w": "dan",
+          "s": 2400.0,
+          "e": 2587.5
+        },
+        {
+          "w": "data",
+          "s": 2587.5,
+          "e": 2800.0
+        },
+        {
+          "w": "pasien",
+          "s": 2800.0,
+          "e": 3387.5
+        },
+        {
+          "w": "Ketikkan",
+          "s": 4576.5,
+          "e": 4926.5
+        },
+        {
+          "w": "nama",
+          "s": 4926.5,
+          "e": 5089.0
+        },
+        {
+          "w": "dokter",
+          "s": 5089.0,
+          "e": 5401.5
+        },
+        {
+          "w": "beserta",
+          "s": 5401.5,
+          "e": 5776.5
+        },
+        {
+          "w": "nomor",
+          "s": 5776.5,
+          "e": 6014.0
+        },
+        {
+          "w": "SIP",
+          "s": 6014.0,
+          "e": 6651.5
+        },
+        {
+          "w": "lalu",
+          "s": 6926.5,
+          "e": 7139.0
+        },
+        {
+          "w": "isi",
+          "s": 7139.0,
+          "e": 7364.0
+        },
+        {
+          "w": "nama",
+          "s": 7364.0,
+          "e": 7576.5
+        },
+        {
+          "w": "pasien",
+          "s": 7576.5,
+          "e": 7876.5
+        },
+        {
+          "w": "anak",
+          "s": 7876.5,
+          "e": 8289.0
+        },
+        {
+          "w": "usia",
+          "s": 8526.5,
+          "e": 8864.0
+        },
+        {
+          "w": "atau",
+          "s": 8864.0,
+          "e": 9026.5
+        },
+        {
+          "w": "berat",
+          "s": 9026.5,
+          "e": 9251.5
+        },
+        {
+          "w": "badan",
+          "s": 9251.5,
+          "e": 9764.0
+        },
+        {
+          "w": "dan",
+          "s": 10051.5,
+          "e": 10239.0
+        },
+        {
+          "w": "nomor",
+          "s": 10239.0,
+          "e": 10451.5
+        },
+        {
+          "w": "telepon",
+          "s": 10451.5,
+          "e": 10764.0
+        },
+        {
+          "w": "keluarga",
+          "s": 10764.0,
+          "e": 11201.5
+        },
+        {
+          "w": "untuk",
+          "s": 11201.5,
+          "e": 11426.5
+        },
+        {
+          "w": "keperluan",
+          "s": 11426.5,
+          "e": 11814.0
+        },
+        {
+          "w": "rekam",
+          "s": 11814.0,
+          "e": 12076.5
+        },
+        {
+          "w": "farmasi",
+          "s": 12076.5,
+          "e": 12726.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "c06bb95abd4221c3a76cc01e8d6256e1ae09b05441d1b13d6106f74e9df4e11f"
+    },
+    "scene_05_compose_formula_and_ingredients": {
+      "text": "Selanjutnya, buat formula obat racikan. Ketik nama sediaan seperti Puyer Demam dan Flu Anak, tentukan aturan pakai signa tiga kali satu bungkus sesudah makan, serta dosis setengah tablet. Tambahkan bahan kedua seperti Vitamin C dari stok apotek.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_062024_11869a\\audio\\scene_05_compose_formula_and_ingredients.wav",
+      "duration_ms": 16800.0,
+      "words": [
+        {
+          "w": "Selanjutnya",
+          "s": 100.0,
+          "e": 975.0
+        },
+        {
+          "w": "buat",
+          "s": 1250.0,
+          "e": 1500.0
+        },
+        {
+          "w": "formula",
+          "s": 1500.0,
+          "e": 1850.0
+        },
+        {
+          "w": "obat",
+          "s": 1850.0,
+          "e": 2125.0
+        },
+        {
+          "w": "racikan",
+          "s": 2125.0,
+          "e": 2775.0
+        },
+        {
+          "w": "Ketik",
+          "s": 3956.5,
+          "e": 4181.5
+        },
+        {
+          "w": "nama",
+          "s": 4181.5,
+          "e": 4381.5
+        },
+        {
+          "w": "sediaan",
+          "s": 4381.5,
+          "e": 4844.0
+        },
+        {
+          "w": "seperti",
+          "s": 4844.0,
+          "e": 5156.5
+        },
+        {
+          "w": "Puyer",
+          "s": 5156.5,
+          "e": 5406.5
+        },
+        {
+          "w": "Demam",
+          "s": 5406.5,
+          "e": 5756.5
+        },
+        {
+          "w": "dan",
+          "s": 5756.5,
+          "e": 5919.0
+        },
+        {
+          "w": "Flu",
+          "s": 5919.0,
+          "e": 6069.0
+        },
+        {
+          "w": "Anak",
+          "s": 6069.0,
+          "e": 6519.0
+        },
+        {
+          "w": "tentukan",
+          "s": 6794.0,
+          "e": 7156.5
+        },
+        {
+          "w": "aturan",
+          "s": 7156.5,
+          "e": 7469.0
+        },
+        {
+          "w": "pakai",
+          "s": 7469.0,
+          "e": 7756.5
+        },
+        {
+          "w": "signa",
+          "s": 7756.5,
+          "e": 8094.0
+        },
+        {
+          "w": "tiga",
+          "s": 8094.0,
+          "e": 8356.5
+        },
+        {
+          "w": "kali",
+          "s": 8356.5,
+          "e": 8531.5
+        },
+        {
+          "w": "satu",
+          "s": 8531.5,
+          "e": 8769.0
+        },
+        {
+          "w": "bungkus",
+          "s": 8769.0,
+          "e": 9119.0
+        },
+        {
+          "w": "sesudah",
+          "s": 9119.0,
+          "e": 9431.5
+        },
+        {
+          "w": "makan",
+          "s": 9431.5,
+          "e": 9944.0
+        },
+        {
+          "w": "serta",
+          "s": 10181.5,
+          "e": 10481.5
+        },
+        {
+          "w": "dosis",
+          "s": 10481.5,
+          "e": 10844.0
+        },
+        {
+          "w": "setengah",
+          "s": 10844.0,
+          "e": 11144.0
+        },
+        {
+          "w": "tablet",
+          "s": 11144.0,
+          "e": 11681.5
+        },
+        {
+          "w": "Tambahkan",
+          "s": 12892.0,
+          "e": 13354.5
+        },
+        {
+          "w": "bahan",
+          "s": 13354.5,
+          "e": 13592.0
+        },
+        {
+          "w": "kedua",
+          "s": 13592.0,
+          "e": 13917.0
+        },
+        {
+          "w": "seperti",
+          "s": 13917.0,
+          "e": 14267.0
+        },
+        {
+          "w": "Vitamin",
+          "s": 14267.0,
+          "e": 14667.0
+        },
+        {
+          "w": "C",
+          "s": 14667.0,
+          "e": 14917.0
+        },
+        {
+          "w": "dari",
+          "s": 14917.0,
+          "e": 15142.0
+        },
+        {
+          "w": "stok",
+          "s": 15142.0,
+          "e": 15404.5
+        },
+        {
+          "w": "apotek",
+          "s": 15404.5,
+          "e": 15942.0
+        }
+      ],
+      "segments_count": 3,
+      "sha256": "9010faca923c6148aaa736360f9aee41e21056a05daed74cd4231eeabcae12ff"
+    },
+    "scene_06_submit_and_view_details": {
+      "text": "Setelah formula racikan tersusun dan total biaya bahan beserta jasa embalase terhitung otomatis, ketuk tombol Simpan dan Proses Resep untuk menerbitkan nomor resep resmi klinik.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_062024_11869a\\audio\\scene_06_submit_and_view_details.wav",
+      "duration_ms": 9624.0,
+      "words": [
+        {
+          "w": "Setelah",
+          "s": 112.5,
+          "e": 425.0
+        },
+        {
+          "w": "formula",
+          "s": 425.0,
+          "e": 737.5
+        },
+        {
+          "w": "racikan",
+          "s": 737.5,
+          "e": 1075.0
+        },
+        {
+          "w": "tersusun",
+          "s": 1075.0,
+          "e": 1537.5
+        },
+        {
+          "w": "dan",
+          "s": 1537.5,
+          "e": 1687.5
+        },
+        {
+          "w": "total",
+          "s": 1687.5,
+          "e": 1975.0
+        },
+        {
+          "w": "biaya",
+          "s": 1975.0,
+          "e": 2250.0
+        },
+        {
+          "w": "bahan",
+          "s": 2250.0,
+          "e": 2575.0
+        },
+        {
+          "w": "beserta",
+          "s": 2575.0,
+          "e": 2962.5
+        },
+        {
+          "w": "jasa",
+          "s": 2962.5,
+          "e": 3262.5
+        },
+        {
+          "w": "embalase",
+          "s": 3262.5,
+          "e": 3700.0
+        },
+        {
+          "w": "terhitung",
+          "s": 3700.0,
+          "e": 4075.0
+        },
+        {
+          "w": "otomatis",
+          "s": 4075.0,
+          "e": 4775.0
+        },
+        {
+          "w": "ketuk",
+          "s": 5037.5,
+          "e": 5262.5
+        },
+        {
+          "w": "tombol",
+          "s": 5262.5,
+          "e": 5512.5
+        },
+        {
+          "w": "Simpan",
+          "s": 5512.5,
+          "e": 5900.0
+        },
+        {
+          "w": "dan",
+          "s": 5900.0,
+          "e": 6037.5
+        },
+        {
+          "w": "Proses",
+          "s": 6037.5,
+          "e": 6375.0
+        },
+        {
+          "w": "Resep",
+          "s": 6375.0,
+          "e": 6712.5
+        },
+        {
+          "w": "untuk",
+          "s": 6712.5,
+          "e": 6962.5
+        },
+        {
+          "w": "menerbitkan",
+          "s": 6962.5,
+          "e": 7475.0
+        },
+        {
+          "w": "nomor",
+          "s": 7475.0,
+          "e": 7700.0
+        },
+        {
+          "w": "resep",
+          "s": 7700.0,
+          "e": 7987.5
+        },
+        {
+          "w": "resmi",
+          "s": 7987.5,
+          "e": 8275.0
+        },
+        {
+          "w": "klinik",
+          "s": 8275.0,
+          "e": 8787.5
+        }
+      ],
+      "segments_count": 1,
+      "sha256": "c5f2b1073f7815a3adf2819895b8022988108dbe9183c94e6402ed0d76853a17"
+    },
+    "scene_07_mark_processed_and_print_etiket": {
+      "text": "Setelah puyer selesai diracik di instalasi farmasi, ketuk Tandai Selesai Diracik agar statusnya beralih ke siap ditebus di kasir. Terakhir, ketuk Cetak Etiket Obat untuk menampilkan label etiket signa resmi apotek lengkap dengan batas waktu Beyond Use Date tiga puluh hari.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_062024_11869a\\audio\\scene_07_mark_processed_and_print_etiket.wav",
+      "duration_ms": 15764.0,
+      "words": [
+        {
+          "w": "Setelah",
+          "s": 112.5,
+          "e": 462.5
+        },
+        {
+          "w": "puyer",
+          "s": 462.5,
+          "e": 750.0
+        },
+        {
+          "w": "selesai",
+          "s": 750.0,
+          "e": 1125.0
+        },
+        {
+          "w": "diracik",
+          "s": 1125.0,
+          "e": 1487.5
+        },
+        {
+          "w": "di",
+          "s": 1487.5,
+          "e": 1562.5
+        },
+        {
+          "w": "instalasi",
+          "s": 1562.5,
+          "e": 2025.0
+        },
+        {
+          "w": "farmasi",
+          "s": 2025.0,
+          "e": 2712.5
+        },
+        {
+          "w": "ketuk",
+          "s": 3025.0,
+          "e": 3262.5
+        },
+        {
+          "w": "Tandai",
+          "s": 3262.5,
+          "e": 3575.0
+        },
+        {
+          "w": "Selesai",
+          "s": 3575.0,
+          "e": 3937.5
+        },
+        {
+          "w": "Diracik",
+          "s": 3937.5,
+          "e": 4350.0
+        },
+        {
+          "w": "agar",
+          "s": 4350.0,
+          "e": 4562.5
+        },
+        {
+          "w": "statusnya",
+          "s": 4562.5,
+          "e": 5100.0
+        },
+        {
+          "w": "beralih",
+          "s": 5100.0,
+          "e": 5437.5
+        },
+        {
+          "w": "ke",
+          "s": 5437.5,
+          "e": 5500.0
+        },
+        {
+          "w": "siap",
+          "s": 5500.0,
+          "e": 5737.5
+        },
+        {
+          "w": "ditebus",
+          "s": 5737.5,
+          "e": 6112.5
+        },
+        {
+          "w": "di",
+          "s": 6112.5,
+          "e": 6187.5
+        },
+        {
+          "w": "kasir",
+          "s": 6187.5,
+          "e": 6712.5
+        },
+        {
+          "w": "Terakhir",
+          "s": 7932.5,
+          "e": 8507.5
+        },
+        {
+          "w": "ketuk",
+          "s": 8820.0,
+          "e": 9045.0
+        },
+        {
+          "w": "Cetak",
+          "s": 9045.0,
+          "e": 9295.0
+        },
+        {
+          "w": "Etiket",
+          "s": 9295.0,
+          "e": 9620.0
+        },
+        {
+          "w": "Obat",
+          "s": 9620.0,
+          "e": 9945.0
+        },
+        {
+          "w": "untuk",
+          "s": 9945.0,
+          "e": 10145.0
+        },
+        {
+          "w": "menampilkan",
+          "s": 10145.0,
+          "e": 10632.5
+        },
+        {
+          "w": "label",
+          "s": 10632.5,
+          "e": 10882.5
+        },
+        {
+          "w": "etiket",
+          "s": 10882.5,
+          "e": 11232.5
+        },
+        {
+          "w": "signa",
+          "s": 11232.5,
+          "e": 11545.0
+        },
+        {
+          "w": "resmi",
+          "s": 11545.0,
+          "e": 11832.5
+        },
+        {
+          "w": "apotek",
+          "s": 11832.5,
+          "e": 12170.0
+        },
+        {
+          "w": "lengkap",
+          "s": 12170.0,
+          "e": 12507.5
+        },
+        {
+          "w": "dengan",
+          "s": 12507.5,
+          "e": 12707.5
+        },
+        {
+          "w": "batas",
+          "s": 12707.5,
+          "e": 13020.0
+        },
+        {
+          "w": "waktu",
+          "s": 13020.0,
+          "e": 13307.5
+        },
+        {
+          "w": "Beyond",
+          "s": 13307.5,
+          "e": 13545.0
+        },
+        {
+          "w": "Use",
+          "s": 13545.0,
+          "e": 13807.5
+        },
+        {
+          "w": "Date",
+          "s": 13807.5,
+          "e": 14020.0
+        },
+        {
+          "w": "tiga",
+          "s": 14020.0,
+          "e": 14282.5
+        },
+        {
+          "w": "puluh",
+          "s": 14282.5,
+          "e": 14482.5
+        },
+        {
+          "w": "hari",
+          "s": 14482.5,
+          "e": 14907.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "6740f440d11a5dcd9c65193e2dd10cae685534b349e42b22f0f7f58f7ba1c2f8"
+    }
+  }
+}

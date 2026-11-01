@@ -1,0 +1,1287 @@
+{
+  "fps": 60,
+  "frame_ms": 16.666666666666668,
+  "dsf": 1.5,
+  "viewport": [
+    800,
+    1280
+  ],
+  "output": [
+    1200,
+    1920
+  ],
+  "mode": "tablet",
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "start_ms": 0,
+      "narration_start_ms": 200,
+      "narration_end_ms": 12672,
+      "action_start_ms": 12983.333,
+      "action_end_ms": 17700,
+      "end_ms": 18600
+    },
+    {
+      "scene_id": "scene_02_nav_medicines",
+      "start_ms": 18600,
+      "narration_start_ms": 18800,
+      "narration_end_ms": 30388,
+      "action_start_ms": 30700,
+      "action_end_ms": 33966.667,
+      "end_ms": 34966.667
+    },
+    {
+      "scene_id": "scene_03_open_barcode_modal_and_size",
+      "start_ms": 34966.667,
+      "narration_start_ms": 35166.667,
+      "narration_end_ms": 52730.667,
+      "action_start_ms": 53033.333,
+      "action_end_ms": 62150,
+      "end_ms": 63150
+    },
+    {
+      "scene_id": "scene_04_configure_format_quantity_elements",
+      "start_ms": 63150,
+      "narration_start_ms": 63350,
+      "narration_end_ms": 81106,
+      "action_start_ms": 81416.667,
+      "action_end_ms": 99033.333,
+      "end_ms": 99933.333
+    },
+    {
+      "scene_id": "scene_05_generate_custom_barcode_sku",
+      "start_ms": 99933.333,
+      "narration_start_ms": 100133.333,
+      "narration_end_ms": 116833.333,
+      "action_start_ms": 117133.333,
+      "action_end_ms": 132266.667,
+      "end_ms": 133266.667
+    },
+    {
+      "scene_id": "scene_06_closing",
+      "start_ms": 133266.667,
+      "narration_start_ms": 133466.667,
+      "narration_end_ms": 147546.667,
+      "action_start_ms": 147850,
+      "action_end_ms": 149850,
+      "end_ms": 152050
+    }
+  ],
+  "events": [
+    {
+      "type": "scene_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 12472,
+      "at_ms": 200
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 12683.333,
+      "frame": 761,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 12983.333,
+      "frame": 779,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 12983.333,
+      "frame": 779,
+      "from": [
+        650.98828125,
+        965.625
+      ],
+      "to": [
+        599.98828125,
+        821.625
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 13866.667,
+      "frame": 832,
+      "at": [
+        599.98828125,
+        821.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 13950,
+      "frame": 837,
+      "at": [
+        599.98828125,
+        821.625
+      ],
+      "label": "button:has-text('Petugas Stok')",
+      "bbox": [
+        483.984375,
+        781.125,
+        232.0078125,
+        81
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 14433.333,
+      "frame": 866,
+      "from": [
+        599.98828125,
+        821.625
+      ],
+      "to": [
+        600,
+        1232.625
+      ],
+      "dist_px": 411,
+      "move_ms": 899.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 15516.667,
+      "frame": 931,
+      "at": [
+        600,
+        1232.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 15600,
+      "frame": 936,
+      "at": [
+        600,
+        1232.625
+      ],
+      "label": "button[type='submit']",
+      "bbox": [
+        217.5,
+        1199.625,
+        765,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 15733.333,
+      "frame": 944,
+      "selector": "text=Dewi Lestari (Operator)",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 17700,
+      "frame": 1062,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 18600,
+      "frame": 1116,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 18600,
+      "frame": 1116,
+      "scene_id": "scene_02_nav_medicines"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 18600,
+      "frame": 1116,
+      "scene_id": "scene_02_nav_medicines",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_02_nav_medicines.wav",
+      "duration_ms": 11588,
+      "at_ms": 18800
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 30400,
+      "frame": 1824,
+      "scene_id": "scene_02_nav_medicines"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 30700,
+      "frame": 1842,
+      "scene_id": "scene_02_nav_medicines"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 30700,
+      "frame": 1842,
+      "from": [
+        220.125,
+        774
+      ],
+      "to": [
+        169.125,
+        630
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 31583.333,
+      "frame": 1895,
+      "at": [
+        169.125,
+        630
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 31666.667,
+      "frame": 1900,
+      "at": [
+        169.125,
+        630
+      ],
+      "label": "main a:has-text('Katalog Obat & Stok')",
+      "bbox": [
+        36,
+        535.125,
+        266.25,
+        189.75
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 31800,
+      "frame": 1908,
+      "selector": "input[placeholder*='Cari nama obat']",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 33966.667,
+      "frame": 2038,
+      "scene_id": "scene_02_nav_medicines"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 34966.667,
+      "frame": 2098,
+      "scene_id": "scene_02_nav_medicines"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 34966.667,
+      "frame": 2098,
+      "scene_id": "scene_03_open_barcode_modal_and_size"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 34966.667,
+      "frame": 2098,
+      "scene_id": "scene_03_open_barcode_modal_and_size",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_03_open_barcode_modal_and_size.wav",
+      "duration_ms": 17564,
+      "at_ms": 35166.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 52733.333,
+      "frame": 3164,
+      "scene_id": "scene_03_open_barcode_modal_and_size"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 53033.333,
+      "frame": 3182,
+      "scene_id": "scene_03_open_barcode_modal_and_size"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 53033.333,
+      "frame": 3182,
+      "from": [
+        1068.890625,
+        901.5
+      ],
+      "to": [
+        1017.890625,
+        757.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 53916.667,
+      "frame": 3235,
+      "at": [
+        1017.890625,
+        757.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 54000,
+      "frame": 3240,
+      "at": [
+        1017.890625,
+        757.5
+      ],
+      "label": "tr:has-text('Paracetamol 500mg') button[title='Cetak Stiker Barcode Obat']",
+      "bbox": [
+        995.390625,
+        735,
+        45,
+        45
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 54133.333,
+      "frame": 3248,
+      "selector": "text=Cetak Label Stiker Barcode",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 55383.333,
+      "frame": 3323,
+      "from": [
+        1017.890625,
+        757.5
+      ],
+      "to": [
+        1000.5,
+        592.96875
+      ],
+      "dist_px": 165.4,
+      "move_ms": 709.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 56283.333,
+      "frame": 3377,
+      "at": [
+        1000.5,
+        592.96875
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 56366.667,
+      "frame": 3382,
+      "at": [
+        1000.5,
+        592.96875
+      ],
+      "label": "button[title='Salin Kode Barcode']",
+      "bbox": [
+        979.5,
+        571.96875,
+        42,
+        42
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 57100,
+      "frame": 3426,
+      "from": [
+        1000.5,
+        592.96875
+      ],
+      "to": [
+        969.328125,
+        1238.53125
+      ],
+      "dist_px": 646.3,
+      "move_ms": 1000.3,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 58300,
+      "frame": 3498,
+      "at": [
+        969.328125,
+        1238.53125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 58383.333,
+      "frame": 3503,
+      "at": [
+        969.328125,
+        1238.53125
+      ],
+      "label": "button:has-text('40 x 30 mm (Kecil)')",
+      "bbox": [
+        897.65625,
+        1207.03125,
+        143.34375,
+        63
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 59416.667,
+      "frame": 3565,
+      "from": [
+        969.328125,
+        1238.53125
+      ],
+      "to": [
+        808.2890625,
+        1238.53125
+      ],
+      "dist_px": 161,
+      "move_ms": 704.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 60316.667,
+      "frame": 3619,
+      "at": [
+        808.2890625,
+        1238.53125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 60400,
+      "frame": 3624,
+      "at": [
+        808.2890625,
+        1238.53125
+      ],
+      "label": "button:has-text('50 x 30 mm (Standar)')",
+      "bbox": [
+        727.921875,
+        1207.03125,
+        160.734375,
+        63
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 62150,
+      "frame": 3729,
+      "scene_id": "scene_03_open_barcode_modal_and_size"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 63150,
+      "frame": 3789,
+      "scene_id": "scene_03_open_barcode_modal_and_size"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 63150,
+      "frame": 3789,
+      "scene_id": "scene_04_configure_format_quantity_elements"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 63150,
+      "frame": 3789,
+      "scene_id": "scene_04_configure_format_quantity_elements",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_04_configure_format_quantity_elements.wav",
+      "duration_ms": 17756,
+      "at_ms": 63350
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 81116.667,
+      "frame": 4867,
+      "scene_id": "scene_04_configure_format_quantity_elements"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 81416.667,
+      "frame": 4885,
+      "scene_id": "scene_04_configure_format_quantity_elements"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 81416.667,
+      "frame": 4885,
+      "from": [
+        994.125,
+        1277.53125
+      ],
+      "to": [
+        943.125,
+        1133.53125
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 82300,
+      "frame": 4938,
+      "at": [
+        943.125,
+        1133.53125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 82383.333,
+      "frame": 4943,
+      "at": [
+        943.125,
+        1133.53125
+      ],
+      "label": "button:has-text('Kertas A4 (Grid)')",
+      "bbox": [
+        845.25,
+        1084.03125,
+        195.75,
+        99
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 83216.667,
+      "frame": 4993,
+      "from": [
+        943.125,
+        1133.53125
+      ],
+      "to": [
+        735.375,
+        1133.53125
+      ],
+      "dist_px": 207.8,
+      "move_ms": 755.3,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 84166.667,
+      "frame": 5050,
+      "at": [
+        735.375,
+        1133.53125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 84250,
+      "frame": 5055,
+      "at": [
+        735.375,
+        1133.53125
+      ],
+      "label": "button:has-text('Stiker Roll (Thermal)')",
+      "bbox": [
+        637.5,
+        1084.03125,
+        195.75,
+        99
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 84983.333,
+      "frame": 5099,
+      "from": [
+        735.375,
+        1133.53125
+      ],
+      "to": [
+        379.13671875,
+        1196.53125
+      ],
+      "dist_px": 361.8,
+      "move_ms": 871.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 86050,
+      "frame": 5163,
+      "at": [
+        379.13671875,
+        1196.53125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 86133.333,
+      "frame": 5168,
+      "at": [
+        379.13671875,
+        1196.53125
+      ],
+      "label": "button:has-text('10 pcs')",
+      "bbox": [
+        334.546875,
+        1177.03125,
+        89.1796875,
+        39
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 86866.667,
+      "frame": 5212,
+      "from": [
+        379.13671875,
+        1196.53125
+      ],
+      "to": [
+        247.91015625,
+        1244.53125
+      ],
+      "dist_px": 139.7,
+      "move_ms": 677.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 87733.333,
+      "frame": 5264,
+      "at": [
+        247.91015625,
+        1244.53125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 87816.667,
+      "frame": 5269,
+      "at": [
+        247.91015625,
+        1244.53125
+      ],
+      "label": "button:has-text('Sesuai Stok')",
+      "bbox": [
+        159,
+        1225.03125,
+        177.8203125,
+        39
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 88650,
+      "frame": 5319,
+      "from": [
+        247.91015625,
+        1244.53125
+      ],
+      "to": [
+        479.109375,
+        1196.53125
+      ],
+      "dist_px": 236.1,
+      "move_ms": 781.5,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 89616.667,
+      "frame": 5377,
+      "at": [
+        479.109375,
+        1196.53125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 89700,
+      "frame": 5382,
+      "at": [
+        479.109375,
+        1196.53125
+      ],
+      "label": "button:has-text('20 pcs')",
+      "bbox": [
+        432.7265625,
+        1177.03125,
+        92.765625,
+        39
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 90433.333,
+      "frame": 5426,
+      "from": [
+        479.109375,
+        1196.53125
+      ],
+      "to": [
+        613.59375,
+        1366.03125
+      ],
+      "dist_px": 216.4,
+      "move_ms": 763.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 91383.333,
+      "frame": 5483,
+      "at": [
+        613.59375,
+        1366.03125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 91466.667,
+      "frame": 5488,
+      "at": [
+        613.59375,
+        1366.03125
+      ],
+      "label": "label:has-text('Harga Jual')",
+      "bbox": [
+        549.0234375,
+        1354.03125,
+        129.140625,
+        24
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 92300,
+      "frame": 5538,
+      "from": [
+        613.59375,
+        1366.03125
+      ],
+      "to": [
+        613.59375,
+        1366.03125
+      ],
+      "dist_px": 0
+    },
+    {
+      "type": "tap",
+      "vt_ms": 92383.333,
+      "frame": 5543,
+      "at": [
+        613.59375,
+        1366.03125
+      ],
+      "label": "label:has-text('Harga Jual')",
+      "bbox": [
+        549.0234375,
+        1354.03125,
+        129.140625,
+        24
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 93116.667,
+      "frame": 5587,
+      "from": [
+        613.59375,
+        1366.03125
+      ],
+      "to": [
+        817.27734375,
+        1366.03125
+      ],
+      "dist_px": 203.7,
+      "move_ms": 751.3,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 94066.667,
+      "frame": 5644,
+      "at": [
+        817.27734375,
+        1366.03125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 94150,
+      "frame": 5649,
+      "at": [
+        817.27734375,
+        1366.03125
+      ],
+      "label": "label:has-text('Kadaluarsa / Lokasi')",
+      "bbox": [
+        714.1640625,
+        1354.03125,
+        206.2265625,
+        24
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 94983.333,
+      "frame": 5699,
+      "from": [
+        817.27734375,
+        1366.03125
+      ],
+      "to": [
+        817.27734375,
+        1366.03125
+      ],
+      "dist_px": 0
+    },
+    {
+      "type": "tap",
+      "vt_ms": 95066.667,
+      "frame": 5704,
+      "at": [
+        817.27734375,
+        1366.03125
+      ],
+      "label": "label:has-text('Kadaluarsa / Lokasi')",
+      "bbox": [
+        714.1640625,
+        1354.03125,
+        206.2265625,
+        24
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 96100,
+      "frame": 5766,
+      "from": [
+        817.27734375,
+        1366.03125
+      ],
+      "to": [
+        178.5234375,
+        1490.53125
+      ],
+      "dist_px": 650.8,
+      "move_ms": 1001.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 97300,
+      "frame": 5838,
+      "at": [
+        178.5234375,
+        1490.53125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 97383.333,
+      "frame": 5843,
+      "at": [
+        178.5234375,
+        1490.53125
+      ],
+      "label": "button:has-text('Tutup')",
+      "bbox": [
+        121.5,
+        1462.03125,
+        114.046875,
+        57
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 99033.333,
+      "frame": 5942,
+      "scene_id": "scene_04_configure_format_quantity_elements"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 99933.333,
+      "frame": 5996,
+      "scene_id": "scene_04_configure_format_quantity_elements"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 99933.333,
+      "frame": 5996,
+      "scene_id": "scene_05_generate_custom_barcode_sku"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 99933.333,
+      "frame": 5996,
+      "scene_id": "scene_05_generate_custom_barcode_sku",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_05_generate_custom_barcode_sku.wav",
+      "duration_ms": 16700,
+      "at_ms": 100133.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 116833.333,
+      "frame": 7010,
+      "scene_id": "scene_05_generate_custom_barcode_sku"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 117133.333,
+      "frame": 7028,
+      "scene_id": "scene_05_generate_custom_barcode_sku"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 117133.333,
+      "frame": 7028,
+      "from": [
+        1164,
+        1053
+      ],
+      "to": [
+        1125.890625,
+        909
+      ],
+      "dist_px": 149,
+      "move_ms": 689.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 118016.667,
+      "frame": 7081,
+      "at": [
+        1125.890625,
+        909
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 118100,
+      "frame": 7086,
+      "at": [
+        1125.890625,
+        909
+      ],
+      "label": "tr:has-text('Ibuprofen 400mg') button[title='Ubah']",
+      "bbox": [
+        1103.390625,
+        886.5,
+        45,
+        45
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 118233.333,
+      "frame": 7094,
+      "selector": "text=Ubah Data Obat",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 119283.333,
+      "frame": 7157,
+      "from": [
+        1125.890625,
+        909
+      ],
+      "to": [
+        856.3125,
+        579
+      ],
+      "dist_px": 426.1,
+      "move_ms": 907.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 120383.333,
+      "frame": 7223,
+      "at": [
+        856.3125,
+        579
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 120466.667,
+      "frame": 7228,
+      "at": [
+        856.3125,
+        579
+      ],
+      "label": "button:has-text('Buat Barcode')",
+      "bbox": [
+        758.625,
+        553.5,
+        195.375,
+        51
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 121400,
+      "frame": 7284,
+      "from": [
+        856.3125,
+        579
+      ],
+      "to": [
+        850.2890625,
+        1479
+      ],
+      "dist_px": 900,
+      "move_ms": 1075.6,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 122666.667,
+      "frame": 7360,
+      "at": [
+        850.2890625,
+        1479
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 122750,
+      "frame": 7365,
+      "at": [
+        850.2890625,
+        1479
+      ],
+      "label": "button:has-text('Simpan Data Obat')",
+      "bbox": [
+        740.578125,
+        1452,
+        219.421875,
+        54
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 122883.333,
+      "frame": 7373,
+      "selector": "text=Data obat berhasil diperbarui.",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 566.7
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 124150,
+      "frame": 7449,
+      "from": [
+        850.2890625,
+        1479
+      ],
+      "to": [
+        1017.890625,
+        1029
+      ],
+      "dist_px": 480.2,
+      "move_ms": 933.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 125283.333,
+      "frame": 7517,
+      "at": [
+        1017.890625,
+        1029
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 125366.667,
+      "frame": 7522,
+      "at": [
+        1017.890625,
+        1029
+      ],
+      "label": "tr:has-text('Ibuprofen 400mg') button[title='Cetak Stiker Barcode Obat']",
+      "bbox": [
+        995.390625,
+        1006.5,
+        45,
+        45
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 125500,
+      "frame": 7530,
+      "selector": "text=Cetak Label Stiker Barcode",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 126650,
+      "frame": 7599,
+      "from": [
+        1017.890625,
+        1029
+      ],
+      "to": [
+        379.13671875,
+        1196.53125
+      ],
+      "dist_px": 660.4,
+      "move_ms": 1005.2,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 127850,
+      "frame": 7671,
+      "at": [
+        379.13671875,
+        1196.53125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 127933.333,
+      "frame": 7676,
+      "at": [
+        379.13671875,
+        1196.53125
+      ],
+      "label": "button:has-text('10 pcs')",
+      "bbox": [
+        334.546875,
+        1177.03125,
+        89.1796875,
+        39
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 129466.667,
+      "frame": 7768,
+      "from": [
+        379.13671875,
+        1196.53125
+      ],
+      "to": [
+        178.5234375,
+        1490.53125
+      ],
+      "dist_px": 355.9,
+      "move_ms": 868.3,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 130533.333,
+      "frame": 7832,
+      "at": [
+        178.5234375,
+        1490.53125
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 130616.667,
+      "frame": 7837,
+      "at": [
+        178.5234375,
+        1490.53125
+      ],
+      "label": "button:has-text('Tutup')",
+      "bbox": [
+        121.5,
+        1462.03125,
+        114.046875,
+        57
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 132266.667,
+      "frame": 7936,
+      "scene_id": "scene_05_generate_custom_barcode_sku"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 133266.667,
+      "frame": 7996,
+      "scene_id": "scene_05_generate_custom_barcode_sku"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 133266.667,
+      "frame": 7996,
+      "scene_id": "scene_06_closing"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 133266.667,
+      "frame": 7996,
+      "scene_id": "scene_06_closing",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_051308_01147e\\audio\\scene_06_closing.wav",
+      "duration_ms": 14080,
+      "at_ms": 133466.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 147550,
+      "frame": 8853,
+      "scene_id": "scene_06_closing"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 147850,
+      "frame": 8871,
+      "scene_id": "scene_06_closing"
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 149850,
+      "frame": 8991,
+      "scene_id": "scene_06_closing"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 152050,
+      "frame": 9123,
+      "scene_id": "scene_06_closing"
+    }
+  ]
+}

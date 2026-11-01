@@ -1,0 +1,353 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Menambahkan Akun Kasir dan Operator — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "narration": "Halo Rekan-Rekan Administrator Apotek, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita bersama-sama akan mempelajari cara menambahkan akun staf Kasir dan Operator secara mudah dan aman melalui perangkat tablet.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Administrator Apotek, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita bersama-sama akan mempelajari cara menambahkan akun staf Kasir dan Operator secara mudah dan aman melalui perangkat tablet.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Admin Apotek')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Budi Santoso (Admin)"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_nav_users",
+      "narration": "Setelah masuk sebagai Admin, kita berada di Beranda Utama dengan tata letak optimal untuk layar sentuh tablet. Silakan ketuk kartu Kelola Akun Staf untuk membuka halaman manajemen seluruh pengguna apotek.",
+      "narration_segments": [
+        {
+          "text": "Setelah masuk sebagai Admin, kita berada di Beranda Utama dengan tata letak optimal untuk layar sentuh tablet.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Silakan ketuk kartu Kelola Akun Staf untuk membuka halaman manajemen seluruh pengguna apotek.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "main a[href*='users']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "input[placeholder*='Cari nama atau email staf']"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_03_create_kasir",
+      "narration": "Pertama, kita akan menambahkan akun Kasir baru untuk melayani transaksi obat dan pencetakan struk. Ketuk tombol Tambah Pengguna Baru, lalu lengkapi nama staf, alamat email, kata sandi, dan nomor WhatsApp operasional.",
+      "narration_segments": [
+        {
+          "text": "Pertama, kita akan menambahkan akun Kasir baru untuk melayani transaksi obat dan pencetakan struk.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Ketuk tombol Tambah Pengguna Baru, lalu lengkapi nama staf, alamat email, kata sandi, dan nomor WhatsApp operasional.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": ".lg\\:hidden button:has-text('Tambah Pengguna Baru')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Tambah Staf Baru"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder='Contoh: Rian Pratama']",
+          "text": "Siti Rahmawati"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder='email@apotek.test']",
+          "text": "kasir2@apotek.test"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "input[type='password']",
+          "text": "password123"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder='08123456789']",
+          "text": "081298765432"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Simpan Data')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Pengguna berhasil ditambahkan."
+        },
+        {
+          "do": "wait_for",
+          "selector": "table >> text=Siti Rahmawati"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_04_create_operator",
+      "narration": "Kedua, kita tambahkan akun Operator yang bertugas mengelola stok obat, batch kedaluwarsa, dan laporan apotek. Buka kembali formulir tambah staf, pilih peran Operator, dan masukkan data lengkap staf penanggung jawab stok.",
+      "narration_segments": [
+        {
+          "text": "Kedua, kita tambahkan akun Operator yang bertugas mengelola stok obat, batch kedaluwarsa, dan laporan apotek.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Buka kembali formulir tambah staf, pilih peran Operator, dan masukkan data lengkap staf penanggung jawab stok.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "hold",
+          "ms": 500
+        },
+        {
+          "do": "tap",
+          "target": ".lg\\:hidden button:has-text('Tambah Pengguna Baru')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Tambah Staf Baru"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder='Contoh: Rian Pratama']",
+          "text": "Ahmad Fauzi"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder='email@apotek.test']",
+          "text": "operator2@apotek.test"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "select",
+          "target": "div[role='dialog'] select",
+          "value": "operator",
+          "picker_title": "Pilih Peran Akun"
+        },
+        {
+          "do": "hold",
+          "ms": 300
+        },
+        {
+          "do": "type",
+          "target": "input[type='password']",
+          "text": "password123"
+        },
+        {
+          "do": "hold",
+          "ms": 250
+        },
+        {
+          "do": "type",
+          "target": "input[placeholder='08123456789']",
+          "text": "081387654321"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Simpan Data')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Pengguna berhasil ditambahkan."
+        },
+        {
+          "do": "wait_for",
+          "selector": "table >> text=Ahmad Fauzi"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_05_filter_and_review",
+      "narration": "Hebat, akun Kasir dan Operator kini telah berhasil terdaftar secara resmi pada tabel staf apotek kita. Kita dapat memanfaatkan menu filter peran di bagian atas tabel untuk memilah daftar staf serta tombol aksi untuk peremajaan data.",
+      "narration_segments": [
+        {
+          "text": "Hebat, akun Kasir dan Operator kini telah berhasil terdaftar secara resmi pada tabel staf apotek kita.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Kita dapat memanfaatkan menu filter peran di bagian atas tabel untuk memilah daftar staf serta tombol aksi untuk peremajaan data.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "select",
+          "target": "form select:has(option[value=''])",
+          "value": "kasir",
+          "picker_title": "Filter Peran Staf"
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        },
+        {
+          "do": "select",
+          "target": "form select:has(option[value=''])",
+          "value": "operator",
+          "picker_title": "Filter Peran Staf"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_06_closing",
+      "narration": "Kini seluruh akun staf telah siap digunakan untuk login dan menjalankan operasional apotek sehari-hari. Pastikan untuk selalu menjaga kerahasiaan kata sandi demi keamanan data apotek kita. Terima kasih dan salam sehat selalu.",
+      "narration_segments": [
+        {
+          "text": "Kini seluruh akun staf telah siap digunakan untuk login dan menjalankan operasional apotek sehari-hari.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Pastikan untuk selalu menjaga kerahasiaan kata sandi demi keamanan data apotek kita. Terima kasih dan salam sehat selalu.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "hold",
+          "ms": 2000
+        }
+      ],
+      "result_hold_ms": 2200
+    }
+  ]
+}
+

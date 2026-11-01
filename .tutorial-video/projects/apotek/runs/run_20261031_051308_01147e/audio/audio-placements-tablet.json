@@ -1,0 +1,217 @@
+{
+  "sample_rate": 48000,
+  "source": "recording\\events-tablet.json",
+  "background_music": {
+    "enabled": true,
+    "genre": "upbeat_jazz",
+    "expected_sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa",
+    "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "base_volume": 0.16,
+    "ducking_volume": 0.045,
+    "ducking_attack_ms": 200,
+    "ducking_release_ms": 500,
+    "fade_in_ms": 1200,
+    "fade_out_ms": 2500,
+    "loop": true,
+    "tempo_bpm": 80,
+    "instruments": "rhodes_piano, electric_soul_bass, soul_pocket_drums, brushed_hihat, rhodes_bell_chimes",
+    "license": "Royalty-Free Deterministic Procedural Composition (Skill app-tutorial-video)",
+    "file_rel": "resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "sha256_verified": true,
+    "sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa"
+  },
+  "bgm_acoustics": {
+    "bgm_present": true,
+    "ducked_bgm_rms_dbfs": -45.77,
+    "pause_bgm_rms_dbfs": -35.21,
+    "speech_master_rms_dbfs": -18.2,
+    "measured_voice_advantage_db": 27.57,
+    "measured_ducking_attenuation_db": 10.55,
+    "audible": false
+  },
+  "placements": [
+    {
+      "kind": "narration",
+      "at_ms": 200,
+      "dur_ms": 12472.0,
+      "ref": "scene_01_intro_login"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 13950,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Petugas Stok')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 15600,
+      "dur_ms": 45.0,
+      "ref": "button[type='submit']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 18800,
+      "dur_ms": 11588.0,
+      "ref": "scene_02_nav_medicines"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 31666.667,
+      "dur_ms": 45.0,
+      "ref": "main a:has-text('Katalog Obat & Stok')"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 35166.667,
+      "dur_ms": 17564.0,
+      "ref": "scene_03_open_barcode_modal_and_size"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 54000,
+      "dur_ms": 45.0,
+      "ref": "tr:has-text('Paracetamol 500mg') button[title='Cetak Stiker Barcode Obat']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 56366.667,
+      "dur_ms": 45.0,
+      "ref": "button[title='Salin Kode Barcode']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 58383.333,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('40 x 30 mm (Kecil)')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 60400,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('50 x 30 mm (Standar)')"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 63350,
+      "dur_ms": 17756.0,
+      "ref": "scene_04_configure_format_quantity_elements"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 82383.333,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Kertas A4 (Grid)')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 84250,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Stiker Roll (Thermal)')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 86133.333,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('10 pcs')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 87816.667,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Sesuai Stok')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 89700,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('20 pcs')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 91466.667,
+      "dur_ms": 45.0,
+      "ref": "label:has-text('Harga Jual')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 92383.333,
+      "dur_ms": 45.0,
+      "ref": "label:has-text('Harga Jual')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 94150,
+      "dur_ms": 45.0,
+      "ref": "label:has-text('Kadaluarsa / Lokasi')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 95066.667,
+      "dur_ms": 45.0,
+      "ref": "label:has-text('Kadaluarsa / Lokasi')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 97383.333,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Tutup')"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 100133.333,
+      "dur_ms": 16700.0,
+      "ref": "scene_05_generate_custom_barcode_sku"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 118100,
+      "dur_ms": 45.0,
+      "ref": "tr:has-text('Ibuprofen 400mg') button[title='Ubah']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 120466.667,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Buat Barcode')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 122750,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Simpan Data Obat')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 125366.667,
+      "dur_ms": 45.0,
+      "ref": "tr:has-text('Ibuprofen 400mg') button[title='Cetak Stiker Barcode Obat']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 127933.333,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('10 pcs')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 130616.667,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Tutup')"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 133466.667,
+      "dur_ms": 14080.0,
+      "ref": "scene_06_closing"
+    },
+    {
+      "kind": "background_music",
+      "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+      "base_volume": 0.16,
+      "ducking_volume": 0.045,
+      "at_ms": 0.0,
+      "dur_ms": 152050.0,
+      "ref": "bgm"
+    }
+  ]
+}

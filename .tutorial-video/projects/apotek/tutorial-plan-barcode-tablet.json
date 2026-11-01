@@ -1,0 +1,367 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Pengaturan Label Barcode Obat oleh Operator — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "narration": "Halo Rekan-Rekan Operator dan Staf Farmasi, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari cara mengatur dan mencetak label stiker barcode obat melalui tampilan layar tablet.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Operator dan Staf Farmasi, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita akan mempelajari cara mengatur dan mencetak label stiker barcode obat melalui tampilan layar tablet.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Petugas Stok')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Dewi Lestari (Operator)"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_nav_medicines",
+      "narration": "Setelah masuk ke Beranda Operator, ketuk kartu menu Katalog Obat dan Stok. Pada daftar obat ini, setiap baris produk dilengkapi tombol khusus bergambar barcode di kolom aksi sebelah kanan.",
+      "narration_segments": [
+        {
+          "text": "Setelah masuk ke Beranda Operator, ketuk kartu menu Katalog Obat dan Stok.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Pada daftar obat ini, setiap baris produk dilengkapi tombol khusus bergambar barcode di kolom aksi sebelah kanan.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "main a:has-text('Katalog Obat & Stok')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "input[placeholder*='Cari nama obat']"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_03_open_barcode_modal_and_size",
+      "narration": "Untuk mengatur label stiker pada Paracetamol lima ratus miligram, ketuk ikon Cetak Stiker Barcode. Jendela pengaturan akan menampilkan pratinjau stiker secara langsung, tombol salin kode SKU, serta pilihan ukuran stiker empat puluh kali tiga puluh milimeter maupun ukuran standar lima puluh kali tiga puluh milimeter.",
+      "narration_segments": [
+        {
+          "text": "Untuk mengatur label stiker pada Paracetamol lima ratus miligram, ketuk ikon Cetak Stiker Barcode.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Jendela pengaturan akan menampilkan pratinjau stiker secara langsung, tombol salin kode SKU, serta pilihan ukuran stiker empat puluh kali tiga puluh milimeter maupun ukuran standar lima puluh kali tiga puluh milimeter.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "tr:has-text('Paracetamol 500mg') button[title='Cetak Stiker Barcode Obat']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Cetak Label Stiker Barcode"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "button[title='Salin Kode Barcode']"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('40 x 30 mm (Kecil)')"
+        },
+        {
+          "do": "hold",
+          "ms": 900
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('50 x 30 mm (Standar)')"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_04_configure_format_quantity_elements",
+      "narration": "Selanjutnya, kita dapat memilih format Kertas A empat Grid atau Stiker Roll Thermal, serta menentukan jumlah cetak mulai dari sepuluh stiker hingga menyesuaikan jumlah stok tersedia. Kita juga bebas mengatur tampilan informasi Nama Apotek, Harga Jual, dan Tanggal Kedaluwarsa pada label sebelum mencetak.",
+      "narration_segments": [
+        {
+          "text": "Selanjutnya, kita dapat memilih format Kertas A empat Grid atau Stiker Roll Thermal, serta menentukan jumlah cetak mulai dari sepuluh stiker hingga menyesuaikan jumlah stok tersedia.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Kita juga bebas mengatur tampilan informasi Nama Apotek, Harga Jual, dan Tanggal Kedaluwarsa pada label sebelum mencetak.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Kertas A4 (Grid)')"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Stiker Roll (Thermal)')"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('10 pcs')"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Sesuai Stok')"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('20 pcs')"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "label:has-text('Harga Jual')"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "label:has-text('Harga Jual')"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "label:has-text('Kadaluarsa / Lokasi')"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "label:has-text('Kadaluarsa / Lokasi')"
+        },
+        {
+          "do": "hold",
+          "ms": 900
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Tutup')"
+        },
+        {
+          "do": "hold",
+          "ms": 900
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_05_generate_custom_barcode_sku",
+      "narration": "Apabila kemasan obat belum memiliki kode barcode bawaan, ketuk tombol Ubah pada baris obat terkait lalu tekan tombol Buat Barcode untuk menghasilkan kode dua belas digit otomatis. Setelah disimpan, buka kembali pengaturan stiker barcode untuk melihat hasil label dua belas digit yang siap dicetak.",
+      "narration_segments": [
+        {
+          "text": "Apabila kemasan obat belum memiliki kode barcode bawaan, ketuk tombol Ubah pada baris obat terkait lalu tekan tombol Buat Barcode untuk menghasilkan kode dua belas digit otomatis.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Setelah disimpan, buka kembali pengaturan stiker barcode untuk melihat hasil label dua belas digit yang siap dicetak.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "tr:has-text('Ibuprofen 400mg') button[title='Ubah']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Ubah Data Obat"
+        },
+        {
+          "do": "hold",
+          "ms": 500
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Buat Barcode')"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Simpan Data Obat')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Data obat berhasil diperbarui."
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "tr:has-text('Ibuprofen 400mg') button[title='Cetak Stiker Barcode Obat']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Cetak Label Stiker Barcode"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('10 pcs')"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Tutup')"
+        },
+        {
+          "do": "hold",
+          "ms": 900
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_06_closing",
+      "narration": "Pengaturan label stiker barcode yang rapi dan terstandar akan mempercepat pemindaian kasir serta mempermudah identifikasi rak penyimpanan obat setiap hari. Terima kasih telah mengikuti panduan ini, dan selamat bertugas melayani kesehatan masyarakat.",
+      "narration_segments": [
+        {
+          "text": "Pengaturan label stiker barcode yang rapi dan terstandar akan mempercepat pemindaian kasir serta mempermudah identifikasi rak penyimpanan obat setiap hari.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Terima kasih telah mengikuti panduan ini, dan selamat bertugas melayani kesehatan masyarakat.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "hold",
+          "ms": 2000
+        }
+      ],
+      "result_hold_ms": 2200
+    }
+  ]
+}
+

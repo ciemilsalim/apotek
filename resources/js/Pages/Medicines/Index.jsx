@@ -645,13 +645,13 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                     <table className="min-w-full text-left text-xs">
                         <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                             <tr>
-                                <th className="px-5 py-3.5">Kode & Nama Obat</th>
-                                <th className="px-5 py-3.5">Kategori & Rak</th>
-                                <th className="px-5 py-3.5 text-center">Batch Obat</th>
-                                <th className="px-5 py-3.5 text-right">Harga Jual</th>
-                                <th className="px-5 py-3.5 text-center">Total Stok</th>
-                                <th className="px-5 py-3.5">Exp Terdekat (FEFO)</th>
-                                <th className="px-5 py-3.5 text-right">Aksi</th>
+                                <th className="px-3 lg:px-5 py-3.5">Kode & Nama Obat</th>
+                                <th className="px-2.5 lg:px-5 py-3.5">Kategori & Rak</th>
+                                <th className="px-2.5 lg:px-5 py-3.5 text-center">Batch Obat</th>
+                                <th className="px-2.5 lg:px-5 py-3.5 text-right">Harga Jual</th>
+                                <th className="px-2.5 lg:px-5 py-3.5 text-center">Total Stok</th>
+                                <th className="hidden lg:table-cell px-5 py-3.5">Exp Terdekat (FEFO)</th>
+                                <th className="px-3 lg:px-5 py-3.5 text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
@@ -664,7 +664,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
 
                                     return (
                                         <tr key={med.id} className="hover:bg-slate-50 transition">
-                                            <td className="px-5 py-3.5">
+                                            <td className="px-3 lg:px-5 py-3.5">
                                                 <div className="flex items-center gap-3">
                                                     <div className="h-10 w-10 shrink-0 rounded-xl bg-slate-50 border border-slate-200/90 overflow-hidden flex items-center justify-center p-0.5">
                                                         {med.image_url ? (
@@ -688,7 +688,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className="px-5 py-4">
+                                            <td className="px-2.5 lg:px-5 py-4">
                                                 <div className="font-bold text-slate-800">
                                                     {med.category?.name || '-'}
                                                 </div>
@@ -697,7 +697,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                     <span>{med.location || 'Belum diatur'}</span>
                                                 </div>
                                             </td>
-                                            <td className="px-5 py-4 text-center">
+                                            <td className="px-2.5 lg:px-5 py-4 text-center whitespace-nowrap">
                                                 <button
                                                     type="button"
                                                     onClick={() => openBatchesModal(med)}
@@ -711,10 +711,10 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                     )}
                                                 </button>
                                             </td>
-                                            <td className="px-5 py-4 text-right font-black text-sm text-slate-900">
+                                            <td className="px-2.5 lg:px-5 py-4 text-right font-black text-xs lg:text-sm text-slate-900 whitespace-nowrap">
                                                 {formatCurrency(med.sell_price)}
                                             </td>
-                                            <td className="px-5 py-4 text-center">
+                                            <td className="px-2.5 lg:px-5 py-4 text-center whitespace-nowrap">
                                                 <span
                                                     className={`inline-block rounded-xl px-2.5 py-1 text-xs font-black ${
                                                         isOut
@@ -727,7 +727,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                     {med.stock} {med.unit}
                                                 </span>
                                             </td>
-                                            <td className="px-5 py-4 text-slate-600">
+                                            <td className="hidden lg:table-cell px-5 py-4 text-slate-600">
                                                 {med.expiry_date ? (
                                                     <div className="flex items-center gap-1">
                                                         <Calendar className="h-3.5 w-3.5 text-slate-400" />
@@ -739,7 +739,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                     <span className="text-slate-400">-</span>
                                                 )}
                                             </td>
-                                            <td className="px-5 py-4 text-right">
+                                            <td className="px-3 lg:px-5 py-4 text-right whitespace-nowrap">
                                                 <div className="flex items-center justify-end gap-1.5">
                                                     <button
                                                         type="button"
@@ -1165,7 +1165,8 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
 
                         {/* Batches Table */}
                         <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
-                            <table className="min-w-full text-left text-xs">
+                            <div className="overflow-x-auto">
+                                <table className="min-w-full text-left text-xs">
                                 <thead className="border-b border-slate-200/80 bg-slate-50/90 font-extrabold uppercase text-slate-600 text-[10px] tracking-wider">
                                     <tr>
                                         <th className="px-4 py-3">No. Batch</th>
@@ -1212,6 +1213,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                     )}
                                 </tbody>
                             </table>
+                            </div>
                         </div>
                     </div>
 

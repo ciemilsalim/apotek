@@ -1,0 +1,127 @@
+{
+  "sample_rate": 48000,
+  "source": "recording\\events-tablet.json",
+  "background_music": {
+    "enabled": true,
+    "genre": "upbeat_jazz",
+    "expected_sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa",
+    "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "base_volume": 0.16,
+    "ducking_volume": 0.045,
+    "ducking_attack_ms": 200,
+    "ducking_release_ms": 500,
+    "fade_in_ms": 1200,
+    "fade_out_ms": 2500,
+    "loop": true,
+    "tempo_bpm": 80,
+    "instruments": "rhodes_piano, electric_soul_bass, soul_pocket_drums, brushed_hihat, rhodes_bell_chimes",
+    "license": "Royalty-Free Deterministic Procedural Composition (Skill app-tutorial-video)",
+    "file_rel": "resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "sha256_verified": true,
+    "sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa"
+  },
+  "bgm_acoustics": {
+    "bgm_present": true,
+    "ducked_bgm_rms_dbfs": -45.92,
+    "pause_bgm_rms_dbfs": -35.04,
+    "speech_master_rms_dbfs": -18.27,
+    "measured_voice_advantage_db": 27.65,
+    "measured_ducking_attenuation_db": 10.89,
+    "audible": false
+  },
+  "placements": [
+    {
+      "kind": "narration",
+      "at_ms": 200,
+      "dur_ms": 17296.0,
+      "ref": "scene_01_intro_login_and_navigate"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 18766.667,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Admin Apotek')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 20450,
+      "dur_ms": 45.0,
+      "ref": "button[type='submit']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 23033.333,
+      "dur_ms": 45.0,
+      "ref": "main a[href*='profit-loss']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 26033.333,
+      "dur_ms": 16378.0,
+      "ref": "scene_02_overview_financial_summary_cards"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 52166.667,
+      "dur_ms": 17146.0,
+      "ref": "scene_03_comprehensive_income_statement"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 78416.667,
+      "dur_ms": 16138.0,
+      "ref": "scene_04_top_profit_drivers_and_categories"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 104583.333,
+      "dur_ms": 13372.0,
+      "ref": "scene_05_filter_period_selection"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 120950,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Harian')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 123383.333,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Terapkan Filter')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 125950,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Bulanan')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 128316.667,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Terapkan Filter')"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 131416.667,
+      "dur_ms": 15754.0,
+      "ref": "scene_06_export_pdf_and_excel"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 149250,
+      "dur_ms": 45.0,
+      "ref": "a:has-text('Ekspor PDF')"
+    },
+    {
+      "kind": "background_music",
+      "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+      "base_volume": 0.16,
+      "ducking_volume": 0.045,
+      "at_ms": 0.0,
+      "dur_ms": 153750.0,
+      "ref": "bgm"
+    }
+  ]
+}

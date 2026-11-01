@@ -377,20 +377,20 @@ export default function PrescriptionIndex({ prescriptions, stats, filters = {} }
                     <table className="min-w-full text-left text-xs">
                         <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                                 <tr>
-                                    <th className="px-5 py-3.5">No. Resep & Tgl</th>
-                                    <th className="px-4 py-3.5">Pasien</th>
-                                    <th className="px-4 py-3.5">Dokter Perujuk</th>
-                                    <th className="px-4 py-3.5">Komposisi Racikan</th>
-                                    <th className="px-4 py-3.5 text-right">Total Biaya</th>
-                                    <th className="px-4 py-3.5 text-center">Status</th>
-                                    <th className="px-5 py-3.5 text-right">Aksi</th>
+                                    <th className="px-3 lg:px-4 py-3.5">No. Resep & Tgl</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5">Pasien</th>
+                                    <th className="hidden lg:table-cell px-4 py-3.5">Dokter Perujuk</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5">Komposisi Racikan</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5 text-right">Total Biaya</th>
+                                    <th className="px-2 lg:px-3 py-3.5 text-center">Status</th>
+                                    <th className="px-3 lg:px-4 py-3.5 text-right">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
                             {prescriptions.data && prescriptions.data.length > 0 ? (
                                 prescriptions.data.map((rx) => (
                                     <tr key={rx.id} className="hover:bg-slate-50 transition">
-                                        <td className="px-5 py-3.5">
+                                        <td className="px-3 lg:px-4 py-3">
                                             <div className="font-mono font-bold text-slate-900">
                                                 {rx.prescription_number}
                                             </div>
@@ -399,7 +399,7 @@ export default function PrescriptionIndex({ prescriptions, stats, filters = {} }
                                             </div>
                                         </td>
 
-                                        <td className="px-4 py-3.5">
+                                        <td className="px-2.5 lg:px-4 py-3">
                                             <div className="font-black text-slate-900">
                                                 {rx.patient_name}
                                             </div>
@@ -407,9 +407,12 @@ export default function PrescriptionIndex({ prescriptions, stats, filters = {} }
                                                 {rx.patient_age ? `${rx.patient_age}` : 'Usia tidak tercatat'}
                                                 {rx.patient_phone && ` • ${rx.patient_phone}`}
                                             </div>
+                                            <div className="lg:hidden text-[10px] text-slate-400 mt-0.5">
+                                                Dr: {rx.doctor_name}
+                                            </div>
                                         </td>
 
-                                        <td className="px-4 py-3.5">
+                                        <td className="hidden lg:table-cell px-4 py-3">
                                             <div className="font-bold text-slate-800">
                                                 {rx.doctor_name}
                                             </div>
@@ -420,10 +423,10 @@ export default function PrescriptionIndex({ prescriptions, stats, filters = {} }
                                             )}
                                         </td>
 
-                                        <td className="px-4 py-3.5">
+                                        <td className="px-2.5 lg:px-4 py-3 max-w-[160px] lg:max-w-xs">
                                             <div className="space-y-0.5">
                                                 {rx.items?.map((it, idx) => (
-                                                    <div key={idx} className="text-slate-800 font-medium">
+                                                    <div key={idx} className="text-slate-800 font-medium truncate">
                                                         <span className="font-bold">{it.racikan_name}</span>{' '}
                                                         <span className="text-[10px] text-slate-500 font-normal">
                                                             ({it.quantity} {it.unit} - {it.signa})
@@ -433,7 +436,7 @@ export default function PrescriptionIndex({ prescriptions, stats, filters = {} }
                                             </div>
                                         </td>
 
-                                        <td className="px-4 py-3.5 text-right">
+                                        <td className="px-2.5 lg:px-4 py-3 text-right whitespace-nowrap">
                                             <div className="font-black text-slate-900 text-sm">
                                                 {formatCurrency(rx.grand_total)}
                                             </div>
@@ -442,11 +445,11 @@ export default function PrescriptionIndex({ prescriptions, stats, filters = {} }
                                             </div>
                                         </td>
 
-                                        <td className="px-4 py-3.5 text-center">
+                                        <td className="px-2 lg:px-3 py-3 text-center whitespace-nowrap">
                                             {getStatusBadge(rx.status)}
                                         </td>
 
-                                        <td className="px-5 py-3.5 text-right">
+                                        <td className="px-3 lg:px-4 py-3 text-right whitespace-nowrap">
                                             <div className="flex items-center justify-end gap-1.5">
                                                 <Link
                                                     href={route('prescriptions.etiket', rx.id)}

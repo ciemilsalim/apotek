@@ -1,0 +1,157 @@
+{
+  "sample_rate": 48000,
+  "source": "recording\\events-tablet.json",
+  "background_music": {
+    "enabled": true,
+    "genre": "upbeat_jazz",
+    "expected_sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa",
+    "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "base_volume": 0.16,
+    "ducking_volume": 0.045,
+    "ducking_attack_ms": 200,
+    "ducking_release_ms": 500,
+    "fade_in_ms": 1200,
+    "fade_out_ms": 2500,
+    "loop": true,
+    "tempo_bpm": 80,
+    "instruments": "rhodes_piano, electric_soul_bass, soul_pocket_drums, brushed_hihat, rhodes_bell_chimes",
+    "license": "Royalty-Free Deterministic Procedural Composition (Skill app-tutorial-video)",
+    "file_rel": "resources\\audio\\music\\upbeat-jazz-v1.wav",
+    "sha256_verified": true,
+    "sha256": "cab3b56caf103af4dd402d50265c0bc9ccc2c15bab76be5e7ff4f2d74396abaa"
+  },
+  "bgm_acoustics": {
+    "bgm_present": true,
+    "ducked_bgm_rms_dbfs": -45.88,
+    "pause_bgm_rms_dbfs": -35.26,
+    "speech_master_rms_dbfs": -18.41,
+    "measured_voice_advantage_db": 27.47,
+    "measured_ducking_attenuation_db": 10.62,
+    "audible": false
+  },
+  "placements": [
+    {
+      "kind": "narration",
+      "at_ms": 200,
+      "dur_ms": 15352.0,
+      "ref": "scene_01_intro_login"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 16833.333,
+      "dur_ms": 45.0,
+      "ref": "button:has-text('Admin Apotek')"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 18516.667,
+      "dur_ms": 45.0,
+      "ref": "button[type='submit']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 21716.667,
+      "dur_ms": 12452.0,
+      "ref": "scene_02_nav_settings"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 35450,
+      "dur_ms": 45.0,
+      "ref": "main a[href*='settings/pharmacy']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 38950,
+      "dur_ms": 15188.0,
+      "ref": "scene_03_identitas_utama"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 55416.667,
+      "dur_ms": 45.0,
+      "ref": "input[placeholder='Contoh: Apotek Hibbatillah']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 56833.333,
+      "dur_ms": 45.0,
+      "ref": "input[placeholder='Contoh: Sahabat Sehat Keluarga Anda']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 58400,
+      "dur_ms": 45.0,
+      "ref": "input[placeholder='Contoh: 0812-3456-7890']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 59983.333,
+      "dur_ms": 45.0,
+      "ref": "textarea[placeholder='Contoh: Jl. Sudirman No. 123, Buol']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 62633.333,
+      "dur_ms": 16004.0,
+      "ref": "scene_04_legalitas_personalia"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 81750,
+      "dur_ms": 45.0,
+      "ref": "input[placeholder='Contoh: apt. Siti Nurhaliza, S.Farm.']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 83450,
+      "dur_ms": 45.0,
+      "ref": "input[placeholder='Contoh: 19850101/SIPA_32.73/2024/2001']"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 85150,
+      "dur_ms": 45.0,
+      "ref": "input[placeholder='Contoh: 503/001/SIA-DPMPTSP/2023']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 87800,
+      "dur_ms": 15908.0,
+      "ref": "scene_05_struk_preview"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 106800,
+      "dur_ms": 45.0,
+      "ref": "textarea[placeholder*='Terima Kasih Atas Kunjungan Anda']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 110900,
+      "dur_ms": 13244.0,
+      "ref": "scene_06_simpan_perubahan"
+    },
+    {
+      "kind": "tap",
+      "at_ms": 127250,
+      "dur_ms": 45.0,
+      "ref": "button[type='submit']"
+    },
+    {
+      "kind": "narration",
+      "at_ms": 131050,
+      "dur_ms": 15856.0,
+      "ref": "scene_07_closing"
+    },
+    {
+      "kind": "background_music",
+      "file": "D:\\laragon\\www\\apotek\\.agents\\skills\\app-tutorial-video\\resources\\audio\\music\\upbeat-jazz-v1.wav",
+      "base_volume": 0.16,
+      "ducking_volume": 0.045,
+      "at_ms": 0.0,
+      "dur_ms": 151216.7,
+      "ref": "bgm"
+    }
+  ]
+}

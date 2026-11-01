@@ -201,7 +201,7 @@ class MedicineController extends Controller
 
                 if ($type === 'in') {
                     // Check if targeting existing batch or creating new batch
-                    if (!empty($validated['batch_id'])) {
+                    if (($validated['batch_mode'] ?? 'existing') !== 'new' && !empty($validated['batch_id'])) {
                         $batch = MedicineBatch::where('id', $validated['batch_id'])
                             ->where('medicine_id', $medicine->id)
                             ->first();

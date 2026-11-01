@@ -1,0 +1,1097 @@
+{
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "scenes": {
+    "scene_01_intro_login_and_navigate": {
+      "text": "Halo Rekan-Rekan Manajemen dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari pengelolaan Buku Kas dan Manajemen Keuangan apotek pada tampilan tablet, mulai dari pemantauan arus kas hingga pencatatan transaksi operasional.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_01_intro_login_and_navigate.wav",
+      "duration_ms": 15760.0,
+      "words": [
+        {
+          "w": "Halo",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "Rekan-Rekan",
+          "s": 337.5,
+          "e": 775.0
+        },
+        {
+          "w": "Manajemen",
+          "s": 775.0,
+          "e": 1300.0
+        },
+        {
+          "w": "dan",
+          "s": 1300.0,
+          "e": 1450.0
+        },
+        {
+          "w": "Staf",
+          "s": 1450.0,
+          "e": 1712.5
+        },
+        {
+          "w": "Apotek",
+          "s": 1712.5,
+          "e": 2050.0
+        },
+        {
+          "w": "Sehat",
+          "s": 2050.0,
+          "e": 2562.5
+        },
+        {
+          "w": "selamat",
+          "s": 2825.0,
+          "e": 3162.5
+        },
+        {
+          "w": "datang",
+          "s": 3162.5,
+          "e": 3487.5
+        },
+        {
+          "w": "di",
+          "s": 3487.5,
+          "e": 3562.5
+        },
+        {
+          "w": "panduan",
+          "s": 3562.5,
+          "e": 3887.5
+        },
+        {
+          "w": "aplikasi",
+          "s": 3887.5,
+          "e": 4387.5
+        },
+        {
+          "w": "Apotek",
+          "s": 4387.5,
+          "e": 4737.5
+        },
+        {
+          "w": "Sehat",
+          "s": 4737.5,
+          "e": 5225.0
+        },
+        {
+          "w": "Hari",
+          "s": 6464.5,
+          "e": 6664.5
+        },
+        {
+          "w": "ini",
+          "s": 6664.5,
+          "e": 6939.5
+        },
+        {
+          "w": "kita",
+          "s": 6939.5,
+          "e": 7127.0
+        },
+        {
+          "w": "akan",
+          "s": 7127.0,
+          "e": 7314.5
+        },
+        {
+          "w": "mempelajari",
+          "s": 7314.5,
+          "e": 7764.5
+        },
+        {
+          "w": "pengelolaan",
+          "s": 7764.5,
+          "e": 8227.0
+        },
+        {
+          "w": "Buku",
+          "s": 8227.0,
+          "e": 8452.0
+        },
+        {
+          "w": "Kas",
+          "s": 8452.0,
+          "e": 8727.0
+        },
+        {
+          "w": "dan",
+          "s": 8727.0,
+          "e": 8877.0
+        },
+        {
+          "w": "Manajemen",
+          "s": 8877.0,
+          "e": 9352.0
+        },
+        {
+          "w": "Keuangan",
+          "s": 9352.0,
+          "e": 9702.0
+        },
+        {
+          "w": "apotek",
+          "s": 9702.0,
+          "e": 10102.0
+        },
+        {
+          "w": "pada",
+          "s": 10102.0,
+          "e": 10289.5
+        },
+        {
+          "w": "tampilan",
+          "s": 10289.5,
+          "e": 10664.5
+        },
+        {
+          "w": "tablet",
+          "s": 10664.5,
+          "e": 11177.0
+        },
+        {
+          "w": "mulai",
+          "s": 11477.0,
+          "e": 11739.5
+        },
+        {
+          "w": "dari",
+          "s": 11739.5,
+          "e": 11889.5
+        },
+        {
+          "w": "pemantauan",
+          "s": 11889.5,
+          "e": 12327.0
+        },
+        {
+          "w": "arus",
+          "s": 12327.0,
+          "e": 12552.0
+        },
+        {
+          "w": "kas",
+          "s": 12552.0,
+          "e": 12839.5
+        },
+        {
+          "w": "hingga",
+          "s": 12839.5,
+          "e": 13102.0
+        },
+        {
+          "w": "pencatatan",
+          "s": 13102.0,
+          "e": 13614.5
+        },
+        {
+          "w": "transaksi",
+          "s": 13614.5,
+          "e": 14127.0
+        },
+        {
+          "w": "operasional",
+          "s": 14127.0,
+          "e": 14914.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "730b0d3cb30c150345b7f7e1da72e562ddc067670b2f65883d452a0989aa2097"
+    },
+    "scene_02_overview_cash_flow_cards": {
+      "text": "Pada bagian atas halaman, terdapat empat kartu ringkasan keuangan utama. Anda dapat memantau pendapatan penjualan kasir apotek, pemasukan kas lain di luar kasir, akumulasi pengeluaran operasional, serta saldo arus kas bersih atau surplus apotek secara aktual.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_02_overview_cash_flow_cards.wav",
+      "duration_ms": 15994.0,
+      "words": [
+        {
+          "w": "Pada",
+          "s": 112.5,
+          "e": 325.0
+        },
+        {
+          "w": "bagian",
+          "s": 325.0,
+          "e": 650.0
+        },
+        {
+          "w": "atas",
+          "s": 650.0,
+          "e": 912.5
+        },
+        {
+          "w": "halaman",
+          "s": 912.5,
+          "e": 1462.5
+        },
+        {
+          "w": "terdapat",
+          "s": 1787.5,
+          "e": 2225.0
+        },
+        {
+          "w": "empat",
+          "s": 2225.0,
+          "e": 2475.0
+        },
+        {
+          "w": "kartu",
+          "s": 2475.0,
+          "e": 2725.0
+        },
+        {
+          "w": "ringkasan",
+          "s": 2725.0,
+          "e": 3150.0
+        },
+        {
+          "w": "keuangan",
+          "s": 3150.0,
+          "e": 3512.5
+        },
+        {
+          "w": "utama",
+          "s": 3512.5,
+          "e": 4100.0
+        },
+        {
+          "w": "Anda",
+          "s": 5306.5,
+          "e": 5556.5
+        },
+        {
+          "w": "dapat",
+          "s": 5556.5,
+          "e": 5781.5
+        },
+        {
+          "w": "memantau",
+          "s": 5781.5,
+          "e": 6144.0
+        },
+        {
+          "w": "pendapatan",
+          "s": 6144.0,
+          "e": 6594.0
+        },
+        {
+          "w": "penjualan",
+          "s": 6594.0,
+          "e": 7006.5
+        },
+        {
+          "w": "kasir",
+          "s": 7006.5,
+          "e": 7256.5
+        },
+        {
+          "w": "apotek",
+          "s": 7256.5,
+          "e": 7756.5
+        },
+        {
+          "w": "pemasukan",
+          "s": 8044.0,
+          "e": 8531.5
+        },
+        {
+          "w": "kas",
+          "s": 8531.5,
+          "e": 8731.5
+        },
+        {
+          "w": "lain",
+          "s": 8731.5,
+          "e": 8956.5
+        },
+        {
+          "w": "di",
+          "s": 8956.5,
+          "e": 9031.5
+        },
+        {
+          "w": "luar",
+          "s": 9031.5,
+          "e": 9219.0
+        },
+        {
+          "w": "kasir",
+          "s": 9219.0,
+          "e": 9731.5
+        },
+        {
+          "w": "akumulasi",
+          "s": 9981.5,
+          "e": 10544.0
+        },
+        {
+          "w": "pengeluaran",
+          "s": 10544.0,
+          "e": 10931.5
+        },
+        {
+          "w": "operasional",
+          "s": 10931.5,
+          "e": 11694.0
+        },
+        {
+          "w": "serta",
+          "s": 11931.5,
+          "e": 12231.5
+        },
+        {
+          "w": "saldo",
+          "s": 12231.5,
+          "e": 12531.5
+        },
+        {
+          "w": "arus",
+          "s": 12531.5,
+          "e": 12719.0
+        },
+        {
+          "w": "kas",
+          "s": 12719.0,
+          "e": 12906.5
+        },
+        {
+          "w": "bersih",
+          "s": 12906.5,
+          "e": 13281.5
+        },
+        {
+          "w": "atau",
+          "s": 13281.5,
+          "e": 13481.5
+        },
+        {
+          "w": "surplus",
+          "s": 13481.5,
+          "e": 13856.5
+        },
+        {
+          "w": "apotek",
+          "s": 13856.5,
+          "e": 14256.5
+        },
+        {
+          "w": "secara",
+          "s": 14256.5,
+          "e": 14569.0
+        },
+        {
+          "w": "aktual",
+          "s": 14569.0,
+          "e": 15156.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "8cc416a1ab896bdd485aa98929d9c32914f2f833ac989077f9a19a311627eecc"
+    },
+    "scene_03_open_create_modal": {
+      "text": "Untuk mencatat pengeluaran operasional atau penerimaan kas baru, sentuh tombol Catat Kas Baru di bagian atas layar.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_03_open_create_modal.wav",
+      "duration_ms": 6888.0,
+      "words": [
+        {
+          "w": "Untuk",
+          "s": 112.5,
+          "e": 362.5
+        },
+        {
+          "w": "mencatat",
+          "s": 362.5,
+          "e": 712.5
+        },
+        {
+          "w": "pengeluaran",
+          "s": 712.5,
+          "e": 1112.5
+        },
+        {
+          "w": "operasional",
+          "s": 1112.5,
+          "e": 1725.0
+        },
+        {
+          "w": "atau",
+          "s": 1725.0,
+          "e": 1937.5
+        },
+        {
+          "w": "penerimaan",
+          "s": 1937.5,
+          "e": 2437.5
+        },
+        {
+          "w": "kas",
+          "s": 2437.5,
+          "e": 2650.0
+        },
+        {
+          "w": "baru",
+          "s": 2650.0,
+          "e": 3125.0
+        },
+        {
+          "w": "sentuh",
+          "s": 3425.0,
+          "e": 3750.0
+        },
+        {
+          "w": "tombol",
+          "s": 3750.0,
+          "e": 4012.5
+        },
+        {
+          "w": "Catat",
+          "s": 4012.5,
+          "e": 4287.5
+        },
+        {
+          "w": "Kas",
+          "s": 4287.5,
+          "e": 4487.5
+        },
+        {
+          "w": "Baru",
+          "s": 4487.5,
+          "e": 4762.5
+        },
+        {
+          "w": "di",
+          "s": 4762.5,
+          "e": 4862.5
+        },
+        {
+          "w": "bagian",
+          "s": 4862.5,
+          "e": 5250.0
+        },
+        {
+          "w": "atas",
+          "s": 5250.0,
+          "e": 5537.5
+        },
+        {
+          "w": "layar",
+          "s": 5537.5,
+          "e": 6050.0
+        }
+      ],
+      "segments_count": 1,
+      "sha256": "65d71bf1635c29a15ce168d197a9b0ce7c518fc6fdc5a8a3f6ec64e60cbcf81b"
+    },
+    "scene_04_fill_expense_transaction": {
+      "text": "Pilih jenis pengeluaran kas keluar, kemudian tentukan kategori transaksi seperti listrik, air, dan internet. Masukkan nominal transaksi sebesar dua ratus lima puluh ribu rupiah, lengkapi nomor referensi atau nota faktur, serta catatan keperluan transaksi.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_04_fill_expense_transaction.wav",
+      "duration_ms": 16168.0,
+      "words": [
+        {
+          "w": "Pilih",
+          "s": 112.5,
+          "e": 325.0
+        },
+        {
+          "w": "jenis",
+          "s": 325.0,
+          "e": 587.5
+        },
+        {
+          "w": "pengeluaran",
+          "s": 587.5,
+          "e": 1037.5
+        },
+        {
+          "w": "kas",
+          "s": 1037.5,
+          "e": 1212.5
+        },
+        {
+          "w": "keluar",
+          "s": 1212.5,
+          "e": 1712.5
+        },
+        {
+          "w": "kemudian",
+          "s": 2000.0,
+          "e": 2387.5
+        },
+        {
+          "w": "tentukan",
+          "s": 2387.5,
+          "e": 2762.5
+        },
+        {
+          "w": "kategori",
+          "s": 2762.5,
+          "e": 3125.0
+        },
+        {
+          "w": "transaksi",
+          "s": 3125.0,
+          "e": 3712.5
+        },
+        {
+          "w": "seperti",
+          "s": 3712.5,
+          "e": 4062.5
+        },
+        {
+          "w": "listrik",
+          "s": 4062.5,
+          "e": 4575.0
+        },
+        {
+          "w": "air",
+          "s": 4787.5,
+          "e": 5337.5
+        },
+        {
+          "w": "dan",
+          "s": 5500.0,
+          "e": 5762.5
+        },
+        {
+          "w": "internet",
+          "s": 5762.5,
+          "e": 6425.0
+        },
+        {
+          "w": "Masukkan",
+          "s": 7664.5,
+          "e": 8077.0
+        },
+        {
+          "w": "nominal",
+          "s": 8077.0,
+          "e": 8377.0
+        },
+        {
+          "w": "transaksi",
+          "s": 8377.0,
+          "e": 8927.0
+        },
+        {
+          "w": "sebesar",
+          "s": 8927.0,
+          "e": 9327.0
+        },
+        {
+          "w": "dua",
+          "s": 9327.0,
+          "e": 9489.5
+        },
+        {
+          "w": "ratus",
+          "s": 9489.5,
+          "e": 9739.5
+        },
+        {
+          "w": "lima",
+          "s": 9739.5,
+          "e": 9902.0
+        },
+        {
+          "w": "puluh",
+          "s": 9902.0,
+          "e": 10089.5
+        },
+        {
+          "w": "ribu",
+          "s": 10089.5,
+          "e": 10252.0
+        },
+        {
+          "w": "rupiah",
+          "s": 10252.0,
+          "e": 10814.5
+        },
+        {
+          "w": "lengkapi",
+          "s": 11102.0,
+          "e": 11464.5
+        },
+        {
+          "w": "nomor",
+          "s": 11464.5,
+          "e": 11677.0
+        },
+        {
+          "w": "referensi",
+          "s": 11677.0,
+          "e": 12164.5
+        },
+        {
+          "w": "atau",
+          "s": 12164.5,
+          "e": 12352.0
+        },
+        {
+          "w": "nota",
+          "s": 12352.0,
+          "e": 12552.0
+        },
+        {
+          "w": "faktur",
+          "s": 12552.0,
+          "e": 13114.5
+        },
+        {
+          "w": "serta",
+          "s": 13364.5,
+          "e": 13689.5
+        },
+        {
+          "w": "catatan",
+          "s": 13689.5,
+          "e": 14139.5
+        },
+        {
+          "w": "keperluan",
+          "s": 14139.5,
+          "e": 14564.5
+        },
+        {
+          "w": "transaksi",
+          "s": 14564.5,
+          "e": 15314.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "4ccdd248eedb948bc2d0574acf01bc30433f98a0be46e913832500b2c28c59a1"
+    },
+    "scene_05_submit_and_verify_table": {
+      "text": "Setelah data terisi lengkap, sentuh tombol Simpan Transaksi Kas. Transaksi pengeluaran berhasil disimpan dan langsung tercatat pada tabel buku kas operasional beserta nomor bukti transaksi resmi.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_05_submit_and_verify_table.wav",
+      "duration_ms": 11992.0,
+      "words": [
+        {
+          "w": "Setelah",
+          "s": 112.5,
+          "e": 462.5
+        },
+        {
+          "w": "data",
+          "s": 462.5,
+          "e": 687.5
+        },
+        {
+          "w": "terisi",
+          "s": 687.5,
+          "e": 950.0
+        },
+        {
+          "w": "lengkap",
+          "s": 950.0,
+          "e": 1462.5
+        },
+        {
+          "w": "sentuh",
+          "s": 1725.0,
+          "e": 2050.0
+        },
+        {
+          "w": "tombol",
+          "s": 2050.0,
+          "e": 2325.0
+        },
+        {
+          "w": "Simpan",
+          "s": 2325.0,
+          "e": 2687.5
+        },
+        {
+          "w": "Transaksi",
+          "s": 2687.5,
+          "e": 3200.0
+        },
+        {
+          "w": "Kas",
+          "s": 3200.0,
+          "e": 3650.0
+        },
+        {
+          "w": "Transaksi",
+          "s": 4868.0,
+          "e": 5380.5
+        },
+        {
+          "w": "pengeluaran",
+          "s": 5380.5,
+          "e": 5818.0
+        },
+        {
+          "w": "berhasil",
+          "s": 5818.0,
+          "e": 6180.5
+        },
+        {
+          "w": "disimpan",
+          "s": 6180.5,
+          "e": 6668.0
+        },
+        {
+          "w": "dan",
+          "s": 6668.0,
+          "e": 6818.0
+        },
+        {
+          "w": "langsung",
+          "s": 6818.0,
+          "e": 7143.0
+        },
+        {
+          "w": "tercatat",
+          "s": 7143.0,
+          "e": 7593.0
+        },
+        {
+          "w": "pada",
+          "s": 7593.0,
+          "e": 7768.0
+        },
+        {
+          "w": "tabel",
+          "s": 7768.0,
+          "e": 8043.0
+        },
+        {
+          "w": "buku",
+          "s": 8043.0,
+          "e": 8280.5
+        },
+        {
+          "w": "kas",
+          "s": 8280.5,
+          "e": 8480.5
+        },
+        {
+          "w": "operasional",
+          "s": 8480.5,
+          "e": 9130.5
+        },
+        {
+          "w": "beserta",
+          "s": 9130.5,
+          "e": 9518.0
+        },
+        {
+          "w": "nomor",
+          "s": 9518.0,
+          "e": 9768.0
+        },
+        {
+          "w": "bukti",
+          "s": 9768.0,
+          "e": 10093.0
+        },
+        {
+          "w": "transaksi",
+          "s": 10093.0,
+          "e": 10643.0
+        },
+        {
+          "w": "resmi",
+          "s": 10643.0,
+          "e": 11155.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "5fa16b26a40a04a77b16c5f1d3a922302f93c823cce9d80a2f1125068a498192"
+    },
+    "scene_06_filter_and_export_reports": {
+      "text": "Anda dapat menyesuaikan periode laporan melalui filter harian, bulanan, atau rentang tanggal kustom. Serta mengunduh rekapitulasi buku kas secara instan dalam format PDF maupun dokumen Excel CSV.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_06_filter_and_export_reports.wav",
+      "duration_ms": 12952.0,
+      "words": [
+        {
+          "w": "Anda",
+          "s": 112.5,
+          "e": 362.5
+        },
+        {
+          "w": "dapat",
+          "s": 362.5,
+          "e": 612.5
+        },
+        {
+          "w": "menyesuaikan",
+          "s": 612.5,
+          "e": 1187.5
+        },
+        {
+          "w": "periode",
+          "s": 1187.5,
+          "e": 1500.0
+        },
+        {
+          "w": "laporan",
+          "s": 1500.0,
+          "e": 1875.0
+        },
+        {
+          "w": "melalui",
+          "s": 1875.0,
+          "e": 2175.0
+        },
+        {
+          "w": "filter",
+          "s": 2175.0,
+          "e": 2450.0
+        },
+        {
+          "w": "harian",
+          "s": 2450.0,
+          "e": 3000.0
+        },
+        {
+          "w": "bulanan",
+          "s": 3262.5,
+          "e": 3900.0
+        },
+        {
+          "w": "atau",
+          "s": 4162.5,
+          "e": 4437.5
+        },
+        {
+          "w": "rentang",
+          "s": 4437.5,
+          "e": 4775.0
+        },
+        {
+          "w": "tanggal",
+          "s": 4775.0,
+          "e": 5075.0
+        },
+        {
+          "w": "kustom",
+          "s": 5075.0,
+          "e": 5650.0
+        },
+        {
+          "w": "Serta",
+          "s": 6884.0,
+          "e": 7221.5
+        },
+        {
+          "w": "mengunduh",
+          "s": 7221.5,
+          "e": 7571.5
+        },
+        {
+          "w": "rekapitulasi",
+          "s": 7571.5,
+          "e": 8184.0
+        },
+        {
+          "w": "buku",
+          "s": 8184.0,
+          "e": 8421.5
+        },
+        {
+          "w": "kas",
+          "s": 8421.5,
+          "e": 8671.5
+        },
+        {
+          "w": "secara",
+          "s": 8671.5,
+          "e": 8934.0
+        },
+        {
+          "w": "instan",
+          "s": 8934.0,
+          "e": 9346.5
+        },
+        {
+          "w": "dalam",
+          "s": 9346.5,
+          "e": 9546.5
+        },
+        {
+          "w": "format",
+          "s": 9546.5,
+          "e": 9846.5
+        },
+        {
+          "w": "PDF",
+          "s": 9846.5,
+          "e": 10346.5
+        },
+        {
+          "w": "maupun",
+          "s": 10346.5,
+          "e": 10659.0
+        },
+        {
+          "w": "dokumen",
+          "s": 10659.0,
+          "e": 11009.0
+        },
+        {
+          "w": "Excel",
+          "s": 11009.0,
+          "e": 11396.5
+        },
+        {
+          "w": "CSV",
+          "s": 11396.5,
+          "e": 12109.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "d0352cb7f207de332694711fd8594805e7593c63dc3673ccc05fa355a844249a"
+    },
+    "scene_07_closing": {
+      "text": "Dengan fitur Buku Kas dan Manajemen Keuangan Apotek Sehat, seluruh arus kas apotek tercatat transparan, akurat, dan siap diaudit setiap saat. Terima kasih telah menyaksikan panduan ini.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_132642_01fb45\\audio\\scene_07_closing.wav",
+      "duration_ms": 12280.0,
+      "words": [
+        {
+          "w": "Dengan",
+          "s": 112.5,
+          "e": 375.0
+        },
+        {
+          "w": "fitur",
+          "s": 375.0,
+          "e": 625.0
+        },
+        {
+          "w": "Buku",
+          "s": 625.0,
+          "e": 862.5
+        },
+        {
+          "w": "Kas",
+          "s": 862.5,
+          "e": 1125.0
+        },
+        {
+          "w": "dan",
+          "s": 1125.0,
+          "e": 1262.5
+        },
+        {
+          "w": "Manajemen",
+          "s": 1262.5,
+          "e": 1725.0
+        },
+        {
+          "w": "Keuangan",
+          "s": 1725.0,
+          "e": 2087.5
+        },
+        {
+          "w": "Apotek",
+          "s": 2087.5,
+          "e": 2425.0
+        },
+        {
+          "w": "Sehat",
+          "s": 2425.0,
+          "e": 2925.0
+        },
+        {
+          "w": "seluruh",
+          "s": 3212.5,
+          "e": 3537.5
+        },
+        {
+          "w": "arus",
+          "s": 3537.5,
+          "e": 3750.0
+        },
+        {
+          "w": "kas",
+          "s": 3750.0,
+          "e": 3937.5
+        },
+        {
+          "w": "apotek",
+          "s": 3937.5,
+          "e": 4300.0
+        },
+        {
+          "w": "tercatat",
+          "s": 4300.0,
+          "e": 4712.5
+        },
+        {
+          "w": "transparan",
+          "s": 4712.5,
+          "e": 5437.5
+        },
+        {
+          "w": "akurat",
+          "s": 5662.5,
+          "e": 6237.5
+        },
+        {
+          "w": "dan",
+          "s": 6475.0,
+          "e": 6675.0
+        },
+        {
+          "w": "siap",
+          "s": 6675.0,
+          "e": 6925.0
+        },
+        {
+          "w": "diaudit",
+          "s": 6925.0,
+          "e": 7350.0
+        },
+        {
+          "w": "setiap",
+          "s": 7350.0,
+          "e": 7662.5
+        },
+        {
+          "w": "saat",
+          "s": 7662.5,
+          "e": 8137.5
+        },
+        {
+          "w": "Terima",
+          "s": 9356.0,
+          "e": 9631.0
+        },
+        {
+          "w": "kasih",
+          "s": 9631.0,
+          "e": 9981.0
+        },
+        {
+          "w": "telah",
+          "s": 9981.0,
+          "e": 10156.0
+        },
+        {
+          "w": "menyaksikan",
+          "s": 10156.0,
+          "e": 10693.5
+        },
+        {
+          "w": "panduan",
+          "s": 10693.5,
+          "e": 11018.5
+        },
+        {
+          "w": "ini",
+          "s": 11018.5,
+          "e": 11443.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "67bef5864673bef27507efb1c3dd7375a2e481801d95031a10220aa892abab85"
+    }
+  }
+}

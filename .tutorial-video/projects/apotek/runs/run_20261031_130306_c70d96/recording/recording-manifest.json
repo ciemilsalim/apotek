@@ -1,0 +1,42 @@
+{
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "mode": "tablet",
+  "capture_method": "Per-virtual-frame CDP Page.captureScreenshot of the live Chromium compositor; fake clock + virtual animation timeline",
+  "video_pipeline": "B (continuous browser capture) -> libx264 CFR",
+  "evidence_pipeline": "A (clean screenshots in evidence/, never used as video frames)",
+  "fps": 60,
+  "frames": 9225,
+  "duration_ms": 153750,
+  "frame_sources": {
+    "cdp_live_capture": 9225,
+    "still_image": 0,
+    "repeated": 0,
+    "interpolated": 0
+  },
+  "mobile": false,
+  "tablet": true,
+  "touch": true,
+  "viewport": [
+    800,
+    1280
+  ],
+  "dsf": 1.5,
+  "output": [
+    1200,
+    1920
+  ],
+  "video": "recording/continuous-tablet-60fps.mp4",
+  "video_sha256": "4af10b5a9abdd47555163a2f9b1495e763d9148d32202fabae05567f31ba1c19",
+  "wall_clock_capture_s": 542.9,
+  "capture_speed_x_realtime": 0.283,
+  "scenes": [
+    "scene_01_intro_login_and_navigate",
+    "scene_02_overview_financial_summary_cards",
+    "scene_03_comprehensive_income_statement",
+    "scene_04_top_profit_drivers_and_categories",
+    "scene_05_filter_period_selection",
+    "scene_06_export_pdf_and_excel"
+  ],
+  "warnings": [],
+  "created_at": "2026-10-31T05:12:54.529Z"
+}

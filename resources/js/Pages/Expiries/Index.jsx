@@ -508,13 +508,13 @@ export default function ExpiryIndex({ batches, stats, filters = {}, categories =
                     <table className="min-w-full text-left text-xs">
                         <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                                 <tr>
-                                    <th className="px-5 py-3.5">Obat & Kategori</th>
-                                    <th className="px-4 py-3.5">No. Batch (Lot)</th>
-                                    <th className="px-4 py-3.5">Tgl Kadaluarsa</th>
-                                    <th className="px-4 py-3.5">Sisa Hari</th>
-                                    <th className="px-4 py-3.5 text-center">Sisa Stok</th>
-                                    <th className="px-4 py-3.5 text-right">Nilai Stok (Beli)</th>
-                                    <th className="px-5 py-3.5 text-right">Tindakan</th>
+                                    <th className="px-3.5 lg:px-5 py-3.5">Obat & Kategori</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5">No. Batch (Lot)</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5">Tgl Kadaluarsa</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5">Sisa Hari</th>
+                                    <th className="px-2.5 lg:px-4 py-3.5 text-center">Sisa Stok</th>
+                                    <th className="hidden lg:table-cell px-4 py-3.5 text-right">Nilai Stok (Beli)</th>
+                                    <th className="px-3.5 lg:px-5 py-3.5 text-right">Tindakan</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
@@ -528,7 +528,7 @@ export default function ExpiryIndex({ batches, stats, filters = {}, categories =
 
                                     return (
                                         <tr key={batch.id} className="hover:bg-slate-50 transition">
-                                            <td className="px-5 py-3.5">
+                                            <td className="px-3.5 lg:px-5 py-3.5">
                                                 <div className="font-black text-slate-900">
                                                     {batch.medicine?.name}
                                                 </div>
@@ -544,19 +544,19 @@ export default function ExpiryIndex({ batches, stats, filters = {}, categories =
                                                 </div>
                                             </td>
 
-                                            <td className="px-4 py-3.5">
+                                            <td className="px-2.5 lg:px-4 py-3.5">
                                                 <span className="font-mono font-bold bg-slate-100 text-slate-800 px-2 py-0.5 rounded-md border border-slate-200">
                                                     {batch.batch_number}
                                                 </span>
                                             </td>
 
-                                            <td className="px-4 py-3.5 font-bold text-slate-800">
+                                            <td className="px-2.5 lg:px-4 py-3.5 font-bold text-slate-800">
                                                 {batch.expiry_date}
                                             </td>
 
-                                            <td className="px-4 py-3.5">
+                                            <td className="px-2.5 lg:px-4 py-3.5">
                                                 <span
-                                                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-black uppercase ${
+                                                    className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-black uppercase ${
                                                         isExpired
                                                             ? 'bg-rose-100 text-rose-800 border border-rose-300'
                                                             : isToday
@@ -580,7 +580,7 @@ export default function ExpiryIndex({ batches, stats, filters = {}, categories =
                                                 </span>
                                             </td>
 
-                                            <td className="px-4 py-3.5 text-center">
+                                            <td className="px-2.5 lg:px-4 py-3.5 text-center">
                                                 <span className="font-black text-slate-900 text-sm">
                                                     {batch.current_stock}
                                                 </span>
@@ -589,11 +589,11 @@ export default function ExpiryIndex({ batches, stats, filters = {}, categories =
                                                 </span>
                                             </td>
 
-                                            <td className="px-4 py-3.5 text-right font-extrabold text-slate-900">
+                                            <td className="hidden lg:table-cell px-4 py-3.5 text-right font-extrabold text-slate-900">
                                                 {formatCurrency(batch.current_stock * batch.buy_price)}
                                             </td>
 
-                                            <td className="px-5 py-3.5 text-right">
+                                            <td className="px-3.5 lg:px-5 py-3.5 text-right whitespace-nowrap">
                                                 <button
                                                     type="button"
                                                     onClick={() => openQuarantineModal(batch)}

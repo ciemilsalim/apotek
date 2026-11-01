@@ -531,6 +531,7 @@ export default function PosIndex({
                         Nama Pembeli / Pasien
                     </label>
                     <input
+                        id="customer_name"
                         type="text"
                         value={data.customer_name}
                         onChange={(e) => setData('customer_name', e.target.value)}
@@ -733,6 +734,7 @@ export default function PosIndex({
                 }`}
             >
                 <button
+                    id="btn_checkout_pos"
                     type="button"
                     onClick={handleCheckout}
                     disabled={processing || cart.length === 0 || isUnderpaid}

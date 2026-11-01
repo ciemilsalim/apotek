@@ -1,0 +1,928 @@
+{
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "scenes": {
+    "scene_01_intro_login": {
+      "text": "Halo Rekan-Rekan Staf Farmasi dan Operator, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita bersama-sama akan mempelajari cara menambahkan dan mengelola kategori obat secara rapi melalui tampilan layar tablet.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_155232_7bedc6\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 13336.0,
+      "words": [
+        {
+          "w": "Halo",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "Rekan-Rekan",
+          "s": 337.5,
+          "e": 800.0
+        },
+        {
+          "w": "Staf",
+          "s": 800.0,
+          "e": 1062.5
+        },
+        {
+          "w": "Farmasi",
+          "s": 1062.5,
+          "e": 1500.0
+        },
+        {
+          "w": "dan",
+          "s": 1500.0,
+          "e": 1637.5
+        },
+        {
+          "w": "Operator",
+          "s": 1637.5,
+          "e": 2287.5
+        },
+        {
+          "w": "selamat",
+          "s": 2562.5,
+          "e": 2912.5
+        },
+        {
+          "w": "datang",
+          "s": 2912.5,
+          "e": 3225.0
+        },
+        {
+          "w": "di",
+          "s": 3225.0,
+          "e": 3300.0
+        },
+        {
+          "w": "panduan",
+          "s": 3300.0,
+          "e": 3625.0
+        },
+        {
+          "w": "aplikasi",
+          "s": 3625.0,
+          "e": 4125.0
+        },
+        {
+          "w": "Apotek",
+          "s": 4125.0,
+          "e": 4487.5
+        },
+        {
+          "w": "Sehat",
+          "s": 4487.5,
+          "e": 4962.5
+        },
+        {
+          "w": "Hari",
+          "s": 6188.0,
+          "e": 6425.5
+        },
+        {
+          "w": "ini",
+          "s": 6425.5,
+          "e": 6725.5
+        },
+        {
+          "w": "kita",
+          "s": 6725.5,
+          "e": 6950.5
+        },
+        {
+          "w": "bersama-sama",
+          "s": 6950.5,
+          "e": 7588.0
+        },
+        {
+          "w": "akan",
+          "s": 7588.0,
+          "e": 7788.0
+        },
+        {
+          "w": "mempelajari",
+          "s": 7788.0,
+          "e": 8250.5
+        },
+        {
+          "w": "cara",
+          "s": 8250.5,
+          "e": 8438.0
+        },
+        {
+          "w": "menambahkan",
+          "s": 8438.0,
+          "e": 9050.5
+        },
+        {
+          "w": "dan",
+          "s": 9050.5,
+          "e": 9213.0
+        },
+        {
+          "w": "mengelola",
+          "s": 9213.0,
+          "e": 9563.0
+        },
+        {
+          "w": "kategori",
+          "s": 9563.0,
+          "e": 9963.0
+        },
+        {
+          "w": "obat",
+          "s": 9963.0,
+          "e": 10288.0
+        },
+        {
+          "w": "secara",
+          "s": 10288.0,
+          "e": 10625.5
+        },
+        {
+          "w": "rapi",
+          "s": 10625.5,
+          "e": 10925.5
+        },
+        {
+          "w": "melalui",
+          "s": 10925.5,
+          "e": 11263.0
+        },
+        {
+          "w": "tampilan",
+          "s": 11263.0,
+          "e": 11663.0
+        },
+        {
+          "w": "layar",
+          "s": 11663.0,
+          "e": 11925.5
+        },
+        {
+          "w": "tablet",
+          "s": 11925.5,
+          "e": 12488.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "a4ea575c34ceef2d19cda3965bb9c3a59e6be76812e3a268ec4cffa0b8e8a957"
+    },
+    "scene_02_nav_categories": {
+      "text": "Setelah berhasil masuk ke Beranda Utama, seluruh menu layanan apotek tersusun rapi untuk layar sentuh tablet. Silakan ketuk kartu menu Kategori Obat untuk membuka halaman pengelompokan jenis sediaan farmasi.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_155232_7bedc6\\audio\\scene_02_nav_categories.wav",
+      "duration_ms": 12500.0,
+      "words": [
+        {
+          "w": "Setelah",
+          "s": 112.5,
+          "e": 437.5
+        },
+        {
+          "w": "berhasil",
+          "s": 437.5,
+          "e": 812.5
+        },
+        {
+          "w": "masuk",
+          "s": 812.5,
+          "e": 1100.0
+        },
+        {
+          "w": "ke",
+          "s": 1100.0,
+          "e": 1162.5
+        },
+        {
+          "w": "Beranda",
+          "s": 1162.5,
+          "e": 1437.5
+        },
+        {
+          "w": "Utama",
+          "s": 1437.5,
+          "e": 2037.5
+        },
+        {
+          "w": "seluruh",
+          "s": 2337.5,
+          "e": 2700.0
+        },
+        {
+          "w": "menu",
+          "s": 2700.0,
+          "e": 2862.5
+        },
+        {
+          "w": "layanan",
+          "s": 2862.5,
+          "e": 3200.0
+        },
+        {
+          "w": "apotek",
+          "s": 3200.0,
+          "e": 3562.5
+        },
+        {
+          "w": "tersusun",
+          "s": 3562.5,
+          "e": 3975.0
+        },
+        {
+          "w": "rapi",
+          "s": 3975.0,
+          "e": 4300.0
+        },
+        {
+          "w": "untuk",
+          "s": 4300.0,
+          "e": 4550.0
+        },
+        {
+          "w": "layar",
+          "s": 4550.0,
+          "e": 4862.5
+        },
+        {
+          "w": "sentuh",
+          "s": 4862.5,
+          "e": 5162.5
+        },
+        {
+          "w": "tablet",
+          "s": 5162.5,
+          "e": 5675.0
+        },
+        {
+          "w": "Silakan",
+          "s": 6888.0,
+          "e": 7363.0
+        },
+        {
+          "w": "ketuk",
+          "s": 7363.0,
+          "e": 7550.5
+        },
+        {
+          "w": "kartu",
+          "s": 7550.5,
+          "e": 7800.5
+        },
+        {
+          "w": "menu",
+          "s": 7800.5,
+          "e": 7988.0
+        },
+        {
+          "w": "Kategori",
+          "s": 7988.0,
+          "e": 8375.5
+        },
+        {
+          "w": "Obat",
+          "s": 8375.5,
+          "e": 8750.5
+        },
+        {
+          "w": "untuk",
+          "s": 8750.5,
+          "e": 9025.5
+        },
+        {
+          "w": "membuka",
+          "s": 9025.5,
+          "e": 9350.5
+        },
+        {
+          "w": "halaman",
+          "s": 9350.5,
+          "e": 9725.5
+        },
+        {
+          "w": "pengelompokan",
+          "s": 9725.5,
+          "e": 10275.5
+        },
+        {
+          "w": "jenis",
+          "s": 10275.5,
+          "e": 10575.5
+        },
+        {
+          "w": "sediaan",
+          "s": 10575.5,
+          "e": 10963.0
+        },
+        {
+          "w": "farmasi",
+          "s": 10963.0,
+          "e": 11650.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "681f0ea2280b439a17f83dc33561413baaf2cb4def23df089b088b163b153004"
+    },
+    "scene_03_create_category_1": {
+      "text": "Pertama, kita akan menambahkan kategori obat baru, yaitu Obat Tetes Mata dan Telinga. Ketuk tombol Tambah Kategori di sudut kanan atas, lalu isi nama kategori beserta deskripsi singkat kegunaannya.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_155232_7bedc6\\audio\\scene_03_create_category_1.wav",
+      "duration_ms": 13076.0,
+      "words": [
+        {
+          "w": "Pertama",
+          "s": 112.5,
+          "e": 750.0
+        },
+        {
+          "w": "kita",
+          "s": 1050.0,
+          "e": 1262.5
+        },
+        {
+          "w": "akan",
+          "s": 1262.5,
+          "e": 1450.0
+        },
+        {
+          "w": "menambahkan",
+          "s": 1450.0,
+          "e": 1937.5
+        },
+        {
+          "w": "kategori",
+          "s": 1937.5,
+          "e": 2325.0
+        },
+        {
+          "w": "obat",
+          "s": 2325.0,
+          "e": 2587.5
+        },
+        {
+          "w": "baru",
+          "s": 2587.5,
+          "e": 3075.0
+        },
+        {
+          "w": "yaitu",
+          "s": 3350.0,
+          "e": 3700.0
+        },
+        {
+          "w": "Obat",
+          "s": 3700.0,
+          "e": 3937.5
+        },
+        {
+          "w": "Tetes",
+          "s": 3937.5,
+          "e": 4225.0
+        },
+        {
+          "w": "Mata",
+          "s": 4225.0,
+          "e": 4537.5
+        },
+        {
+          "w": "dan",
+          "s": 4537.5,
+          "e": 4725.0
+        },
+        {
+          "w": "Telinga",
+          "s": 4725.0,
+          "e": 5262.5
+        },
+        {
+          "w": "Ketuk",
+          "s": 6492.5,
+          "e": 6717.5
+        },
+        {
+          "w": "tombol",
+          "s": 6717.5,
+          "e": 6992.5
+        },
+        {
+          "w": "Tambah",
+          "s": 6992.5,
+          "e": 7230.0
+        },
+        {
+          "w": "Kategori",
+          "s": 7230.0,
+          "e": 7705.0
+        },
+        {
+          "w": "di",
+          "s": 7705.0,
+          "e": 7792.5
+        },
+        {
+          "w": "sudut",
+          "s": 7792.5,
+          "e": 8067.5
+        },
+        {
+          "w": "kanan",
+          "s": 8067.5,
+          "e": 8280.0
+        },
+        {
+          "w": "atas",
+          "s": 8280.0,
+          "e": 8805.0
+        },
+        {
+          "w": "lalu",
+          "s": 9117.5,
+          "e": 9317.5
+        },
+        {
+          "w": "isi",
+          "s": 9317.5,
+          "e": 9542.5
+        },
+        {
+          "w": "nama",
+          "s": 9542.5,
+          "e": 9730.0
+        },
+        {
+          "w": "kategori",
+          "s": 9730.0,
+          "e": 10167.5
+        },
+        {
+          "w": "beserta",
+          "s": 10167.5,
+          "e": 10567.5
+        },
+        {
+          "w": "deskripsi",
+          "s": 10567.5,
+          "e": 11080.0
+        },
+        {
+          "w": "singkat",
+          "s": 11080.0,
+          "e": 11430.0
+        },
+        {
+          "w": "kegunaannya",
+          "s": 11430.0,
+          "e": 12217.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "901cd683a5d347997e59cfc669f59ae3d460332c8212308bc0cf4c19b35093cb"
+    },
+    "scene_04_create_category_2": {
+      "text": "Kedua, mari kita tambahkan satu kategori lagi untuk kelompok Herbal dan Fitofarmaka. Buka kembali formulir Tambah Kategori, lengkapi nama serta catatan klasifikasinya, kemudian ketuk tombol Simpan Kategori.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_155232_7bedc6\\audio\\scene_04_create_category_2.wav",
+      "duration_ms": 13580.0,
+      "words": [
+        {
+          "w": "Kedua",
+          "s": 112.5,
+          "e": 675.0
+        },
+        {
+          "w": "mari",
+          "s": 975.0,
+          "e": 1187.5
+        },
+        {
+          "w": "kita",
+          "s": 1187.5,
+          "e": 1362.5
+        },
+        {
+          "w": "tambahkan",
+          "s": 1362.5,
+          "e": 1787.5
+        },
+        {
+          "w": "satu",
+          "s": 1787.5,
+          "e": 2037.5
+        },
+        {
+          "w": "kategori",
+          "s": 2037.5,
+          "e": 2412.5
+        },
+        {
+          "w": "lagi",
+          "s": 2412.5,
+          "e": 2737.5
+        },
+        {
+          "w": "untuk",
+          "s": 2737.5,
+          "e": 2950.0
+        },
+        {
+          "w": "kelompok",
+          "s": 2950.0,
+          "e": 3262.5
+        },
+        {
+          "w": "Herbal",
+          "s": 3262.5,
+          "e": 3712.5
+        },
+        {
+          "w": "dan",
+          "s": 3712.5,
+          "e": 3900.0
+        },
+        {
+          "w": "Fitofarmaka",
+          "s": 3900.0,
+          "e": 4787.5
+        },
+        {
+          "w": "Buka",
+          "s": 6012.5,
+          "e": 6262.5
+        },
+        {
+          "w": "kembali",
+          "s": 6262.5,
+          "e": 6562.5
+        },
+        {
+          "w": "formulir",
+          "s": 6562.5,
+          "e": 6987.5
+        },
+        {
+          "w": "Tambah",
+          "s": 6987.5,
+          "e": 7275.0
+        },
+        {
+          "w": "Kategori",
+          "s": 7275.0,
+          "e": 7962.5
+        },
+        {
+          "w": "lengkapi",
+          "s": 8237.5,
+          "e": 8637.5
+        },
+        {
+          "w": "nama",
+          "s": 8637.5,
+          "e": 8875.0
+        },
+        {
+          "w": "serta",
+          "s": 8875.0,
+          "e": 9175.0
+        },
+        {
+          "w": "catatan",
+          "s": 9175.0,
+          "e": 9562.5
+        },
+        {
+          "w": "klasifikasinya",
+          "s": 9562.5,
+          "e": 10562.5
+        },
+        {
+          "w": "kemudian",
+          "s": 10812.5,
+          "e": 11212.5
+        },
+        {
+          "w": "ketuk",
+          "s": 11212.5,
+          "e": 11425.0
+        },
+        {
+          "w": "tombol",
+          "s": 11425.0,
+          "e": 11737.5
+        },
+        {
+          "w": "Simpan",
+          "s": 11737.5,
+          "e": 12087.5
+        },
+        {
+          "w": "Kategori",
+          "s": 12087.5,
+          "e": 12737.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "caf0dfba9ce0a2da3f8ee8cab2d013caccb50a9af1fa3bf1b5ac08ede74ff4d9"
+    },
+    "scene_05_search_category": {
+      "text": "Bagus sekali, kedua kategori baru kini telah tampil pada tabel daftar kategori obat. Kita juga dapat memanfaatkan kolom pencarian di bagian atas untuk menemukan kategori tertentu secara cepat dan akurat.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_155232_7bedc6\\audio\\scene_05_search_category.wav",
+      "duration_ms": 12380.0,
+      "words": [
+        {
+          "w": "Bagus",
+          "s": 112.5,
+          "e": 400.0
+        },
+        {
+          "w": "sekali",
+          "s": 400.0,
+          "e": 962.5
+        },
+        {
+          "w": "kedua",
+          "s": 1250.0,
+          "e": 1537.5
+        },
+        {
+          "w": "kategori",
+          "s": 1537.5,
+          "e": 1925.0
+        },
+        {
+          "w": "baru",
+          "s": 1925.0,
+          "e": 2112.5
+        },
+        {
+          "w": "kini",
+          "s": 2112.5,
+          "e": 2375.0
+        },
+        {
+          "w": "telah",
+          "s": 2375.0,
+          "e": 2575.0
+        },
+        {
+          "w": "tampil",
+          "s": 2575.0,
+          "e": 2925.0
+        },
+        {
+          "w": "pada",
+          "s": 2925.0,
+          "e": 3112.5
+        },
+        {
+          "w": "tabel",
+          "s": 3112.5,
+          "e": 3412.5
+        },
+        {
+          "w": "daftar",
+          "s": 3412.5,
+          "e": 3775.0
+        },
+        {
+          "w": "kategori",
+          "s": 3775.0,
+          "e": 4187.5
+        },
+        {
+          "w": "obat",
+          "s": 4187.5,
+          "e": 4637.5
+        },
+        {
+          "w": "Kita",
+          "s": 5856.0,
+          "e": 6131.0
+        },
+        {
+          "w": "juga",
+          "s": 6131.0,
+          "e": 6368.5
+        },
+        {
+          "w": "dapat",
+          "s": 6368.5,
+          "e": 6606.0
+        },
+        {
+          "w": "memanfaatkan",
+          "s": 6606.0,
+          "e": 7206.0
+        },
+        {
+          "w": "kolom",
+          "s": 7206.0,
+          "e": 7418.5
+        },
+        {
+          "w": "pencarian",
+          "s": 7418.5,
+          "e": 7868.5
+        },
+        {
+          "w": "di",
+          "s": 7868.5,
+          "e": 7943.5
+        },
+        {
+          "w": "bagian",
+          "s": 7943.5,
+          "e": 8256.0
+        },
+        {
+          "w": "atas",
+          "s": 8256.0,
+          "e": 8656.0
+        },
+        {
+          "w": "untuk",
+          "s": 8656.0,
+          "e": 8918.5
+        },
+        {
+          "w": "menemukan",
+          "s": 8918.5,
+          "e": 9318.5
+        },
+        {
+          "w": "kategori",
+          "s": 9318.5,
+          "e": 9706.0
+        },
+        {
+          "w": "tertentu",
+          "s": 9706.0,
+          "e": 10168.5
+        },
+        {
+          "w": "secara",
+          "s": 10168.5,
+          "e": 10493.5
+        },
+        {
+          "w": "cepat",
+          "s": 10493.5,
+          "e": 10856.0
+        },
+        {
+          "w": "dan",
+          "s": 10856.0,
+          "e": 11031.0
+        },
+        {
+          "w": "akurat",
+          "s": 11031.0,
+          "e": 11543.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "27109dd2feaa0e284bc804046b6e0054d31cda129309b25d6b5adcb3e841e5d7"
+    },
+    "scene_06_closing": {
+      "text": "Pengelompokan kategori yang terstruktur akan memudahkan pencarian stok obat serta pelaporan inventaris apotek setiap hari. Terima kasih telah mengikuti panduan ini, dan selamat bertugas melayani kesehatan masyarakat.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261030_155232_7bedc6\\audio\\scene_06_closing.wav",
+      "duration_ms": 12472.0,
+      "words": [
+        {
+          "w": "Pengelompokan",
+          "s": 100.0,
+          "e": 687.5
+        },
+        {
+          "w": "kategori",
+          "s": 687.5,
+          "e": 1087.5
+        },
+        {
+          "w": "yang",
+          "s": 1087.5,
+          "e": 1187.5
+        },
+        {
+          "w": "terstruktur",
+          "s": 1187.5,
+          "e": 1725.0
+        },
+        {
+          "w": "akan",
+          "s": 1725.0,
+          "e": 1950.0
+        },
+        {
+          "w": "memudahkan",
+          "s": 1950.0,
+          "e": 2437.5
+        },
+        {
+          "w": "pencarian",
+          "s": 2437.5,
+          "e": 2825.0
+        },
+        {
+          "w": "stok",
+          "s": 2825.0,
+          "e": 3062.5
+        },
+        {
+          "w": "obat",
+          "s": 3062.5,
+          "e": 3400.0
+        },
+        {
+          "w": "serta",
+          "s": 3400.0,
+          "e": 3700.0
+        },
+        {
+          "w": "pelaporan",
+          "s": 3700.0,
+          "e": 4087.5
+        },
+        {
+          "w": "inventaris",
+          "s": 4087.5,
+          "e": 4575.0
+        },
+        {
+          "w": "apotek",
+          "s": 4575.0,
+          "e": 5000.0
+        },
+        {
+          "w": "setiap",
+          "s": 5000.0,
+          "e": 5337.5
+        },
+        {
+          "w": "hari",
+          "s": 5337.5,
+          "e": 5787.5
+        },
+        {
+          "w": "Terima",
+          "s": 7016.5,
+          "e": 7241.5
+        },
+        {
+          "w": "kasih",
+          "s": 7241.5,
+          "e": 7554.0
+        },
+        {
+          "w": "telah",
+          "s": 7554.0,
+          "e": 7729.0
+        },
+        {
+          "w": "mengikuti",
+          "s": 7729.0,
+          "e": 8091.5
+        },
+        {
+          "w": "panduan",
+          "s": 8091.5,
+          "e": 8416.5
+        },
+        {
+          "w": "ini",
+          "s": 8416.5,
+          "e": 8854.0
+        },
+        {
+          "w": "dan",
+          "s": 9166.5,
+          "e": 9379.0
+        },
+        {
+          "w": "selamat",
+          "s": 9379.0,
+          "e": 9716.5
+        },
+        {
+          "w": "bertugas",
+          "s": 9716.5,
+          "e": 10166.5
+        },
+        {
+          "w": "melayani",
+          "s": 10166.5,
+          "e": 10541.5
+        },
+        {
+          "w": "kesehatan",
+          "s": 10541.5,
+          "e": 11004.0
+        },
+        {
+          "w": "masyarakat",
+          "s": 11004.0,
+          "e": 11629.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "8e92b0f3a6436db5e4ecc8ec96daca81128105696a22e768b9c94538227cc45e"
+    }
+  }
+}

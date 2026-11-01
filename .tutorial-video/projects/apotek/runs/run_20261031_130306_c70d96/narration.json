@@ -1,0 +1,1118 @@
+{
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "scenes": {
+    "scene_01_intro_login_and_navigate": {
+      "text": "Halo Rekan-Rekan Manajemen dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari analisis Laporan Laba Rugi Apotek pada tampilan tablet, mencakup evaluasi omset, harga pokok penjualan, beban operasional, dan margin laba bersih.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_01_intro_login_and_navigate.wav",
+      "duration_ms": 17296.0,
+      "words": [
+        {
+          "w": "Halo",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "Rekan-Rekan",
+          "s": 337.5,
+          "e": 775.0
+        },
+        {
+          "w": "Manajemen",
+          "s": 775.0,
+          "e": 1300.0
+        },
+        {
+          "w": "dan",
+          "s": 1300.0,
+          "e": 1450.0
+        },
+        {
+          "w": "Staf",
+          "s": 1450.0,
+          "e": 1712.5
+        },
+        {
+          "w": "Apotek",
+          "s": 1712.5,
+          "e": 2050.0
+        },
+        {
+          "w": "Sehat",
+          "s": 2050.0,
+          "e": 2562.5
+        },
+        {
+          "w": "selamat",
+          "s": 2825.0,
+          "e": 3162.5
+        },
+        {
+          "w": "datang",
+          "s": 3162.5,
+          "e": 3487.5
+        },
+        {
+          "w": "di",
+          "s": 3487.5,
+          "e": 3562.5
+        },
+        {
+          "w": "panduan",
+          "s": 3562.5,
+          "e": 3887.5
+        },
+        {
+          "w": "aplikasi",
+          "s": 3887.5,
+          "e": 4387.5
+        },
+        {
+          "w": "Apotek",
+          "s": 4387.5,
+          "e": 4737.5
+        },
+        {
+          "w": "Sehat",
+          "s": 4737.5,
+          "e": 5225.0
+        },
+        {
+          "w": "Hari",
+          "s": 6464.5,
+          "e": 6652.0
+        },
+        {
+          "w": "ini",
+          "s": 6652.0,
+          "e": 6914.5
+        },
+        {
+          "w": "kita",
+          "s": 6914.5,
+          "e": 7102.0
+        },
+        {
+          "w": "akan",
+          "s": 7102.0,
+          "e": 7289.5
+        },
+        {
+          "w": "mempelajari",
+          "s": 7289.5,
+          "e": 7739.5
+        },
+        {
+          "w": "analisis",
+          "s": 7739.5,
+          "e": 8214.5
+        },
+        {
+          "w": "Laporan",
+          "s": 8214.5,
+          "e": 8564.5
+        },
+        {
+          "w": "Laba",
+          "s": 8564.5,
+          "e": 8802.0
+        },
+        {
+          "w": "Rugi",
+          "s": 8802.0,
+          "e": 8977.0
+        },
+        {
+          "w": "Apotek",
+          "s": 8977.0,
+          "e": 9389.5
+        },
+        {
+          "w": "pada",
+          "s": 9389.5,
+          "e": 9577.0
+        },
+        {
+          "w": "tampilan",
+          "s": 9577.0,
+          "e": 9952.0
+        },
+        {
+          "w": "tablet",
+          "s": 9952.0,
+          "e": 10477.0
+        },
+        {
+          "w": "mencakup",
+          "s": 10739.5,
+          "e": 11177.0
+        },
+        {
+          "w": "evaluasi",
+          "s": 11177.0,
+          "e": 11652.0
+        },
+        {
+          "w": "omset",
+          "s": 11652.0,
+          "e": 12164.5
+        },
+        {
+          "w": "harga",
+          "s": 12414.5,
+          "e": 12727.0
+        },
+        {
+          "w": "pokok",
+          "s": 12727.0,
+          "e": 12977.0
+        },
+        {
+          "w": "penjualan",
+          "s": 12977.0,
+          "e": 13639.5
+        },
+        {
+          "w": "beban",
+          "s": 13889.5,
+          "e": 14189.5
+        },
+        {
+          "w": "operasional",
+          "s": 14189.5,
+          "e": 14964.5
+        },
+        {
+          "w": "dan",
+          "s": 15164.5,
+          "e": 15389.5
+        },
+        {
+          "w": "margin",
+          "s": 15389.5,
+          "e": 15677.0
+        },
+        {
+          "w": "laba",
+          "s": 15677.0,
+          "e": 15902.0
+        },
+        {
+          "w": "bersih",
+          "s": 15902.0,
+          "e": 16452.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "151ddb721be38b769fdd98243dfe157288e6ea5a87f1583d75d117825dd2f369"
+    },
+    "scene_02_overview_financial_summary_cards": {
+      "text": "Pada bagian atas halaman, terdapat empat kartu ringkasan keuangan utama. Kartu pertama menampilkan total pendapatan penjualan bersih, diikuti harga pokok penjualan atau modal obat terjual, laba kotor beserta persentase margin kotor, dan laba operasional bersih apotek.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_02_overview_financial_summary_cards.wav",
+      "duration_ms": 16378.0,
+      "words": [
+        {
+          "w": "Pada",
+          "s": 112.5,
+          "e": 325.0
+        },
+        {
+          "w": "bagian",
+          "s": 325.0,
+          "e": 650.0
+        },
+        {
+          "w": "atas",
+          "s": 650.0,
+          "e": 912.5
+        },
+        {
+          "w": "halaman",
+          "s": 912.5,
+          "e": 1462.5
+        },
+        {
+          "w": "terdapat",
+          "s": 1787.5,
+          "e": 2225.0
+        },
+        {
+          "w": "empat",
+          "s": 2225.0,
+          "e": 2475.0
+        },
+        {
+          "w": "kartu",
+          "s": 2475.0,
+          "e": 2725.0
+        },
+        {
+          "w": "ringkasan",
+          "s": 2725.0,
+          "e": 3150.0
+        },
+        {
+          "w": "keuangan",
+          "s": 3150.0,
+          "e": 3512.5
+        },
+        {
+          "w": "utama",
+          "s": 3512.5,
+          "e": 4100.0
+        },
+        {
+          "w": "Kartu",
+          "s": 5306.5,
+          "e": 5594.0
+        },
+        {
+          "w": "pertama",
+          "s": 5594.0,
+          "e": 5944.0
+        },
+        {
+          "w": "menampilkan",
+          "s": 5944.0,
+          "e": 6469.0
+        },
+        {
+          "w": "total",
+          "s": 6469.0,
+          "e": 6756.5
+        },
+        {
+          "w": "pendapatan",
+          "s": 6756.5,
+          "e": 7206.5
+        },
+        {
+          "w": "penjualan",
+          "s": 7206.5,
+          "e": 7594.0
+        },
+        {
+          "w": "bersih",
+          "s": 7594.0,
+          "e": 8106.5
+        },
+        {
+          "w": "diikuti",
+          "s": 8381.5,
+          "e": 8819.0
+        },
+        {
+          "w": "harga",
+          "s": 8819.0,
+          "e": 9081.5
+        },
+        {
+          "w": "pokok",
+          "s": 9081.5,
+          "e": 9331.5
+        },
+        {
+          "w": "penjualan",
+          "s": 9331.5,
+          "e": 9794.0
+        },
+        {
+          "w": "atau",
+          "s": 9794.0,
+          "e": 9994.0
+        },
+        {
+          "w": "modal",
+          "s": 9994.0,
+          "e": 10256.5
+        },
+        {
+          "w": "obat",
+          "s": 10256.5,
+          "e": 10481.5
+        },
+        {
+          "w": "terjual",
+          "s": 10481.5,
+          "e": 11081.5
+        },
+        {
+          "w": "laba",
+          "s": 11356.5,
+          "e": 11619.0
+        },
+        {
+          "w": "kotor",
+          "s": 11619.0,
+          "e": 11881.5
+        },
+        {
+          "w": "beserta",
+          "s": 11881.5,
+          "e": 12256.5
+        },
+        {
+          "w": "persentase",
+          "s": 12256.5,
+          "e": 12744.0
+        },
+        {
+          "w": "margin",
+          "s": 12744.0,
+          "e": 12981.5
+        },
+        {
+          "w": "kotor",
+          "s": 12981.5,
+          "e": 13456.5
+        },
+        {
+          "w": "dan",
+          "s": 13744.0,
+          "e": 13956.5
+        },
+        {
+          "w": "laba",
+          "s": 13956.5,
+          "e": 14206.5
+        },
+        {
+          "w": "operasional",
+          "s": 14206.5,
+          "e": 14731.5
+        },
+        {
+          "w": "bersih",
+          "s": 14731.5,
+          "e": 15044.0
+        },
+        {
+          "w": "apotek",
+          "s": 15044.0,
+          "e": 15519.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "567a50e152ec1a3315d6565f264aec3849be108aca843fe6be30d5649a914cf1"
+    },
+    "scene_03_comprehensive_income_statement": {
+      "text": "Di bawahnya, tabel Laporan Laba Rugi Komprehensif menyajikan pembukuan akuntansi terstandar. Rincian disusun secara sistematis mulai dari pendapatan operasional obat, potongan diskon, kalkulasi HPP bahan farmasi, beban operasional apotek, hingga laba bersih akhir.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_03_comprehensive_income_statement.wav",
+      "duration_ms": 17146.0,
+      "words": [
+        {
+          "w": "Di",
+          "s": 112.5,
+          "e": 250.0
+        },
+        {
+          "w": "bawahnya",
+          "s": 250.0,
+          "e": 925.0
+        },
+        {
+          "w": "tabel",
+          "s": 1237.5,
+          "e": 1500.0
+        },
+        {
+          "w": "Laporan",
+          "s": 1500.0,
+          "e": 1837.5
+        },
+        {
+          "w": "Laba",
+          "s": 1837.5,
+          "e": 2050.0
+        },
+        {
+          "w": "Rugi",
+          "s": 2050.0,
+          "e": 2262.5
+        },
+        {
+          "w": "Komprehensif",
+          "s": 2262.5,
+          "e": 2950.0
+        },
+        {
+          "w": "menyajikan",
+          "s": 2950.0,
+          "e": 3450.0
+        },
+        {
+          "w": "pembukuan",
+          "s": 3450.0,
+          "e": 3900.0
+        },
+        {
+          "w": "akuntansi",
+          "s": 3900.0,
+          "e": 4450.0
+        },
+        {
+          "w": "terstandar",
+          "s": 4450.0,
+          "e": 5212.5
+        },
+        {
+          "w": "Rincian",
+          "s": 6410.5,
+          "e": 6798.0
+        },
+        {
+          "w": "disusun",
+          "s": 6798.0,
+          "e": 7173.0
+        },
+        {
+          "w": "secara",
+          "s": 7173.0,
+          "e": 7448.0
+        },
+        {
+          "w": "sistematis",
+          "s": 7448.0,
+          "e": 8073.0
+        },
+        {
+          "w": "mulai",
+          "s": 8073.0,
+          "e": 8335.5
+        },
+        {
+          "w": "dari",
+          "s": 8335.5,
+          "e": 8485.5
+        },
+        {
+          "w": "pendapatan",
+          "s": 8485.5,
+          "e": 8898.0
+        },
+        {
+          "w": "operasional",
+          "s": 8898.0,
+          "e": 9410.5
+        },
+        {
+          "w": "obat",
+          "s": 9410.5,
+          "e": 9898.0
+        },
+        {
+          "w": "potongan",
+          "s": 10160.5,
+          "e": 10523.0
+        },
+        {
+          "w": "diskon",
+          "s": 10523.0,
+          "e": 11060.5
+        },
+        {
+          "w": "kalkulasi",
+          "s": 11348.0,
+          "e": 11860.5
+        },
+        {
+          "w": "HPP",
+          "s": 11860.5,
+          "e": 12235.5
+        },
+        {
+          "w": "bahan",
+          "s": 12235.5,
+          "e": 12485.5
+        },
+        {
+          "w": "farmasi",
+          "s": 12485.5,
+          "e": 13160.5
+        },
+        {
+          "w": "beban",
+          "s": 13448.0,
+          "e": 13760.5
+        },
+        {
+          "w": "operasional",
+          "s": 13760.5,
+          "e": 14273.0
+        },
+        {
+          "w": "apotek",
+          "s": 14273.0,
+          "e": 14748.0
+        },
+        {
+          "w": "hingga",
+          "s": 14973.0,
+          "e": 15235.5
+        },
+        {
+          "w": "laba",
+          "s": 15235.5,
+          "e": 15510.5
+        },
+        {
+          "w": "bersih",
+          "s": 15510.5,
+          "e": 15798.0
+        },
+        {
+          "w": "akhir",
+          "s": 15798.0,
+          "e": 16298.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "a05cd2682cbde79ea19a08863ab7e1ebf39d9ccc901102638fba8682e5347b82"
+    },
+    "scene_04_top_profit_drivers_and_categories": {
+      "text": "Panel wawasan bisnis menampilkan lima produk obat penyumbang keuntungan terbesar, seperti Betadine dan Amoxicillin lengkap dengan persentase margin laba. Selain itu, tabel laba kotor berdasarkan kategori obat membantu apotek menentukan prioritas persediaan obat paling menguntungkan.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_04_top_profit_drivers_and_categories.wav",
+      "duration_ms": 16138.0,
+      "words": [
+        {
+          "w": "Panel",
+          "s": 112.5,
+          "e": 362.5
+        },
+        {
+          "w": "wawasan",
+          "s": 362.5,
+          "e": 725.0
+        },
+        {
+          "w": "bisnis",
+          "s": 725.0,
+          "e": 1112.5
+        },
+        {
+          "w": "menampilkan",
+          "s": 1112.5,
+          "e": 1600.0
+        },
+        {
+          "w": "lima",
+          "s": 1600.0,
+          "e": 1812.5
+        },
+        {
+          "w": "produk",
+          "s": 1812.5,
+          "e": 2087.5
+        },
+        {
+          "w": "obat",
+          "s": 2087.5,
+          "e": 2375.0
+        },
+        {
+          "w": "penyumbang",
+          "s": 2375.0,
+          "e": 2750.0
+        },
+        {
+          "w": "keuntungan",
+          "s": 2750.0,
+          "e": 3125.0
+        },
+        {
+          "w": "terbesar",
+          "s": 3125.0,
+          "e": 3725.0
+        },
+        {
+          "w": "seperti",
+          "s": 4012.5,
+          "e": 4350.0
+        },
+        {
+          "w": "Betadine",
+          "s": 4350.0,
+          "e": 4850.0
+        },
+        {
+          "w": "dan",
+          "s": 4850.0,
+          "e": 5012.5
+        },
+        {
+          "w": "Amoxicillin",
+          "s": 5012.5,
+          "e": 5587.5
+        },
+        {
+          "w": "lengkap",
+          "s": 5587.5,
+          "e": 5925.0
+        },
+        {
+          "w": "dengan",
+          "s": 5925.0,
+          "e": 6175.0
+        },
+        {
+          "w": "persentase",
+          "s": 6175.0,
+          "e": 6700.0
+        },
+        {
+          "w": "margin",
+          "s": 6700.0,
+          "e": 7000.0
+        },
+        {
+          "w": "laba",
+          "s": 7000.0,
+          "e": 7487.5
+        },
+        {
+          "w": "Selain",
+          "s": 8690.5,
+          "e": 8965.5
+        },
+        {
+          "w": "itu",
+          "s": 8965.5,
+          "e": 9440.5
+        },
+        {
+          "w": "tabel",
+          "s": 9765.5,
+          "e": 10040.5
+        },
+        {
+          "w": "laba",
+          "s": 10040.5,
+          "e": 10228.0
+        },
+        {
+          "w": "kotor",
+          "s": 10228.0,
+          "e": 10540.5
+        },
+        {
+          "w": "berdasarkan",
+          "s": 10540.5,
+          "e": 11128.0
+        },
+        {
+          "w": "kategori",
+          "s": 11128.0,
+          "e": 11515.5
+        },
+        {
+          "w": "obat",
+          "s": 11515.5,
+          "e": 11840.5
+        },
+        {
+          "w": "membantu",
+          "s": 11840.5,
+          "e": 12153.0
+        },
+        {
+          "w": "apotek",
+          "s": 12153.0,
+          "e": 12540.5
+        },
+        {
+          "w": "menentukan",
+          "s": 12540.5,
+          "e": 12978.0
+        },
+        {
+          "w": "prioritas",
+          "s": 12978.0,
+          "e": 13428.0
+        },
+        {
+          "w": "persediaan",
+          "s": 13428.0,
+          "e": 13953.0
+        },
+        {
+          "w": "obat",
+          "s": 13953.0,
+          "e": 14265.5
+        },
+        {
+          "w": "paling",
+          "s": 14265.5,
+          "e": 14528.0
+        },
+        {
+          "w": "menguntungkan",
+          "s": 14528.0,
+          "e": 15290.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "2f33d90102ee2eb9927ed0bd8e640d020ff5f84b721a6f2c6a9979b17a1fe993"
+    },
+    "scene_05_filter_period_selection": {
+      "text": "Kita dapat menyesuaikan periode evaluasi laba rugi secara dinamis. Ketuk tombol Harian untuk melihat rekapitulasi laba rugi transaksi hari ini, atau kembali ke Bulanan untuk memantau performa keuangan sepanjang bulan berjalan.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_05_filter_period_selection.wav",
+      "duration_ms": 13372.0,
+      "words": [
+        {
+          "w": "Kita",
+          "s": 100.0,
+          "e": 400.0
+        },
+        {
+          "w": "dapat",
+          "s": 400.0,
+          "e": 650.0
+        },
+        {
+          "w": "menyesuaikan",
+          "s": 650.0,
+          "e": 1287.5
+        },
+        {
+          "w": "periode",
+          "s": 1287.5,
+          "e": 1675.0
+        },
+        {
+          "w": "evaluasi",
+          "s": 1675.0,
+          "e": 2187.5
+        },
+        {
+          "w": "laba",
+          "s": 2187.5,
+          "e": 2400.0
+        },
+        {
+          "w": "rugi",
+          "s": 2400.0,
+          "e": 2712.5
+        },
+        {
+          "w": "secara",
+          "s": 2712.5,
+          "e": 3050.0
+        },
+        {
+          "w": "dinamis",
+          "s": 3050.0,
+          "e": 3700.0
+        },
+        {
+          "w": "Ketuk",
+          "s": 4868.5,
+          "e": 5093.5
+        },
+        {
+          "w": "tombol",
+          "s": 5093.5,
+          "e": 5343.5
+        },
+        {
+          "w": "Harian",
+          "s": 5343.5,
+          "e": 5706.0
+        },
+        {
+          "w": "untuk",
+          "s": 5706.0,
+          "e": 5918.5
+        },
+        {
+          "w": "melihat",
+          "s": 5918.5,
+          "e": 6218.5
+        },
+        {
+          "w": "rekapitulasi",
+          "s": 6218.5,
+          "e": 6843.5
+        },
+        {
+          "w": "laba",
+          "s": 6843.5,
+          "e": 7056.0
+        },
+        {
+          "w": "rugi",
+          "s": 7056.0,
+          "e": 7281.0
+        },
+        {
+          "w": "transaksi",
+          "s": 7281.0,
+          "e": 7793.5
+        },
+        {
+          "w": "hari",
+          "s": 7793.5,
+          "e": 7943.5
+        },
+        {
+          "w": "ini",
+          "s": 7943.5,
+          "e": 8368.5
+        },
+        {
+          "w": "atau",
+          "s": 8668.5,
+          "e": 8906.0
+        },
+        {
+          "w": "kembali",
+          "s": 8906.0,
+          "e": 9218.5
+        },
+        {
+          "w": "ke",
+          "s": 9218.5,
+          "e": 9293.5
+        },
+        {
+          "w": "Bulanan",
+          "s": 9293.5,
+          "e": 9681.0
+        },
+        {
+          "w": "untuk",
+          "s": 9681.0,
+          "e": 9906.0
+        },
+        {
+          "w": "memantau",
+          "s": 9906.0,
+          "e": 10293.5
+        },
+        {
+          "w": "performa",
+          "s": 10293.5,
+          "e": 10731.0
+        },
+        {
+          "w": "keuangan",
+          "s": 10731.0,
+          "e": 11156.0
+        },
+        {
+          "w": "sepanjang",
+          "s": 11156.0,
+          "e": 11631.0
+        },
+        {
+          "w": "bulan",
+          "s": 11631.0,
+          "e": 11868.5
+        },
+        {
+          "w": "berjalan",
+          "s": 11868.5,
+          "e": 12518.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "bd375b43327ccc655ec31761d13865798475842985c19833091c6577ed9f56ec"
+    },
+    "scene_06_export_pdf_and_excel": {
+      "text": "Untuk pelaporan kepada pemilik sarana apotek atau investor, ketuk tombol Ekspor PDF di sudut kanan atas untuk mencetak dokumen laba rugi resmi. Anda juga dapat memilih Ekspor Excel untuk analisis data lanjutan. Pengelolaan laporan laba rugi selesai.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_130306_c70d96\\audio\\scene_06_export_pdf_and_excel.wav",
+      "duration_ms": 15754.0,
+      "words": [
+        {
+          "w": "Untuk",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "pelaporan",
+          "s": 337.5,
+          "e": 737.5
+        },
+        {
+          "w": "kepada",
+          "s": 737.5,
+          "e": 1000.0
+        },
+        {
+          "w": "pemilik",
+          "s": 1000.0,
+          "e": 1287.5
+        },
+        {
+          "w": "sarana",
+          "s": 1287.5,
+          "e": 1575.0
+        },
+        {
+          "w": "apotek",
+          "s": 1575.0,
+          "e": 1975.0
+        },
+        {
+          "w": "atau",
+          "s": 1975.0,
+          "e": 2175.0
+        },
+        {
+          "w": "investor",
+          "s": 2175.0,
+          "e": 2837.5
+        },
+        {
+          "w": "ketuk",
+          "s": 3137.5,
+          "e": 3375.0
+        },
+        {
+          "w": "tombol",
+          "s": 3375.0,
+          "e": 3637.5
+        },
+        {
+          "w": "Ekspor",
+          "s": 3637.5,
+          "e": 3937.5
+        },
+        {
+          "w": "PDF",
+          "s": 3937.5,
+          "e": 4387.5
+        },
+        {
+          "w": "di",
+          "s": 4387.5,
+          "e": 4462.5
+        },
+        {
+          "w": "sudut",
+          "s": 4462.5,
+          "e": 4712.5
+        },
+        {
+          "w": "kanan",
+          "s": 4712.5,
+          "e": 5012.5
+        },
+        {
+          "w": "atas",
+          "s": 5012.5,
+          "e": 5362.5
+        },
+        {
+          "w": "untuk",
+          "s": 5362.5,
+          "e": 5575.0
+        },
+        {
+          "w": "mencetak",
+          "s": 5575.0,
+          "e": 5950.0
+        },
+        {
+          "w": "dokumen",
+          "s": 5950.0,
+          "e": 6325.0
+        },
+        {
+          "w": "laba",
+          "s": 6325.0,
+          "e": 6587.5
+        },
+        {
+          "w": "rugi",
+          "s": 6587.5,
+          "e": 6800.0
+        },
+        {
+          "w": "resmi",
+          "s": 6800.0,
+          "e": 7300.0
+        },
+        {
+          "w": "Anda",
+          "s": 8486.0,
+          "e": 8761.0
+        },
+        {
+          "w": "juga",
+          "s": 8761.0,
+          "e": 8998.5
+        },
+        {
+          "w": "dapat",
+          "s": 8998.5,
+          "e": 9248.5
+        },
+        {
+          "w": "memilih",
+          "s": 9248.5,
+          "e": 9536.0
+        },
+        {
+          "w": "Ekspor",
+          "s": 9536.0,
+          "e": 9873.5
+        },
+        {
+          "w": "Excel",
+          "s": 9873.5,
+          "e": 10273.5
+        },
+        {
+          "w": "untuk",
+          "s": 10273.5,
+          "e": 10523.5
+        },
+        {
+          "w": "analisis",
+          "s": 10523.5,
+          "e": 11048.5
+        },
+        {
+          "w": "data",
+          "s": 11048.5,
+          "e": 11286.0
+        },
+        {
+          "w": "lanjutan",
+          "s": 11286.0,
+          "e": 11936.0
+        },
+        {
+          "w": "Pengelolaan",
+          "s": 12773.5,
+          "e": 13361.0
+        },
+        {
+          "w": "laporan",
+          "s": 13361.0,
+          "e": 13736.0
+        },
+        {
+          "w": "laba",
+          "s": 13736.0,
+          "e": 13961.0
+        },
+        {
+          "w": "rugi",
+          "s": 13961.0,
+          "e": 14223.5
+        },
+        {
+          "w": "selesai",
+          "s": 14223.5,
+          "e": 14898.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "a13e12d6e13f67083441fe2438d25c0d0c6b379f76510aaae09139f0d15b2520"
+    }
+  }
+}

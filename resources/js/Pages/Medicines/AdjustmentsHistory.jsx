@@ -79,14 +79,14 @@ export default function AdjustmentsHistory({ adjustments, filters }) {
                     <table className="min-w-full text-left text-xs">
                         <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                             <tr>
-                                <th className="px-5 py-3.5">Waktu</th>
-                                <th className="px-5 py-3.5">Obat</th>
-                                <th className="px-5 py-3.5">No. Batch</th>
-                                <th className="px-5 py-3.5">Jenis Mutasi</th>
-                                <th className="px-5 py-3.5 text-center">Jumlah</th>
-                                <th className="px-5 py-3.5 text-center">Sebelum &gt; Sesudah</th>
-                                <th className="px-5 py-3.5">Keterangan</th>
-                                <th className="px-5 py-3.5">Petugas</th>
+                                <th className="px-3 lg:px-4 py-3.5">Waktu</th>
+                                <th className="px-2.5 lg:px-4 py-3.5">Obat</th>
+                                <th className="hidden lg:table-cell px-4 py-3.5">No. Batch</th>
+                                <th className="px-2.5 lg:px-4 py-3.5">Jenis Mutasi</th>
+                                <th className="px-2.5 lg:px-4 py-3.5 text-center">Jumlah</th>
+                                <th className="hidden lg:table-cell px-4 py-3.5 text-center">Sebelum &gt; Sesudah</th>
+                                <th className="px-2.5 lg:px-4 py-3.5">Keterangan</th>
+                                <th className="px-2.5 lg:px-4 py-3.5">Petugas</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
@@ -101,7 +101,7 @@ export default function AdjustmentsHistory({ adjustments, filters }) {
                                             key={adj.id}
                                             className="hover:bg-slate-50/80 transition-colors duration-150"
                                         >
-                                            <td className="px-5 py-3.5 text-slate-500 whitespace-nowrap">
+                                            <td className="px-3 lg:px-4 py-3 text-slate-500 whitespace-nowrap">
                                                 {new Date(adj.created_at).toLocaleString('id-ID', {
                                                     day: '2-digit',
                                                     month: '2-digit',
@@ -110,15 +110,20 @@ export default function AdjustmentsHistory({ adjustments, filters }) {
                                                     minute: '2-digit',
                                                 })}
                                             </td>
-                                            <td className="px-5 py-3.5">
+                                            <td className="px-2.5 lg:px-4 py-3">
                                                 <div className="font-extrabold text-sm text-slate-900">
                                                     {adj.medicine?.name || 'Obat Dihapus'}
                                                 </div>
-                                                <div className="font-mono text-[10px] text-red-600">
-                                                    {adj.medicine?.code}
+                                                <div className="flex items-center gap-1.5 font-mono text-[10px] text-red-600">
+                                                    <span>{adj.medicine?.code}</span>
+                                                    {batchNo && (
+                                                        <span className="lg:hidden text-slate-500 font-sans">
+                                                            • Batch: {batchNo}
+                                                        </span>
+                                                    )}
                                                 </div>
                                             </td>
-                                            <td className="px-5 py-3.5">
+                                            <td className="hidden lg:table-cell px-4 py-3">
                                                 {batchNo ? (
                                                     <span className="inline-block rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-800 border border-slate-200/60">
                                                         {batchNo}
@@ -127,9 +132,9 @@ export default function AdjustmentsHistory({ adjustments, filters }) {
                                                     <span className="text-slate-400 font-mono text-[11px]">-</span>
                                                 )}
                                             </td>
-                                            <td className="px-5 py-3.5">
+                                            <td className="px-2.5 lg:px-4 py-3">
                                                 <span
-                                                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                                                    className={`inline-flex items-center gap-1 rounded-full px-2 lg:px-2.5 py-0.5 text-[10px] font-bold uppercase ${
                                                         isAdd
                                                             ? 'bg-green-100 text-green-800 border border-green-200'
                                                             : isSub
@@ -149,7 +154,7 @@ export default function AdjustmentsHistory({ adjustments, filters }) {
                                                     </span>
                                                 </span>
                                             </td>
-                                            <td className="px-5 py-3.5 text-center font-bold">
+                                            <td className="px-2.5 lg:px-4 py-3 text-center font-bold">
                                                 <span
                                                     className={
                                                         isAdd
@@ -163,16 +168,16 @@ export default function AdjustmentsHistory({ adjustments, filters }) {
                                                     {adj.quantity} {adj.medicine?.unit}
                                                 </span>
                                             </td>
-                                            <td className="px-5 py-3.5 text-center text-slate-500 font-mono">
+                                            <td className="hidden lg:table-cell px-4 py-3 text-center text-slate-500 font-mono">
                                                 {adj.stock_before} &rarr;{' '}
                                                 <strong className="text-slate-900">
                                                     {adj.stock_after}
                                                 </strong>
                                             </td>
-                                            <td className="px-5 py-3.5 text-slate-600 max-w-xs truncate">
+                                            <td className="px-2.5 lg:px-4 py-3 text-slate-600 max-w-[140px] lg:max-w-xs truncate">
                                                 {adj.notes || '-'}
                                             </td>
-                                            <td className="px-5 py-3.5 text-slate-700 font-medium">
+                                            <td className="px-2.5 lg:px-4 py-3 text-slate-700 font-medium whitespace-nowrap">
                                                 {adj.user?.name || '-'}
                                             </td>
                                         </tr>

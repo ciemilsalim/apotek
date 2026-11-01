@@ -1,0 +1,1048 @@
+{
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "scenes": {
+    "scene_01_intro_login_kasir": {
+      "text": "Halo Rekan-Rekan Kasir Apotek Sehat. Pada panduan kali ini, kita akan mempelajari cara melakukan penebusan resep dokter di kasir penjualan menggunakan tampilan tablet. Pertama, masuk ke sistem menggunakan akun kasir.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_080756_3b5bc6\\audio\\scene_01_intro_login_kasir.wav",
+      "duration_ms": 14440.0,
+      "words": [
+        {
+          "w": "Halo",
+          "s": 100.0,
+          "e": 387.5
+        },
+        {
+          "w": "Rekan-Rekan",
+          "s": 387.5,
+          "e": 937.5
+        },
+        {
+          "w": "Kasir",
+          "s": 937.5,
+          "e": 1275.0
+        },
+        {
+          "w": "Apotek",
+          "s": 1275.0,
+          "e": 1650.0
+        },
+        {
+          "w": "Sehat",
+          "s": 1650.0,
+          "e": 2187.5
+        },
+        {
+          "w": "Pada",
+          "s": 3037.5,
+          "e": 3250.0
+        },
+        {
+          "w": "panduan",
+          "s": 3250.0,
+          "e": 3587.5
+        },
+        {
+          "w": "kali",
+          "s": 3587.5,
+          "e": 3750.0
+        },
+        {
+          "w": "ini",
+          "s": 3750.0,
+          "e": 4200.0
+        },
+        {
+          "w": "kita",
+          "s": 4525.0,
+          "e": 4737.5
+        },
+        {
+          "w": "akan",
+          "s": 4737.5,
+          "e": 4925.0
+        },
+        {
+          "w": "mempelajari",
+          "s": 4925.0,
+          "e": 5425.0
+        },
+        {
+          "w": "cara",
+          "s": 5425.0,
+          "e": 5625.0
+        },
+        {
+          "w": "melakukan",
+          "s": 5625.0,
+          "e": 6075.0
+        },
+        {
+          "w": "penebusan",
+          "s": 6075.0,
+          "e": 6525.0
+        },
+        {
+          "w": "resep",
+          "s": 6525.0,
+          "e": 6787.5
+        },
+        {
+          "w": "dokter",
+          "s": 6787.5,
+          "e": 7175.0
+        },
+        {
+          "w": "di",
+          "s": 7175.0,
+          "e": 7287.5
+        },
+        {
+          "w": "kasir",
+          "s": 7287.5,
+          "e": 7562.5
+        },
+        {
+          "w": "penjualan",
+          "s": 7562.5,
+          "e": 8012.5
+        },
+        {
+          "w": "menggunakan",
+          "s": 8012.5,
+          "e": 8537.5
+        },
+        {
+          "w": "tampilan",
+          "s": 8537.5,
+          "e": 8937.5
+        },
+        {
+          "w": "tablet",
+          "s": 8937.5,
+          "e": 9450.0
+        },
+        {
+          "w": "Pertama",
+          "s": 10676.0,
+          "e": 11363.5
+        },
+        {
+          "w": "masuk",
+          "s": 11676.0,
+          "e": 11976.0
+        },
+        {
+          "w": "ke",
+          "s": 11976.0,
+          "e": 12026.0
+        },
+        {
+          "w": "sistem",
+          "s": 12026.0,
+          "e": 12351.0
+        },
+        {
+          "w": "menggunakan",
+          "s": 12351.0,
+          "e": 12813.5
+        },
+        {
+          "w": "akun",
+          "s": 12813.5,
+          "e": 13063.5
+        },
+        {
+          "w": "kasir",
+          "s": 13063.5,
+          "e": 13588.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "a5e6e0c4414f368593869e4b169715687db222fe4ac3bfcdc543b260805219af"
+    },
+    "scene_02_pos_open_tebus_resep_modal": {
+      "text": "Pada antarmuka kasir tablet, perhatikan tombol Tebus Resep di bagian atas. Tombol ini dilengkapi indikator angka hijau yang menandakan adanya resep dokter yang siap dilayani. Klik tombol Tebus Resep untuk membuka daftar resep.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_080756_3b5bc6\\audio\\scene_02_pos_open_tebus_resep_modal.wav",
+      "duration_ms": 14588.0,
+      "words": [
+        {
+          "w": "Pada",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "antarmuka",
+          "s": 337.5,
+          "e": 762.5
+        },
+        {
+          "w": "kasir",
+          "s": 762.5,
+          "e": 1025.0
+        },
+        {
+          "w": "tablet",
+          "s": 1025.0,
+          "e": 1575.0
+        },
+        {
+          "w": "perhatikan",
+          "s": 1862.5,
+          "e": 2350.0
+        },
+        {
+          "w": "tombol",
+          "s": 2350.0,
+          "e": 2625.0
+        },
+        {
+          "w": "Tebus",
+          "s": 2625.0,
+          "e": 2875.0
+        },
+        {
+          "w": "Resep",
+          "s": 2875.0,
+          "e": 3200.0
+        },
+        {
+          "w": "di",
+          "s": 3200.0,
+          "e": 3300.0
+        },
+        {
+          "w": "bagian",
+          "s": 3300.0,
+          "e": 3637.5
+        },
+        {
+          "w": "atas",
+          "s": 3637.5,
+          "e": 4187.5
+        },
+        {
+          "w": "Tombol",
+          "s": 5390.0,
+          "e": 5665.0
+        },
+        {
+          "w": "ini",
+          "s": 5665.0,
+          "e": 5902.5
+        },
+        {
+          "w": "dilengkapi",
+          "s": 5902.5,
+          "e": 6327.5
+        },
+        {
+          "w": "indikator",
+          "s": 6327.5,
+          "e": 6752.5
+        },
+        {
+          "w": "angka",
+          "s": 6752.5,
+          "e": 6965.0
+        },
+        {
+          "w": "hijau",
+          "s": 6965.0,
+          "e": 7365.0
+        },
+        {
+          "w": "yang",
+          "s": 7365.0,
+          "e": 7502.5
+        },
+        {
+          "w": "menandakan",
+          "s": 7502.5,
+          "e": 8002.5
+        },
+        {
+          "w": "adanya",
+          "s": 8002.5,
+          "e": 8315.0
+        },
+        {
+          "w": "resep",
+          "s": 8315.0,
+          "e": 8577.5
+        },
+        {
+          "w": "dokter",
+          "s": 8577.5,
+          "e": 8940.0
+        },
+        {
+          "w": "yang",
+          "s": 8940.0,
+          "e": 9115.0
+        },
+        {
+          "w": "siap",
+          "s": 9115.0,
+          "e": 9365.0
+        },
+        {
+          "w": "dilayani",
+          "s": 9365.0,
+          "e": 10040.0
+        },
+        {
+          "w": "Klik",
+          "s": 11232.0,
+          "e": 11457.0
+        },
+        {
+          "w": "tombol",
+          "s": 11457.0,
+          "e": 11757.0
+        },
+        {
+          "w": "Tebus",
+          "s": 11757.0,
+          "e": 12019.5
+        },
+        {
+          "w": "Resep",
+          "s": 12019.5,
+          "e": 12357.0
+        },
+        {
+          "w": "untuk",
+          "s": 12357.0,
+          "e": 12607.0
+        },
+        {
+          "w": "membuka",
+          "s": 12607.0,
+          "e": 12957.0
+        },
+        {
+          "w": "daftar",
+          "s": 12957.0,
+          "e": 13294.5
+        },
+        {
+          "w": "resep",
+          "s": 13294.5,
+          "e": 13744.5
+        }
+      ],
+      "segments_count": 3,
+      "sha256": "6851ddce2c7091e49dfecc71b60b745d78793006c26453cde0c6e462890941b1"
+    },
+    "scene_03_review_prescription_modal": {
+      "text": "Modal ini menampilkan daftar resep aktif. Di sini terlihat nomor resep RSP-20261031-0001 untuk pasien Ananda Rizky Pratama dari dokter spesialis anak Hendra Setiawan. Status resep ini Siap Ditebus dengan formula obat racikan puyer serta sirup.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_080756_3b5bc6\\audio\\scene_03_review_prescription_modal.wav",
+      "duration_ms": 18266.0,
+      "words": [
+        {
+          "w": "Modal",
+          "s": 100.0,
+          "e": 400.0
+        },
+        {
+          "w": "ini",
+          "s": 400.0,
+          "e": 637.5
+        },
+        {
+          "w": "menampilkan",
+          "s": 637.5,
+          "e": 1212.5
+        },
+        {
+          "w": "daftar",
+          "s": 1212.5,
+          "e": 1562.5
+        },
+        {
+          "w": "resep",
+          "s": 1562.5,
+          "e": 1862.5
+        },
+        {
+          "w": "aktif",
+          "s": 1862.5,
+          "e": 2462.5
+        },
+        {
+          "w": "Di",
+          "s": 3662.0,
+          "e": 3824.5
+        },
+        {
+          "w": "sini",
+          "s": 3824.5,
+          "e": 4087.0
+        },
+        {
+          "w": "terlihat",
+          "s": 4087.0,
+          "e": 4462.0
+        },
+        {
+          "w": "nomor",
+          "s": 4462.0,
+          "e": 4649.5
+        },
+        {
+          "w": "resep",
+          "s": 4649.5,
+          "e": 4924.5
+        },
+        {
+          "w": "RSP-20261031-0001",
+          "s": 4924.5,
+          "e": 8437.0
+        },
+        {
+          "w": "untuk",
+          "s": 8437.0,
+          "e": 8674.5
+        },
+        {
+          "w": "pasien",
+          "s": 8674.5,
+          "e": 8999.5
+        },
+        {
+          "w": "Ananda",
+          "s": 8999.5,
+          "e": 9299.5
+        },
+        {
+          "w": "Rizky",
+          "s": 9299.5,
+          "e": 9562.0
+        },
+        {
+          "w": "Pratama",
+          "s": 9562.0,
+          "e": 10024.5
+        },
+        {
+          "w": "dari",
+          "s": 10024.5,
+          "e": 10187.0
+        },
+        {
+          "w": "dokter",
+          "s": 10187.0,
+          "e": 10487.0
+        },
+        {
+          "w": "spesialis",
+          "s": 10487.0,
+          "e": 11012.0
+        },
+        {
+          "w": "anak",
+          "s": 11012.0,
+          "e": 11249.5
+        },
+        {
+          "w": "Hendra",
+          "s": 11249.5,
+          "e": 11512.0
+        },
+        {
+          "w": "Setiawan",
+          "s": 11512.0,
+          "e": 12224.5
+        },
+        {
+          "w": "Status",
+          "s": 13446.0,
+          "e": 13858.5
+        },
+        {
+          "w": "resep",
+          "s": 13858.5,
+          "e": 14121.0
+        },
+        {
+          "w": "ini",
+          "s": 14121.0,
+          "e": 14433.5
+        },
+        {
+          "w": "Siap",
+          "s": 14433.5,
+          "e": 14646.0
+        },
+        {
+          "w": "Ditebus",
+          "s": 14646.0,
+          "e": 15058.5
+        },
+        {
+          "w": "dengan",
+          "s": 15058.5,
+          "e": 15258.5
+        },
+        {
+          "w": "formula",
+          "s": 15258.5,
+          "e": 15608.5
+        },
+        {
+          "w": "obat",
+          "s": 15608.5,
+          "e": 15883.5
+        },
+        {
+          "w": "racikan",
+          "s": 15883.5,
+          "e": 16271.0
+        },
+        {
+          "w": "puyer",
+          "s": 16271.0,
+          "e": 16608.5
+        },
+        {
+          "w": "serta",
+          "s": 16608.5,
+          "e": 16908.5
+        },
+        {
+          "w": "sirup",
+          "s": 16908.5,
+          "e": 17421.0
+        }
+      ],
+      "segments_count": 3,
+      "sha256": "300a71a35156b3106af739b9c5675f50f096c0e8896bd038b52403f630da91ef"
+    },
+    "scene_04_load_prescription_to_cart": {
+      "text": "Klik tombol Muat ke Kasir. Sistem secara otomatis memindahkan seluruh item obat ke keranjang penjualan, menampilkan banner resep aktif, dan mengisi nama pasien secara instan tanpa perlu input manual.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_080756_3b5bc6\\audio\\scene_04_load_prescription_to_cart.wav",
+      "duration_ms": 12508.0,
+      "words": [
+        {
+          "w": "Klik",
+          "s": 100.0,
+          "e": 350.0
+        },
+        {
+          "w": "tombol",
+          "s": 350.0,
+          "e": 687.5
+        },
+        {
+          "w": "Muat",
+          "s": 687.5,
+          "e": 937.5
+        },
+        {
+          "w": "ke",
+          "s": 937.5,
+          "e": 1025.0
+        },
+        {
+          "w": "Kasir",
+          "s": 1025.0,
+          "e": 1587.5
+        },
+        {
+          "w": "Sistem",
+          "s": 2756.5,
+          "e": 3119.0
+        },
+        {
+          "w": "secara",
+          "s": 3119.0,
+          "e": 3394.0
+        },
+        {
+          "w": "otomatis",
+          "s": 3394.0,
+          "e": 3881.5
+        },
+        {
+          "w": "memindahkan",
+          "s": 3881.5,
+          "e": 4369.0
+        },
+        {
+          "w": "seluruh",
+          "s": 4369.0,
+          "e": 4681.5
+        },
+        {
+          "w": "item",
+          "s": 4681.5,
+          "e": 4931.5
+        },
+        {
+          "w": "obat",
+          "s": 4931.5,
+          "e": 5256.5
+        },
+        {
+          "w": "ke",
+          "s": 5256.5,
+          "e": 5331.5
+        },
+        {
+          "w": "keranjang",
+          "s": 5331.5,
+          "e": 5694.0
+        },
+        {
+          "w": "penjualan",
+          "s": 5694.0,
+          "e": 6369.0
+        },
+        {
+          "w": "menampilkan",
+          "s": 6656.5,
+          "e": 7194.0
+        },
+        {
+          "w": "banner",
+          "s": 7194.0,
+          "e": 7431.5
+        },
+        {
+          "w": "resep",
+          "s": 7431.5,
+          "e": 7694.0
+        },
+        {
+          "w": "aktif",
+          "s": 7694.0,
+          "e": 8206.5
+        },
+        {
+          "w": "dan",
+          "s": 8494.0,
+          "e": 8694.0
+        },
+        {
+          "w": "mengisi",
+          "s": 8694.0,
+          "e": 8994.0
+        },
+        {
+          "w": "nama",
+          "s": 8994.0,
+          "e": 9169.0
+        },
+        {
+          "w": "pasien",
+          "s": 9169.0,
+          "e": 9519.0
+        },
+        {
+          "w": "secara",
+          "s": 9519.0,
+          "e": 9781.5
+        },
+        {
+          "w": "instan",
+          "s": 9781.5,
+          "e": 10231.5
+        },
+        {
+          "w": "tanpa",
+          "s": 10231.5,
+          "e": 10519.0
+        },
+        {
+          "w": "perlu",
+          "s": 10519.0,
+          "e": 10781.5
+        },
+        {
+          "w": "input",
+          "s": 10781.5,
+          "e": 11094.0
+        },
+        {
+          "w": "manual",
+          "s": 11094.0,
+          "e": 11669.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "0c38499a8489441f71aabfa80455893e3fb1d4f4496d3cd76d030f3bd08ff84d"
+    },
+    "scene_05_payment_cash_quick_nominal": {
+      "text": "Total belanja obat resep adalah lima puluh ribu rupiah. Untuk mempercepat transaksi tunai, klik tombol nominal cepat seratus ribu rupiah, dan kalkulator kasir langsung menghitung uang kembalian lima puluh ribu rupiah secara akurat.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_080756_3b5bc6\\audio\\scene_05_payment_cash_quick_nominal.wav",
+      "duration_ms": 13066.0,
+      "words": [
+        {
+          "w": "Total",
+          "s": 100.0,
+          "e": 387.5
+        },
+        {
+          "w": "belanja",
+          "s": 387.5,
+          "e": 737.5
+        },
+        {
+          "w": "obat",
+          "s": 737.5,
+          "e": 950.0
+        },
+        {
+          "w": "resep",
+          "s": 950.0,
+          "e": 1287.5
+        },
+        {
+          "w": "adalah",
+          "s": 1287.5,
+          "e": 1612.5
+        },
+        {
+          "w": "lima",
+          "s": 1612.5,
+          "e": 1812.5
+        },
+        {
+          "w": "puluh",
+          "s": 1812.5,
+          "e": 1987.5
+        },
+        {
+          "w": "ribu",
+          "s": 1987.5,
+          "e": 2175.0
+        },
+        {
+          "w": "rupiah",
+          "s": 2175.0,
+          "e": 2737.5
+        },
+        {
+          "w": "Untuk",
+          "s": 3938.5,
+          "e": 4176.0
+        },
+        {
+          "w": "mempercepat",
+          "s": 4176.0,
+          "e": 4626.0
+        },
+        {
+          "w": "transaksi",
+          "s": 4626.0,
+          "e": 5088.5
+        },
+        {
+          "w": "tunai",
+          "s": 5088.5,
+          "e": 5601.0
+        },
+        {
+          "w": "klik",
+          "s": 5876.0,
+          "e": 6051.0
+        },
+        {
+          "w": "tombol",
+          "s": 6051.0,
+          "e": 6326.0
+        },
+        {
+          "w": "nominal",
+          "s": 6326.0,
+          "e": 6626.0
+        },
+        {
+          "w": "cepat",
+          "s": 6626.0,
+          "e": 6913.5
+        },
+        {
+          "w": "seratus",
+          "s": 6913.5,
+          "e": 7263.5
+        },
+        {
+          "w": "ribu",
+          "s": 7263.5,
+          "e": 7438.5
+        },
+        {
+          "w": "rupiah",
+          "s": 7438.5,
+          "e": 8001.0
+        },
+        {
+          "w": "dan",
+          "s": 8276.0,
+          "e": 8513.5
+        },
+        {
+          "w": "kalkulator",
+          "s": 8513.5,
+          "e": 8976.0
+        },
+        {
+          "w": "kasir",
+          "s": 8976.0,
+          "e": 9313.5
+        },
+        {
+          "w": "langsung",
+          "s": 9313.5,
+          "e": 9663.5
+        },
+        {
+          "w": "menghitung",
+          "s": 9663.5,
+          "e": 10013.5
+        },
+        {
+          "w": "uang",
+          "s": 10013.5,
+          "e": 10226.0
+        },
+        {
+          "w": "kembalian",
+          "s": 10226.0,
+          "e": 10626.0
+        },
+        {
+          "w": "lima",
+          "s": 10626.0,
+          "e": 10801.0
+        },
+        {
+          "w": "puluh",
+          "s": 10801.0,
+          "e": 10976.0
+        },
+        {
+          "w": "ribu",
+          "s": 10976.0,
+          "e": 11151.0
+        },
+        {
+          "w": "rupiah",
+          "s": 11151.0,
+          "e": 11476.0
+        },
+        {
+          "w": "secara",
+          "s": 11476.0,
+          "e": 11751.0
+        },
+        {
+          "w": "akurat",
+          "s": 11751.0,
+          "e": 12226.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "4f2d914679b013dfc6dc9978d38db68719c1e85c46ec03122921a439be5dd81f"
+    },
+    "scene_06_checkout_and_receipt": {
+      "text": "Setelah pembayaran sesuai, klik tombol Bayar dan Selesaikan. Transaksi berhasil disimpan dengan alokasi stok FEFO otomatis, status resep dokter berganti menjadi selesai, dan struk kasir termal siap dicetak lengkap dengan identitas resep. Penebusan resep di kasir selesai.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_080756_3b5bc6\\audio\\scene_06_checkout_and_receipt.wav",
+      "duration_ms": 17954.0,
+      "words": [
+        {
+          "w": "Setelah",
+          "s": 112.5,
+          "e": 437.5
+        },
+        {
+          "w": "pembayaran",
+          "s": 437.5,
+          "e": 850.0
+        },
+        {
+          "w": "sesuai",
+          "s": 850.0,
+          "e": 1462.5
+        },
+        {
+          "w": "klik",
+          "s": 1737.5,
+          "e": 1925.0
+        },
+        {
+          "w": "tombol",
+          "s": 1925.0,
+          "e": 2200.0
+        },
+        {
+          "w": "Bayar",
+          "s": 2200.0,
+          "e": 2575.0
+        },
+        {
+          "w": "dan",
+          "s": 2575.0,
+          "e": 2750.0
+        },
+        {
+          "w": "Selesaikan",
+          "s": 2750.0,
+          "e": 3550.0
+        },
+        {
+          "w": "Transaksi",
+          "s": 4754.5,
+          "e": 5254.5
+        },
+        {
+          "w": "berhasil",
+          "s": 5254.5,
+          "e": 5642.0
+        },
+        {
+          "w": "disimpan",
+          "s": 5642.0,
+          "e": 6079.5
+        },
+        {
+          "w": "dengan",
+          "s": 6079.5,
+          "e": 6279.5
+        },
+        {
+          "w": "alokasi",
+          "s": 6279.5,
+          "e": 6692.0
+        },
+        {
+          "w": "stok",
+          "s": 6692.0,
+          "e": 6954.5
+        },
+        {
+          "w": "FEFO",
+          "s": 6954.5,
+          "e": 7229.5
+        },
+        {
+          "w": "otomatis",
+          "s": 7229.5,
+          "e": 7917.0
+        },
+        {
+          "w": "status",
+          "s": 8204.5,
+          "e": 8617.0
+        },
+        {
+          "w": "resep",
+          "s": 8617.0,
+          "e": 8892.0
+        },
+        {
+          "w": "dokter",
+          "s": 8892.0,
+          "e": 9217.0
+        },
+        {
+          "w": "berganti",
+          "s": 9217.0,
+          "e": 9654.5
+        },
+        {
+          "w": "menjadi",
+          "s": 9654.5,
+          "e": 9942.0
+        },
+        {
+          "w": "selesai",
+          "s": 9942.0,
+          "e": 10592.0
+        },
+        {
+          "w": "dan",
+          "s": 10854.5,
+          "e": 11067.0
+        },
+        {
+          "w": "struk",
+          "s": 11067.0,
+          "e": 11304.5
+        },
+        {
+          "w": "kasir",
+          "s": 11304.5,
+          "e": 11554.5
+        },
+        {
+          "w": "termal",
+          "s": 11554.5,
+          "e": 11942.0
+        },
+        {
+          "w": "siap",
+          "s": 11942.0,
+          "e": 12167.0
+        },
+        {
+          "w": "dicetak",
+          "s": 12167.0,
+          "e": 12504.5
+        },
+        {
+          "w": "lengkap",
+          "s": 12504.5,
+          "e": 12829.5
+        },
+        {
+          "w": "dengan",
+          "s": 12829.5,
+          "e": 13067.0
+        },
+        {
+          "w": "identitas",
+          "s": 13067.0,
+          "e": 13579.5
+        },
+        {
+          "w": "resep",
+          "s": 13579.5,
+          "e": 13992.0
+        },
+        {
+          "w": "Penebusan",
+          "s": 15222.0,
+          "e": 15697.0
+        },
+        {
+          "w": "resep",
+          "s": 15697.0,
+          "e": 16034.5
+        },
+        {
+          "w": "di",
+          "s": 16034.5,
+          "e": 16147.0
+        },
+        {
+          "w": "kasir",
+          "s": 16147.0,
+          "e": 16447.0
+        },
+        {
+          "w": "selesai",
+          "s": 16447.0,
+          "e": 17097.0
+        }
+      ],
+      "segments_count": 3,
+      "sha256": "42e8b257c3fefda86bb57f19885a73d5c489083c8023c49f4833b55e9f550ae2"
+    }
+  }
+}

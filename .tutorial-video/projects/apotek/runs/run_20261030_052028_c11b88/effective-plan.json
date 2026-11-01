@@ -1,0 +1,316 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Mengatur Profil & Legalitas Apotek — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "narration": "Halo Rekan-Rekan Administrator dan Pengelola Apotek, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita bersama-sama akan mempelajari cara mengatur profil apotek, legalitas SIPA dan SIA, serta kustomisasi struk kasir melalui perangkat tablet.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Administrator dan Pengelola Apotek, selamat datang di panduan aplikasi Apotek Sehat.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Hari ini kita bersama-sama akan mempelajari cara mengatur profil apotek, legalitas SIPA dan SIA, serta kustomisasi struk kasir melalui perangkat tablet.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Admin Apotek')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Budi Santoso (Admin)"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_nav_settings",
+      "narration": "Setelah berhasil masuk sebagai Admin, kita berada di Beranda Utama dengan tata letak optimal untuk layar tablet. Silakan ketuk kartu Profil dan Identitas Apotek untuk membuka halaman pengaturan resmi apotek kita.",
+      "narration_segments": [
+        {
+          "text": "Setelah berhasil masuk sebagai Admin, kita berada di Beranda Utama dengan tata letak optimal untuk layar tablet.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Silakan ketuk kartu Profil dan Identitas Apotek untuk membuka halaman pengaturan resmi apotek kita.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "main a[href*='settings/pharmacy']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Profil & Legalitas Apotek"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        }
+      ],
+      "result_hold_ms": 1000
+    },
+    {
+      "scene_id": "scene_03_identitas_utama",
+      "narration": "Di bagian pertama, terdapat Identitas dan Nama Resmi yang akan tercantum di kepala laporan dan struk transaksi. Kita dapat memeriksa nama apotek, slogan atau tagline, nomor kontak WhatsApp, alamat email, serta alamat lengkap sarana apotek.",
+      "narration_segments": [
+        {
+          "text": "Di bagian pertama, terdapat Identitas dan Nama Resmi yang akan tercantum di kepala laporan dan struk transaksi.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Kita dapat memeriksa nama apotek, slogan atau tagline, nomor kontak WhatsApp, alamat email, serta alamat lengkap sarana apotek.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "input[placeholder='Contoh: Apotek Hibbatillah']"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "input[placeholder='Contoh: Sahabat Sehat Keluarga Anda']"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "input[placeholder='Contoh: 0812-3456-7890']"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "textarea[placeholder='Contoh: Jl. Sudirman No. 123, Buol']"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_04_legalitas_personalia",
+      "narration": "Berikutnya pada bagian Legalitas dan Personalia Kefarmasian, tercantum data penanggung jawab resmi apotek. Pastikan nama Pemilik Sarana Apotek, nama Apoteker Pengelola Apotek, nomor izin praktik SIPA, serta nomor izin operasional SIA telah terdata dengan lengkap.",
+      "narration_segments": [
+        {
+          "text": "Berikutnya pada bagian Legalitas dan Personalia Kefarmasian, tercantum data penanggung jawab resmi apotek.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Pastikan nama Pemilik Sarana Apotek, nama Apoteker Pengelola Apotek, nomor izin praktik SIPA, serta nomor izin operasional SIA telah terdata dengan lengkap.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "scroll",
+          "by": 450
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "input[placeholder='Contoh: apt. Siti Nurhaliza, S.Farm.']"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "input[placeholder='Contoh: 19850101/SIPA_32.73/2024/2001']"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "input[placeholder='Contoh: 503/001/SIA-DPMPTSP/2023']"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_05_struk_preview",
+      "narration": "Selanjutnya kita dapat menyesuaikan Catatan Kaki Struk Kasir untuk menyampaikan pesan terima kasih atau kebijakan apotek kepada pasien. Di bagian bawah, tersedia simulasi nota termal 58 milimeter yang langsung menampilkan identitas dan format struk cetak secara nyata.",
+      "narration_segments": [
+        {
+          "text": "Selanjutnya kita dapat menyesuaikan Catatan Kaki Struk Kasir untuk menyampaikan pesan terima kasih atau kebijakan apotek kepada pasien.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Di bagian bawah, tersedia simulasi nota termal 58 milimeter yang langsung menampilkan identitas dan format struk cetak secara nyata.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "scroll",
+          "by": 420
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "textarea[placeholder*='Terima Kasih Atas Kunjungan Anda']"
+        },
+        {
+          "do": "hold",
+          "ms": 450
+        },
+        {
+          "do": "scroll",
+          "by": 450
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_06_simpan_perubahan",
+      "narration": "Setelah seluruh data dipastikan sesuai, kita ketuk tombol Simpan Profil Apotek untuk memperbarui pengaturan. Bagus, sistem langsung menampilkan konfirmasi bahwa data profil apotek berhasil diperbarui secara aman.",
+      "narration_segments": [
+        {
+          "text": "Setelah seluruh data dipastikan sesuai, kita ketuk tombol Simpan Profil Apotek untuk memperbarui pengaturan.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Bagus, sistem langsung menampilkan konfirmasi bahwa data profil apotek berhasil diperbarui secara aman.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "scroll",
+          "by": -450
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Data profil apotek berhasil diperbarui!"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_07_closing",
+      "narration": "Kini seluruh profil identitas, izin kefarmasian, dan format struk apotek telah terkonfigurasi dengan sempurna pada perangkat tablet. Data ini langsung tersinkronisasi ke seluruh nota kasir dan laporan resmi apotek. Terima kasih dan salam sehat selalu.",
+      "narration_segments": [
+        {
+          "text": "Kini seluruh profil identitas, izin kefarmasian, dan format struk apotek telah terkonfigurasi dengan sempurna pada perangkat tablet.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Data ini langsung tersinkronisasi ke seluruh nota kasir dan laporan resmi apotek. Terima kasih dan salam sehat selalu.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "hold",
+          "ms": 1800
+        }
+      ],
+      "result_hold_ms": 2200
+    }
+  ]
+}
+

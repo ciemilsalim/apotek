@@ -1,0 +1,359 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Panduan Kelola Laporan Penjualan & Cetak Laporan — Apotek Sehat (Tablet)",
+  "mode": "tablet",
+  "fps": 60,
+  "target_resolution": [
+    1200,
+    1920
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_viewport": {
+    "width": 800,
+    "height": 1280
+  },
+  "tablet_target_resolution": [
+    1200,
+    1920
+  ],
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "http://apotek.test/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login_operator",
+      "narration": "Halo Rekan-Rekan Operator Apotek Sehat. Pada panduan kali ini, kita akan mempelajari cara mengelola Laporan Penjualan dan mencetak laporan resmi menggunakan tampilan tablet. Pertama, masuk ke sistem menggunakan akun operator.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Operator Apotek Sehat. Pada panduan kali ini, kita akan mempelajari cara mengelola Laporan Penjualan dan mencetak laporan resmi menggunakan tampilan tablet.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Pertama, masuk ke sistem menggunakan akun operator.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Petugas Stok')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Dewi Lestari (Operator)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "main a[href*='reports']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Laporan Penjualan"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_02_overview_daily_sales_report",
+      "narration": "Pada halaman Laporan Penjualan tampilan tablet, sistem langsung menampilkan ringkasan penjualan harian. Kita dapat melihat kartu metrik total omset, estimasi keuntungan bersih, jumlah transaksi faktur, serta kuantitas unit obat yang terjual.",
+      "narration_segments": [
+        {
+          "text": "Pada halaman Laporan Penjualan tampilan tablet, sistem langsung menampilkan ringkasan penjualan harian.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Kita dapat melihat kartu metrik total omset, estimasi keuntungan bersih, jumlah transaksi faktur, serta kuantitas unit obat yang terjual.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "wait_for",
+          "selector": "text=Total Penjualan (Omset)"
+        },
+        {
+          "do": "move",
+          "target": "text=Total Penjualan (Omset)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Estimasi Untung Bersih"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Jumlah Transaksi"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Obat Terjual"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_03_inspect_transactions_table",
+      "narration": "Di bawah ringkasan metrik, tabel transaksi menyajikan rincian setiap struk pembayaran. Operator dapat memeriksa nomor faktur, waktu transaksi kasir, nama pembeli, metode pembayaran tunai maupun QRIS, serta nominal belanja.",
+      "narration_segments": [
+        {
+          "text": "Di bawah ringkasan metrik, tabel transaksi menyajikan rincian setiap struk pembayaran.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Operator dapat memeriksa nomor faktur, waktu transaksi kasir, nama pembeli, metode pembayaran tunai maupun QRIS, serta nominal belanja.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "text=INV-20261031-0002"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Bapak Joko Susilo"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "move",
+          "target": "text=INV-20261031-0001"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Ibu Ratna Dewi"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_04_filter_monthly_period",
+      "narration": "Untuk melihat rekapitulasi penjualan sepanjang bulan berjalan, ketuk tab Laporan Bulan Ini. Sistem seketika mengkalkulasi ulang seluruh transaksi bulan Oktober, memperbarui omset dan profit, serta memuat daftar lengkap faktur bulanan.",
+      "narration_segments": [
+        {
+          "text": "Untuk melihat rekapitulasi penjualan sepanjang bulan berjalan, ketuk tab Laporan Bulan Ini.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Sistem seketika mengkalkulasi ulang seluruh transaksi bulan Oktober, memperbarui omset dan profit, serta memuat daftar lengkap faktur bulanan.",
+          "pause_after_ms": 250
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Laporan Bulan Ini')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Laporan Penjualan Bulanan"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        },
+        {
+          "do": "move",
+          "target": "text=Total Penjualan (Omset)"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Jumlah Transaksi"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_05_filter_custom_date_range",
+      "narration": "Apotek juga menyediakan fitur filter rentang tanggal khusus untuk keperluan audit internal atau pelaporan berkala. Operator cukup memilih batas awal dan batas akhir tanggal, lalu menekan tombol Terapkan.",
+      "narration_segments": [
+        {
+          "text": "Apotek juga menyediakan fitur filter rentang tanggal khusus untuk keperluan audit internal atau pelaporan berkala.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Operator cukup memilih batas awal dan batas akhir tanggal, lalu menekan tombol Terapkan.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Rentang Tanggal Khusus')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Dari Tanggal"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "move",
+          "target": "text=Dari Tanggal"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "move",
+          "target": "text=Sampai Tanggal"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "move",
+          "target": "button:has-text('Terapkan')"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        }
+      ],
+      "result_hold_ms": 900
+    },
+    {
+      "scene_id": "scene_06_print_and_export_reports",
+      "narration": "Untuk mencetak atau mengarsipkan laporan, klik tombol Cetak PDF di sudut kanan atas. Dokumen resmi siap cetak lengkap dengan kop apotek, tanda tangan penanggung jawab, dan rincian transaksi akan terbit secara instan. Selain itu, tersedia pula opsi Unduh Excel untuk pengolahan data akuntansi lanjutan. Pengelolaan laporan penjualan selesai.",
+      "narration_segments": [
+        {
+          "text": "Untuk mencetak atau mengarsipkan laporan, klik tombol Cetak PDF di sudut kanan atas.",
+          "pause_after_ms": 250
+        },
+        {
+          "text": "Dokumen resmi siap cetak lengkap dengan kop apotek, tanda tangan penanggung jawab, dan rincian transaksi akan terbit secara instan.",
+          "pause_after_ms": 280
+        },
+        {
+          "text": "Selain itu, tersedia pula opsi Unduh Excel untuk pengolahan data akuntansi lanjutan. Pengelolaan laporan penjualan selesai.",
+          "pause_after_ms": 200
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Laporan Hari Ini')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Laporan Penjualan Harian"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "move",
+          "target": "a:has-text('Cetak PDF')"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        },
+        {
+          "do": "tap",
+          "target": "a:has-text('Cetak PDF')"
+        },
+        {
+          "do": "hold",
+          "ms": 800
+        },
+        {
+          "do": "move",
+          "target": "a:has-text('Unduh Excel')"
+        },
+        {
+          "do": "hold",
+          "ms": 1000
+        }
+      ],
+      "result_hold_ms": 1200
+    }
+  ]
+}
+

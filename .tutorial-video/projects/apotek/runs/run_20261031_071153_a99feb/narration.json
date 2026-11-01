@@ -1,0 +1,1023 @@
+{
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "scenes": {
+    "scene_01_intro_login_kasir": {
+      "text": "Halo Rekan-Rekan Kasir dan Staf Apotek Sehat, selamat datang di panduan aplikasi Apotek Sehat. Hari ini kita akan mempelajari alur lengkap transaksi kasir penjualan melalui layar tablet, mulai dari pemilihan obat, penyesuaian jumlah, hingga pembayaran tunai dan cetak struk termal.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_071153_a99feb\\audio\\scene_01_intro_login_kasir.wav",
+      "duration_ms": 16696.0,
+      "words": [
+        {
+          "w": "Halo",
+          "s": 112.5,
+          "e": 337.5
+        },
+        {
+          "w": "Rekan-Rekan",
+          "s": 337.5,
+          "e": 787.5
+        },
+        {
+          "w": "Kasir",
+          "s": 787.5,
+          "e": 1150.0
+        },
+        {
+          "w": "dan",
+          "s": 1150.0,
+          "e": 1325.0
+        },
+        {
+          "w": "Staf",
+          "s": 1325.0,
+          "e": 1587.5
+        },
+        {
+          "w": "Apotek",
+          "s": 1587.5,
+          "e": 1925.0
+        },
+        {
+          "w": "Sehat",
+          "s": 1925.0,
+          "e": 2437.5
+        },
+        {
+          "w": "selamat",
+          "s": 2700.0,
+          "e": 3037.5
+        },
+        {
+          "w": "datang",
+          "s": 3037.5,
+          "e": 3375.0
+        },
+        {
+          "w": "di",
+          "s": 3375.0,
+          "e": 3450.0
+        },
+        {
+          "w": "panduan",
+          "s": 3450.0,
+          "e": 3775.0
+        },
+        {
+          "w": "aplikasi",
+          "s": 3775.0,
+          "e": 4275.0
+        },
+        {
+          "w": "Apotek",
+          "s": 4275.0,
+          "e": 4625.0
+        },
+        {
+          "w": "Sehat",
+          "s": 4625.0,
+          "e": 5100.0
+        },
+        {
+          "w": "Hari",
+          "s": 6344.5,
+          "e": 6532.0
+        },
+        {
+          "w": "ini",
+          "s": 6532.0,
+          "e": 6794.5
+        },
+        {
+          "w": "kita",
+          "s": 6794.5,
+          "e": 6982.0
+        },
+        {
+          "w": "akan",
+          "s": 6982.0,
+          "e": 7169.5
+        },
+        {
+          "w": "mempelajari",
+          "s": 7169.5,
+          "e": 7607.0
+        },
+        {
+          "w": "alur",
+          "s": 7607.0,
+          "e": 7869.5
+        },
+        {
+          "w": "lengkap",
+          "s": 7869.5,
+          "e": 8169.5
+        },
+        {
+          "w": "transaksi",
+          "s": 8169.5,
+          "e": 8657.0
+        },
+        {
+          "w": "kasir",
+          "s": 8657.0,
+          "e": 8932.0
+        },
+        {
+          "w": "penjualan",
+          "s": 8932.0,
+          "e": 9382.0
+        },
+        {
+          "w": "melalui",
+          "s": 9382.0,
+          "e": 9682.0
+        },
+        {
+          "w": "layar",
+          "s": 9682.0,
+          "e": 9919.5
+        },
+        {
+          "w": "tablet",
+          "s": 9919.5,
+          "e": 10482.0
+        },
+        {
+          "w": "mulai",
+          "s": 10757.0,
+          "e": 11044.5
+        },
+        {
+          "w": "dari",
+          "s": 11044.5,
+          "e": 11207.0
+        },
+        {
+          "w": "pemilihan",
+          "s": 11207.0,
+          "e": 11582.0
+        },
+        {
+          "w": "obat",
+          "s": 11582.0,
+          "e": 12032.0
+        },
+        {
+          "w": "penyesuaian",
+          "s": 12269.5,
+          "e": 12782.0
+        },
+        {
+          "w": "jumlah",
+          "s": 12782.0,
+          "e": 13307.0
+        },
+        {
+          "w": "hingga",
+          "s": 13507.0,
+          "e": 13769.5
+        },
+        {
+          "w": "pembayaran",
+          "s": 13769.5,
+          "e": 14194.5
+        },
+        {
+          "w": "tunai",
+          "s": 14194.5,
+          "e": 14569.5
+        },
+        {
+          "w": "dan",
+          "s": 14569.5,
+          "e": 14769.5
+        },
+        {
+          "w": "cetak",
+          "s": 14769.5,
+          "e": 15057.0
+        },
+        {
+          "w": "struk",
+          "s": 15057.0,
+          "e": 15294.5
+        },
+        {
+          "w": "termal",
+          "s": 15294.5,
+          "e": 15844.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "589610f75e3c3c6be569ae4b7a268390efec7b84480d8012440df01e94f9ee30"
+    },
+    "scene_02_pos_interface_overview": {
+      "text": "Antarmuka kasir pada layar tablet dirancang dengan tata letak ganda yang ergonomis. Sisi kiri menyajikan katalog obat dan pencarian barcode cepat, sedangkan sisi kanan menampilkan keranjang belanja serta kalkulator pembayaran langsung.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_071153_a99feb\\audio\\scene_02_pos_interface_overview.wav",
+      "duration_ms": 13642.0,
+      "words": [
+        {
+          "w": "Antarmuka",
+          "s": 100.0,
+          "e": 600.0
+        },
+        {
+          "w": "kasir",
+          "s": 600.0,
+          "e": 925.0
+        },
+        {
+          "w": "pada",
+          "s": 925.0,
+          "e": 1137.5
+        },
+        {
+          "w": "layar",
+          "s": 1137.5,
+          "e": 1362.5
+        },
+        {
+          "w": "tablet",
+          "s": 1362.5,
+          "e": 1700.0
+        },
+        {
+          "w": "dirancang",
+          "s": 1700.0,
+          "e": 2175.0
+        },
+        {
+          "w": "dengan",
+          "s": 2175.0,
+          "e": 2412.5
+        },
+        {
+          "w": "tata",
+          "s": 2412.5,
+          "e": 2637.5
+        },
+        {
+          "w": "letak",
+          "s": 2637.5,
+          "e": 2862.5
+        },
+        {
+          "w": "ganda",
+          "s": 2862.5,
+          "e": 3212.5
+        },
+        {
+          "w": "yang",
+          "s": 3212.5,
+          "e": 3387.5
+        },
+        {
+          "w": "ergonomis",
+          "s": 3387.5,
+          "e": 4200.0
+        },
+        {
+          "w": "Sisi",
+          "s": 5402.5,
+          "e": 5702.5
+        },
+        {
+          "w": "kiri",
+          "s": 5702.5,
+          "e": 5940.0
+        },
+        {
+          "w": "menyajikan",
+          "s": 5940.0,
+          "e": 6465.0
+        },
+        {
+          "w": "katalog",
+          "s": 6465.0,
+          "e": 6777.5
+        },
+        {
+          "w": "obat",
+          "s": 6777.5,
+          "e": 7090.0
+        },
+        {
+          "w": "dan",
+          "s": 7090.0,
+          "e": 7252.5
+        },
+        {
+          "w": "pencarian",
+          "s": 7252.5,
+          "e": 7665.0
+        },
+        {
+          "w": "barcode",
+          "s": 7665.0,
+          "e": 7977.5
+        },
+        {
+          "w": "cepat",
+          "s": 7977.5,
+          "e": 8440.0
+        },
+        {
+          "w": "sedangkan",
+          "s": 8715.0,
+          "e": 9165.0
+        },
+        {
+          "w": "sisi",
+          "s": 9165.0,
+          "e": 9390.0
+        },
+        {
+          "w": "kanan",
+          "s": 9390.0,
+          "e": 9640.0
+        },
+        {
+          "w": "menampilkan",
+          "s": 9640.0,
+          "e": 10140.0
+        },
+        {
+          "w": "keranjang",
+          "s": 10140.0,
+          "e": 10477.5
+        },
+        {
+          "w": "belanja",
+          "s": 10477.5,
+          "e": 10927.5
+        },
+        {
+          "w": "serta",
+          "s": 10927.5,
+          "e": 11240.0
+        },
+        {
+          "w": "kalkulator",
+          "s": 11240.0,
+          "e": 11765.0
+        },
+        {
+          "w": "pembayaran",
+          "s": 11765.0,
+          "e": 12215.0
+        },
+        {
+          "w": "langsung",
+          "s": 12215.0,
+          "e": 12802.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "7ec9ae2b8f39f2895104f393c7b002d563c53fb311112544609ba5df0f9875a6"
+    },
+    "scene_03_search_and_add_paracetamol": {
+      "text": "Untuk menambahkan obat, kasir dapat mengetikkan nama obat pada kolom pencarian atau langsung memilih kartu obat. Mari kita ketik Paracetamol, lalu tambahkan ke keranjang dan tambah jumlahnya menjadi dua strip.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_071153_a99feb\\audio\\scene_03_search_and_add_paracetamol.wav",
+      "duration_ms": 12644.0,
+      "words": [
+        {
+          "w": "Untuk",
+          "s": 112.5,
+          "e": 375.0
+        },
+        {
+          "w": "menambahkan",
+          "s": 375.0,
+          "e": 825.0
+        },
+        {
+          "w": "obat",
+          "s": 825.0,
+          "e": 1337.5
+        },
+        {
+          "w": "kasir",
+          "s": 1612.5,
+          "e": 1900.0
+        },
+        {
+          "w": "dapat",
+          "s": 1900.0,
+          "e": 2162.5
+        },
+        {
+          "w": "mengetikkan",
+          "s": 2162.5,
+          "e": 2587.5
+        },
+        {
+          "w": "nama",
+          "s": 2587.5,
+          "e": 2762.5
+        },
+        {
+          "w": "obat",
+          "s": 2762.5,
+          "e": 3087.5
+        },
+        {
+          "w": "pada",
+          "s": 3087.5,
+          "e": 3287.5
+        },
+        {
+          "w": "kolom",
+          "s": 3287.5,
+          "e": 3512.5
+        },
+        {
+          "w": "pencarian",
+          "s": 3512.5,
+          "e": 4075.0
+        },
+        {
+          "w": "atau",
+          "s": 4075.0,
+          "e": 4312.5
+        },
+        {
+          "w": "langsung",
+          "s": 4312.5,
+          "e": 4662.5
+        },
+        {
+          "w": "memilih",
+          "s": 4662.5,
+          "e": 4975.0
+        },
+        {
+          "w": "kartu",
+          "s": 4975.0,
+          "e": 5225.0
+        },
+        {
+          "w": "obat",
+          "s": 5225.0,
+          "e": 5625.0
+        },
+        {
+          "w": "Mari",
+          "s": 6852.5,
+          "e": 7090.0
+        },
+        {
+          "w": "kita",
+          "s": 7090.0,
+          "e": 7302.5
+        },
+        {
+          "w": "ketik",
+          "s": 7302.5,
+          "e": 7540.0
+        },
+        {
+          "w": "Paracetamol",
+          "s": 7540.0,
+          "e": 8340.0
+        },
+        {
+          "w": "lalu",
+          "s": 8615.0,
+          "e": 8840.0
+        },
+        {
+          "w": "tambahkan",
+          "s": 8840.0,
+          "e": 9290.0
+        },
+        {
+          "w": "ke",
+          "s": 9290.0,
+          "e": 9365.0
+        },
+        {
+          "w": "keranjang",
+          "s": 9365.0,
+          "e": 9840.0
+        },
+        {
+          "w": "dan",
+          "s": 9840.0,
+          "e": 10002.5
+        },
+        {
+          "w": "tambah",
+          "s": 10002.5,
+          "e": 10277.5
+        },
+        {
+          "w": "jumlahnya",
+          "s": 10277.5,
+          "e": 10727.5
+        },
+        {
+          "w": "menjadi",
+          "s": 10727.5,
+          "e": 11115.0
+        },
+        {
+          "w": "dua",
+          "s": 11115.0,
+          "e": 11290.0
+        },
+        {
+          "w": "strip",
+          "s": 11290.0,
+          "e": 11790.0
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "90732265a3f404e13077ff0182436ee4ab75a313aa6d2fc1b63174591159b12e"
+    },
+    "scene_04_add_obh_and_customer_name": {
+      "text": "Selanjutnya, bersihkan pencarian dan tambahkan sirup OBH Tropica Plus Anak. Pada panel kanan, kasir juga dapat mengisi nama pelanggan seperti Ibu Ratna Dewi agar tercetak pada struk penjualan.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_071153_a99feb\\audio\\scene_04_add_obh_and_customer_name.wav",
+      "duration_ms": 12504.0,
+      "words": [
+        {
+          "w": "Selanjutnya",
+          "s": 100.0,
+          "e": 937.5
+        },
+        {
+          "w": "bersihkan",
+          "s": 1212.5,
+          "e": 1675.0
+        },
+        {
+          "w": "pencarian",
+          "s": 1675.0,
+          "e": 2175.0
+        },
+        {
+          "w": "dan",
+          "s": 2175.0,
+          "e": 2337.5
+        },
+        {
+          "w": "tambahkan",
+          "s": 2337.5,
+          "e": 2762.5
+        },
+        {
+          "w": "sirup",
+          "s": 2762.5,
+          "e": 3062.5
+        },
+        {
+          "w": "OBH",
+          "s": 3062.5,
+          "e": 3437.5
+        },
+        {
+          "w": "Tropica",
+          "s": 3437.5,
+          "e": 3862.5
+        },
+        {
+          "w": "Plus",
+          "s": 3862.5,
+          "e": 4112.5
+        },
+        {
+          "w": "Anak",
+          "s": 4112.5,
+          "e": 4550.0
+        },
+        {
+          "w": "Pada",
+          "s": 5752.5,
+          "e": 5965.0
+        },
+        {
+          "w": "panel",
+          "s": 5965.0,
+          "e": 6215.0
+        },
+        {
+          "w": "kanan",
+          "s": 6215.0,
+          "e": 6715.0
+        },
+        {
+          "w": "kasir",
+          "s": 7027.5,
+          "e": 7327.5
+        },
+        {
+          "w": "juga",
+          "s": 7327.5,
+          "e": 7565.0
+        },
+        {
+          "w": "dapat",
+          "s": 7565.0,
+          "e": 7802.5
+        },
+        {
+          "w": "mengisi",
+          "s": 7802.5,
+          "e": 8090.0
+        },
+        {
+          "w": "nama",
+          "s": 8090.0,
+          "e": 8265.0
+        },
+        {
+          "w": "pelanggan",
+          "s": 8265.0,
+          "e": 8690.0
+        },
+        {
+          "w": "seperti",
+          "s": 8690.0,
+          "e": 9015.0
+        },
+        {
+          "w": "Ibu",
+          "s": 9015.0,
+          "e": 9215.0
+        },
+        {
+          "w": "Ratna",
+          "s": 9215.0,
+          "e": 9465.0
+        },
+        {
+          "w": "Dewi",
+          "s": 9465.0,
+          "e": 9777.5
+        },
+        {
+          "w": "agar",
+          "s": 9777.5,
+          "e": 10015.0
+        },
+        {
+          "w": "tercetak",
+          "s": 10015.0,
+          "e": 10502.5
+        },
+        {
+          "w": "pada",
+          "s": 10502.5,
+          "e": 10702.5
+        },
+        {
+          "w": "struk",
+          "s": 10702.5,
+          "e": 10952.5
+        },
+        {
+          "w": "penjualan",
+          "s": 10952.5,
+          "e": 11652.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "cf7846175eb5476b2086559c89ef0fcccacff60d90dc44c51e8df06dbb90ec77"
+    },
+    "scene_05_payment_cash_quick_nominal": {
+      "text": "Sistem mendukung pembayaran Tunai, QRIS, maupun Transfer Bank. Pilih metode Tunai, lalu ketuk tombol pecahan uang lima puluh ribu rupiah. Nilai uang kembalian delapan belas ribu rupiah langsung terhitung secara otomatis.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_071153_a99feb\\audio\\scene_05_payment_cash_quick_nominal.wav",
+      "duration_ms": 14870.0,
+      "words": [
+        {
+          "w": "Sistem",
+          "s": 112.5,
+          "e": 487.5
+        },
+        {
+          "w": "mendukung",
+          "s": 487.5,
+          "e": 850.0
+        },
+        {
+          "w": "pembayaran",
+          "s": 850.0,
+          "e": 1300.0
+        },
+        {
+          "w": "Tunai",
+          "s": 1300.0,
+          "e": 1825.0
+        },
+        {
+          "w": "QRIS",
+          "s": 2112.5,
+          "e": 2537.5
+        },
+        {
+          "w": "maupun",
+          "s": 2750.0,
+          "e": 3100.0
+        },
+        {
+          "w": "Transfer",
+          "s": 3100.0,
+          "e": 3475.0
+        },
+        {
+          "w": "Bank",
+          "s": 3475.0,
+          "e": 3900.0
+        },
+        {
+          "w": "Pilih",
+          "s": 5084.5,
+          "e": 5347.0
+        },
+        {
+          "w": "metode",
+          "s": 5347.0,
+          "e": 5659.5
+        },
+        {
+          "w": "Tunai",
+          "s": 5659.5,
+          "e": 6197.0
+        },
+        {
+          "w": "lalu",
+          "s": 6522.0,
+          "e": 6772.0
+        },
+        {
+          "w": "ketuk",
+          "s": 6772.0,
+          "e": 6984.5
+        },
+        {
+          "w": "tombol",
+          "s": 6984.5,
+          "e": 7247.0
+        },
+        {
+          "w": "pecahan",
+          "s": 7247.0,
+          "e": 7597.0
+        },
+        {
+          "w": "uang",
+          "s": 7597.0,
+          "e": 7847.0
+        },
+        {
+          "w": "lima",
+          "s": 7847.0,
+          "e": 8034.5
+        },
+        {
+          "w": "puluh",
+          "s": 8034.5,
+          "e": 8222.0
+        },
+        {
+          "w": "ribu",
+          "s": 8222.0,
+          "e": 8409.5
+        },
+        {
+          "w": "rupiah",
+          "s": 8409.5,
+          "e": 8972.0
+        },
+        {
+          "w": "Nilai",
+          "s": 10170.0,
+          "e": 10470.0
+        },
+        {
+          "w": "uang",
+          "s": 10470.0,
+          "e": 10682.5
+        },
+        {
+          "w": "kembalian",
+          "s": 10682.5,
+          "e": 11095.0
+        },
+        {
+          "w": "delapan",
+          "s": 11095.0,
+          "e": 11382.5
+        },
+        {
+          "w": "belas",
+          "s": 11382.5,
+          "e": 11607.5
+        },
+        {
+          "w": "ribu",
+          "s": 11607.5,
+          "e": 11782.5
+        },
+        {
+          "w": "rupiah",
+          "s": 11782.5,
+          "e": 12207.5
+        },
+        {
+          "w": "langsung",
+          "s": 12207.5,
+          "e": 12545.0
+        },
+        {
+          "w": "terhitung",
+          "s": 12545.0,
+          "e": 12982.5
+        },
+        {
+          "w": "secara",
+          "s": 12982.5,
+          "e": 13282.5
+        },
+        {
+          "w": "otomatis",
+          "s": 13282.5,
+          "e": 14020.0
+        }
+      ],
+      "segments_count": 3,
+      "sha256": "9a3da913394723c4d71221d23bed9b865059b378348b35932fb475efd1f085a1"
+    },
+    "scene_06_checkout_and_receipt_thermal": {
+      "text": "Ketuk tombol Bayar dan Selesaikan untuk memproses transaksi. Stok obat otomatis dipotong sesuai sistem FEFO, dan nota struk pembayaran resmi apotek langsung tampil siap dicetak dalam format termal standar delapan puluh milimeter.",
+      "audio": "d:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261031_071153_a99feb\\audio\\scene_06_checkout_and_receipt_thermal.wav",
+      "duration_ms": 13584.0,
+      "words": [
+        {
+          "w": "Ketuk",
+          "s": 100.0,
+          "e": 362.5
+        },
+        {
+          "w": "tombol",
+          "s": 362.5,
+          "e": 625.0
+        },
+        {
+          "w": "Bayar",
+          "s": 625.0,
+          "e": 1000.0
+        },
+        {
+          "w": "dan",
+          "s": 1000.0,
+          "e": 1175.0
+        },
+        {
+          "w": "Selesaikan",
+          "s": 1175.0,
+          "e": 1800.0
+        },
+        {
+          "w": "untuk",
+          "s": 1800.0,
+          "e": 2037.5
+        },
+        {
+          "w": "memproses",
+          "s": 2037.5,
+          "e": 2462.5
+        },
+        {
+          "w": "transaksi",
+          "s": 2462.5,
+          "e": 3237.5
+        },
+        {
+          "w": "Stok",
+          "s": 4432.5,
+          "e": 4682.5
+        },
+        {
+          "w": "obat",
+          "s": 4682.5,
+          "e": 4920.0
+        },
+        {
+          "w": "otomatis",
+          "s": 4920.0,
+          "e": 5420.0
+        },
+        {
+          "w": "dipotong",
+          "s": 5420.0,
+          "e": 5832.5
+        },
+        {
+          "w": "sesuai",
+          "s": 5832.5,
+          "e": 6170.0
+        },
+        {
+          "w": "sistem",
+          "s": 6170.0,
+          "e": 6520.0
+        },
+        {
+          "w": "FEFO",
+          "s": 6520.0,
+          "e": 7070.0
+        },
+        {
+          "w": "dan",
+          "s": 7370.0,
+          "e": 7557.5
+        },
+        {
+          "w": "nota",
+          "s": 7557.5,
+          "e": 7757.5
+        },
+        {
+          "w": "struk",
+          "s": 7757.5,
+          "e": 7982.5
+        },
+        {
+          "w": "pembayaran",
+          "s": 7982.5,
+          "e": 8420.0
+        },
+        {
+          "w": "resmi",
+          "s": 8420.0,
+          "e": 8707.5
+        },
+        {
+          "w": "apotek",
+          "s": 8707.5,
+          "e": 9045.0
+        },
+        {
+          "w": "langsung",
+          "s": 9045.0,
+          "e": 9395.0
+        },
+        {
+          "w": "tampil",
+          "s": 9395.0,
+          "e": 9732.5
+        },
+        {
+          "w": "siap",
+          "s": 9732.5,
+          "e": 9957.5
+        },
+        {
+          "w": "dicetak",
+          "s": 9957.5,
+          "e": 10382.5
+        },
+        {
+          "w": "dalam",
+          "s": 10382.5,
+          "e": 10582.5
+        },
+        {
+          "w": "format",
+          "s": 10582.5,
+          "e": 10882.5
+        },
+        {
+          "w": "termal",
+          "s": 10882.5,
+          "e": 11170.0
+        },
+        {
+          "w": "standar",
+          "s": 11170.0,
+          "e": 11582.5
+        },
+        {
+          "w": "delapan",
+          "s": 11582.5,
+          "e": 11907.5
+        },
+        {
+          "w": "puluh",
+          "s": 11907.5,
+          "e": 12082.5
+        },
+        {
+          "w": "milimeter",
+          "s": 12082.5,
+          "e": 12732.5
+        }
+      ],
+      "segments_count": 2,
+      "sha256": "bd04b6d3ea7f6913e0dfb9397e9ac8461714d2219f57ac5f07337f34f896c52b"
+    }
+  }
+}

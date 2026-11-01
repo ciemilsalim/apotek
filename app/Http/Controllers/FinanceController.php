@@ -62,7 +62,7 @@ class FinanceController extends Controller
         $salesTransfer = (float) (clone $salesQuery)->where('payment_method', 'transfer')->sum('total_amount');
 
         // 2. Financial transactions within period
-        $trxBaseQuery = FinancialTransaction::whereBetween('transaction_date', [$start->format('Y-m-d'), $end->format('Y-m-d')]);
+        $trxBaseQuery = FinancialTransaction::whereDate('transaction_date', '>=', $start->toDateString())->whereDate('transaction_date', '<=', $end->toDateString());
 
         $totalOtherIncome = (float) (clone $trxBaseQuery)->where('type', 'income')->sum('amount');
         $totalExpense = (float) (clone $trxBaseQuery)->where('type', 'expense')->sum('amount');
@@ -80,7 +80,7 @@ class FinanceController extends Controller
 
         // 3. Filtered transaction listing
         $tableQuery = FinancialTransaction::with('user:id,name')
-            ->whereBetween('transaction_date', [$start->format('Y-m-d'), $end->format('Y-m-d')]);
+            ->whereDate('transaction_date', '>=', $start->toDateString())->whereDate('transaction_date', '<=', $end->toDateString());
 
         if (!empty($filters['type']) && $filters['type'] !== 'all') {
             $tableQuery->where('type', $filters['type']);
@@ -177,7 +177,7 @@ class FinanceController extends Controller
 
         // Transactions
         $transactions = FinancialTransaction::with('user:id,name')
-            ->whereBetween('transaction_date', [$start->format('Y-m-d'), $end->format('Y-m-d')])
+            ->whereDate('transaction_date', '>=', $start->toDateString())->whereDate('transaction_date', '<=', $end->toDateString())
             ->orderBy('transaction_date', 'asc')
             ->orderBy('id', 'asc')
             ->get();
@@ -223,7 +223,7 @@ class FinanceController extends Controller
         $salesNonCash = (float) (clone $salesQuery)->whereIn('payment_method', ['qris', 'transfer'])->sum('total_amount');
 
         $transactions = FinancialTransaction::with('user:id,name')
-            ->whereBetween('transaction_date', [$start->format('Y-m-d'), $end->format('Y-m-d')])
+            ->whereDate('transaction_date', '>=', $start->toDateString())->whereDate('transaction_date', '<=', $end->toDateString())
             ->orderBy('transaction_date', 'asc')
             ->orderBy('id', 'asc')
             ->get();

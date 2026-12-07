@@ -61,6 +61,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
     const [modalOpen, setModalOpen] = useState(false);
     const [unitDropdownOpen, setUnitDropdownOpen] = useState(false);
     const unitComboboxRef = useRef(null);
+    const unitInputRef = useRef(null);
 
     useEffect(() => {
         const handleClickOutside = (event) => {
@@ -1344,6 +1345,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                             </label>
                             <div className="relative">
                                 <input
+                                    ref={unitInputRef}
                                     type="text"
                                     value={data.unit}
                                     onFocus={() => setUnitDropdownOpen(true)}
@@ -1357,7 +1359,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                         }
                                     }}
                                     className="w-full rounded-xl border border-slate-300 pl-3 pr-9 py-2 text-xs font-bold focus:border-red-600 focus:outline-none bg-white"
-                                    placeholder="Pilih atau ketik satuan (mis: Kaplet, Pot, Suppo)..."
+                                    placeholder="Ketik satuan baru atau pilih..."
                                     maxLength={50}
                                     required
                                 />
@@ -1371,6 +1373,9 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                     <ChevronDown className={`h-4 w-4 transition-transform ${unitDropdownOpen ? 'rotate-180' : ''}`} />
                                 </button>
                             </div>
+                            <p className="mt-1 text-[11px] text-slate-500">
+                                Bisa pilih dari daftar atau ketik langsung satuan baru (mis: Kaplet, Pot, Suppo, Suspensi).
+                            </p>
                             {unitDropdownOpen && (() => {
                                 const query = (data.unit || '').trim().toLowerCase();
                                 const exactMatch = units.some((u) => u.toLowerCase() === query);
@@ -1379,8 +1384,8 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                     : units;
 
                                 return (
-                                    <div className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
-                                        {query && !exactMatch && (
+                                    <div className="absolute z-30 mt-1 max-h-52 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
+                                        {query && !exactMatch ? (
                                             <button
                                                 type="button"
                                                 onClick={() => {
@@ -1391,6 +1396,19 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                             >
                                                 <Plus className="h-3.5 w-3.5 shrink-0" />
                                                 <span>Gunakan satuan baru: &ldquo;{data.unit.trim()}&rdquo;</span>
+                                            </button>
+                                        ) : (
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setData('unit', '');
+                                                    setUnitDropdownOpen(false);
+                                                    setTimeout(() => unitInputRef.current?.focus(), 0);
+                                                }}
+                                                className="flex w-full items-center gap-1.5 px-3 py-2 text-left text-xs font-bold text-red-700 hover:bg-red-50 border-b border-slate-100"
+                                            >
+                                                <Plus className="h-3.5 w-3.5 shrink-0" />
+                                                <span>Ketik satuan baru...</span>
                                             </button>
                                         )}
                                         {filteredUnits.map((u) => (

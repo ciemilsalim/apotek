@@ -53,6 +53,38 @@ class MedicineController extends Controller
 
         $categories = Category::select('id', 'name')->orderBy('name')->get();
 
+        $defaultUnits = [
+            'Strip',
+            'Botol',
+            'Tablet',
+            'Kaplet',
+            'Kapsul',
+            'Box',
+            'Ampul',
+            'Tube',
+            'Pot',
+            'Suppo',
+            'Suspensi',
+            'Sachet',
+            'Vial',
+            'Flash',
+            'Pcs',
+        ];
+
+        $existingUnits = Medicine::query()
+            ->whereNotNull('unit')
+            ->where('unit', '!=', '')
+            ->distinct()
+            ->pluck('unit')
+            ->all();
+
+        $units = collect(array_merge($defaultUnits, $existingUnits))
+            ->map(fn ($u) => trim((string) $u))
+            ->filter()
+            ->unique(fn ($u) => mb_strtolower($u))
+            ->values()
+            ->all();
+
         return Inertia::render('Medicines/Index', [
             'medicines' => $medicines,
             'categories' => $categories,
@@ -61,7 +93,7 @@ class MedicineController extends Controller
                 'category_id' => $categoryId,
                 'status' => $status ?? 'all',
             ],
-            'units' => ['Strip', 'Botol', 'Tablet', 'Box', 'Ampul', 'Tube', 'Sachet', 'Kapsul', 'Pcs'],
+            'units' => $units,
         ]);
     }
 

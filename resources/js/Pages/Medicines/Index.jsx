@@ -13,6 +13,7 @@ import {
     Calendar,
     Camera,
     CheckCircle2,
+    ChevronDown,
     ClipboardList,
     Clock,
     Compass,
@@ -34,7 +35,7 @@ import {
     UploadCloud,
     X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function MedicinesIndex({ medicines, categories, filters, units }) {
     const { pharmacy } = usePage().props;
@@ -58,6 +59,18 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
 
     // Create / Edit Modal State
     const [modalOpen, setModalOpen] = useState(false);
+    const [unitDropdownOpen, setUnitDropdownOpen] = useState(false);
+    const unitComboboxRef = useRef(null);
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (unitComboboxRef.current && !unitComboboxRef.current.contains(event.target)) {
+                setUnitDropdownOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
     const [editingMedicine, setEditingMedicine] = useState(null);
 
     // Restock Modal State
@@ -1325,22 +1338,87 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                             />
                         </div>
 
-                        <div>
+                        <div ref={unitComboboxRef} className="relative">
                             <label className="block font-bold text-slate-700 mb-1">
                                 Satuan Kemasan
                             </label>
-                            <select
-                                value={data.unit}
-                                onChange={(e) => setData('unit', e.target.value)}
-                                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold focus:border-red-600 focus:outline-none bg-white"
-                                required
-                            >
-                                {units.map((u) => (
-                                    <option key={u} value={u}>
-                                        {u}
-                                    </option>
-                                ))}
-                            </select>
+                            <div className="relative">
+                                <input
+                                    type="text"
+                                    value={data.unit}
+                                    onFocus={() => setUnitDropdownOpen(true)}
+                                    onChange={(e) => {
+                                        setData('unit', e.target.value);
+                                        setUnitDropdownOpen(true);
+                                    }}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Escape') {
+                                            setUnitDropdownOpen(false);
+                                        }
+                                    }}
+                                    className="w-full rounded-xl border border-slate-300 pl-3 pr-9 py-2 text-xs font-bold focus:border-red-600 focus:outline-none bg-white"
+                                    placeholder="Pilih atau ketik satuan (mis: Kaplet, Pot, Suppo)..."
+                                    maxLength={50}
+                                    required
+                                />
+                                <button
+                                    type="button"
+                                    tabIndex={-1}
+                                    onClick={() => setUnitDropdownOpen((prev) => !prev)}
+                                    aria-label="Tampilkan daftar satuan kemasan"
+                                    className="absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400 hover:text-slate-700"
+                                >
+                                    <ChevronDown className={`h-4 w-4 transition-transform ${unitDropdownOpen ? 'rotate-180' : ''}`} />
+                                </button>
+                            </div>
+                            {unitDropdownOpen && (() => {
+                                const query = (data.unit || '').trim().toLowerCase();
+                                const exactMatch = units.some((u) => u.toLowerCase() === query);
+                                const filteredUnits = query && !exactMatch
+                                    ? units.filter((u) => u.toLowerCase().includes(query))
+                                    : units;
+
+                                return (
+                                    <div className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
+                                        {query && !exactMatch && (
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setData('unit', data.unit.trim());
+                                                    setUnitDropdownOpen(false);
+                                                }}
+                                                className="flex w-full items-center gap-1.5 px-3 py-2 text-left text-xs font-bold text-red-700 hover:bg-red-50 border-b border-slate-100"
+                                            >
+                                                <Plus className="h-3.5 w-3.5 shrink-0" />
+                                                <span>Gunakan satuan baru: &ldquo;{data.unit.trim()}&rdquo;</span>
+                                            </button>
+                                        )}
+                                        {filteredUnits.map((u) => (
+                                            <button
+                                                key={u}
+                                                type="button"
+                                                onClick={() => {
+                                                    setData('unit', u);
+                                                    setUnitDropdownOpen(false);
+                                                }}
+                                                className={`flex w-full items-center justify-between px-3 py-1.5 text-left text-xs hover:bg-slate-50 ${
+                                                    data.unit.toLowerCase() === u.toLowerCase()
+                                                        ? 'bg-red-50 font-extrabold text-red-700'
+                                                        : 'font-semibold text-slate-700'
+                                                }`}
+                                            >
+                                                <span>{u}</span>
+                                                {data.unit.toLowerCase() === u.toLowerCase() && (
+                                                    <CheckCircle2 className="h-3.5 w-3.5 text-red-600" />
+                                                )}
+                                            </button>
+                                        ))}
+                                    </div>
+                                );
+                            })()}
+                            {errors.unit && (
+                                <p className="mt-1 text-xs text-rose-600 font-bold">{errors.unit}</p>
+                            )}
                         </div>
 
                         <div>

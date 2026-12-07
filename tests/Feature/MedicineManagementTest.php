@@ -232,4 +232,57 @@ class MedicineManagementTest extends TestCase
         $medicine->refresh();
         $this->assertNull($medicine->image);
     }
+
+    public function test_custom_units_are_supported_and_merged_into_units_prop(): void
+    {
+        $operator = User::factory()->create(['role' => 'operator']);
+        $category = Category::create(['name' => 'Lainnya', 'slug' => 'lainnya']);
+
+        $this->actingAs($operator)->post('/medicines', [
+            'code' => 'OBT-UNIT1',
+            'name' => 'Salep Kulit Pot',
+            'category_id' => $category->id,
+            'unit' => 'Pot',
+            'buy_price' => 8000,
+            'sell_price' => 12000,
+            'stock' => 10,
+            'min_stock' => 2,
+        ])->assertRedirect('/medicines');
+
+        $this->actingAs($operator)->post('/medicines', [
+            'code' => 'OBT-UNIT2',
+            'name' => 'Antibiotik Kering',
+            'category_id' => $category->id,
+            'unit' => 'Sirup Kering',
+            'buy_price' => 15000,
+            'sell_price' => 22000,
+            'stock' => 5,
+            'min_stock' => 1,
+        ])->assertRedirect('/medicines');
+
+        $this->assertDatabaseHas('medicines', [
+            'code' => 'OBT-UNIT1',
+            'unit' => 'Pot',
+        ]);
+        $this->assertDatabaseHas('medicines', [
+            'code' => 'OBT-UNIT2',
+            'unit' => 'Sirup Kering',
+        ]);
+
+        $response = $this->actingAs($operator)->get('/medicines');
+        $response->assertOk();
+
+        $response->assertInertia(fn ($page) => $page
+            ->component('Medicines/Index')
+            ->where('units', function ($units) {
+                $list = is_array($units) ? $units : $units->toArray();
+
+                return in_array('Kaplet', $list, true)
+                    && in_array('Pot', $list, true)
+                    && in_array('Suppo', $list, true)
+                    && in_array('Suspensi', $list, true)
+                    && in_array('Sirup Kering', $list, true);
+            })
+        );
+    }
 }

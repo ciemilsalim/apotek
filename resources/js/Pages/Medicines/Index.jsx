@@ -1373,9 +1373,6 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                     <ChevronDown className={`h-4 w-4 transition-transform ${unitDropdownOpen ? 'rotate-180' : ''}`} />
                                 </button>
                             </div>
-                            <p className="mt-1 text-[11px] text-slate-500">
-                                Bisa pilih dari daftar atau ketik langsung satuan baru (mis: Kaplet, Pot, Suppo, Suspensi).
-                            </p>
                             {unitDropdownOpen && (() => {
                                 const query = (data.unit || '').trim().toLowerCase();
                                 const exactMatch = units.some((u) => u.toLowerCase() === query);

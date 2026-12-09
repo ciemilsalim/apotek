@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Medicine;
 use App\Models\MedicineBatch;
+use App\Models\PharmacyProfile;
 use App\Models\StockAdjustment;
 use Carbon\Carbon;
 use Exception;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -15,10 +17,21 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Worksheet\PageSetup;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class MedicineController extends Controller
 {
-    public function index(Request $request): Response
+    /**
+     * Build the filtered medicine query shared by index and Excel export.
+     */
+    private function buildFilteredMedicineQuery(Request $request): array
     {
         $search = $request->input('search');
         $categoryId = $request->input('category_id');
@@ -48,6 +61,13 @@ class MedicineController extends Controller
             $query->whereNotNull('expiry_date')
                 ->where('expiry_date', '<=', Carbon::now()->addMonths(3));
         }
+
+        return [$query, $search, $categoryId, $status];
+    }
+
+    public function index(Request $request): Response
+    {
+        [$query, $search, $categoryId, $status] = $this->buildFilteredMedicineQuery($request);
 
         $medicines = $query->latest()->paginate(10)->withQueryString();
 
@@ -779,5 +799,417 @@ class MedicineController extends Controller
         }
 
         return back()->with('success', $msg);
+    }
+
+    /**
+     * Export medicine stock & batch data to a formatted Excel (.xlsx) workbook.
+     */
+    public function exportExcel(Request $request): BinaryFileResponse
+    {
+        [$query, $search, $categoryId, $status] = $this->buildFilteredMedicineQuery($request);
+
+        $medicines = $query->orderBy('name')->get();
+        $pharmacyName = strtoupper(PharmacyProfile::query()->value('name') ?: 'APOTEK SEHAT');
+
+        $filterParts = [];
+        if ($status && $status !== 'all') {
+            $statusLabels = [
+                'low_stock' => 'Stok Menipis',
+                'out_of_stock' => 'Stok Habis',
+                'expiring' => 'Hampir Kadaluarsa',
+            ];
+            $filterParts[] = 'Status: ' . ($statusLabels[$status] ?? $status);
+        }
+        if ($categoryId) {
+            $catName = Category::query()->where('id', $categoryId)->value('name');
+            if ($catName) {
+                $filterParts[] = 'Kategori: ' . $catName;
+            }
+        }
+        if ($search) {
+            $filterParts[] = 'Pencarian: "' . $search . '"';
+        }
+        $filterSummary = $filterParts ? implode(' | ', $filterParts) : 'Semua Data Obat';
+
+        $spreadsheet = new Spreadsheet();
+        $spreadsheet->getProperties()
+            ->setCreator($pharmacyName)
+            ->setTitle('Laporan Data Stok Obat')
+            ->setSubject('Data Stok & Batch Obat');
+
+        // =========================================================
+        // SHEET 1: Data Stok Obat (Ringkasan per Obat untuk Cek/Opname)
+        // =========================================================
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setTitle('Data Stok Obat');
+
+        $sheet->setCellValue('A1', "{$pharmacyName} — LAPORAN DATA STOK OBAT");
+        $sheet->mergeCells('A1:N1');
+        $sheet->getStyle('A1')->applyFromArray([
+            'font' => ['bold' => true, 'size' => 14, 'color' => ['rgb' => '0F172A']],
+            'alignment' => ['horizontal' => Alignment::HORIZONTAL_LEFT, 'vertical' => Alignment::VERTICAL_CENTER],
+        ]);
+        $sheet->getRowDimension(1)->setRowHeight(26);
+
+        $sheet->setCellValue('A2', 'Dicetak: ' . Carbon::now()->format('d/m/Y H:i') . ' | Filter: ' . $filterSummary);
+        $sheet->mergeCells('A2:N2');
+        $sheet->getStyle('A2')->applyFromArray([
+            'font' => ['italic' => true, 'size' => 10, 'color' => ['rgb' => '475569']],
+            'alignment' => ['horizontal' => Alignment::HORIZONTAL_LEFT, 'vertical' => Alignment::VERTICAL_CENTER],
+        ]);
+        $sheet->getRowDimension(2)->setRowHeight(18);
+        $sheet->getRowDimension(3)->setRowHeight(8);
+
+        $headers = [
+            'No',
+            'Kode Obat',
+            'Nama Obat',
+            'Nama Generik',
+            'Kategori',
+            'Lokasi Rak',
+            'Satuan',
+            'Stok Saat Ini',
+            'Stok Min',
+            'Status Stok',
+            'Harga Beli (Rp)',
+            'Harga Jual (Rp)',
+            'Nilai Stok Beli (Rp)',
+            'Kadaluarsa Terdekat',
+        ];
+        $sheet->fromArray([$headers], null, 'A4');
+        $sheet->getStyle('A4:N4')->applyFromArray([
+            'font' => ['bold' => true, 'size' => 10, 'color' => ['rgb' => 'FFFFFF']],
+            'fill' => [
+                'fillType' => Fill::FILL_SOLID,
+                'startColor' => ['rgb' => '0F766E'],
+            ],
+            'alignment' => [
+                'horizontal' => Alignment::HORIZONTAL_CENTER,
+                'vertical' => Alignment::VERTICAL_CENTER,
+                'wrapText' => true,
+            ],
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => Border::BORDER_THIN,
+                    'color' => ['rgb' => '0D9488'],
+                ],
+            ],
+        ]);
+        $sheet->getRowDimension(4)->setRowHeight(28);
+
+        $row = 5;
+        $no = 1;
+        foreach ($medicines as $medicine) {
+            $stock = (int) $medicine->stock;
+            $minStock = (int) $medicine->min_stock;
+
+            if ($stock <= 0) {
+                $stockStatus = 'Stok Habis';
+                $statusColors = ['fill' => 'FEE2E2', 'font' => '991B1B'];
+            } elseif ($stock <= $minStock) {
+                $stockStatus = 'Stok Menipis';
+                $statusColors = ['fill' => 'FEF3C7', 'font' => '92400E'];
+            } else {
+                $stockStatus = 'Aman';
+                $statusColors = ['fill' => 'DCFCE7', 'font' => '166534'];
+            }
+
+            $nearestExpiry = $medicine->batches
+                ->where('current_stock', '>', 0)
+                ->sortBy('expiry_date')
+                ->first()?->expiry_date
+                ?? $medicine->expiry_date;
+
+            $expiryFormatted = $nearestExpiry ? Carbon::parse($nearestExpiry)->format('d/m/Y') : '-';
+
+            $sheet->setCellValueExplicit("A{$row}", $no++, DataType::TYPE_NUMERIC);
+            $sheet->setCellValueExplicit("B{$row}", (string) $medicine->code, DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit("C{$row}", (string) $medicine->name, DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit("D{$row}", (string) ($medicine->generic_name ?: '-'), DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit("E{$row}", (string) ($medicine->category->name ?? '-'), DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit("F{$row}", (string) ($medicine->location ?: '-'), DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit("G{$row}", (string) $medicine->unit, DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit("H{$row}", $stock, DataType::TYPE_NUMERIC);
+            $sheet->setCellValueExplicit("I{$row}", $minStock, DataType::TYPE_NUMERIC);
+            $sheet->setCellValueExplicit("J{$row}", $stockStatus, DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit("K{$row}", (float) $medicine->buy_price, DataType::TYPE_NUMERIC);
+            $sheet->setCellValueExplicit("L{$row}", (float) $medicine->sell_price, DataType::TYPE_NUMERIC);
+            $sheet->setCellValue("M{$row}", "=H{$row}*K{$row}");
+            $sheet->setCellValueExplicit("N{$row}", $expiryFormatted, DataType::TYPE_STRING);
+
+            $rowBg = ($row % 2 === 0) ? 'F8FAFC' : 'FFFFFF';
+            $sheet->getStyle("A{$row}:N{$row}")->applyFromArray([
+                'fill' => [
+                    'fillType' => Fill::FILL_SOLID,
+                    'startColor' => ['rgb' => $rowBg],
+                ],
+                'borders' => [
+                    'allBorders' => [
+                        'borderStyle' => Border::BORDER_THIN,
+                        'color' => ['rgb' => 'CBD5E1'],
+                    ],
+                ],
+                'alignment' => [
+                    'vertical' => Alignment::VERTICAL_CENTER,
+                ],
+            ]);
+
+            $sheet->getStyle("J{$row}")->applyFromArray([
+                'font' => ['bold' => true, 'color' => ['rgb' => $statusColors['font']]],
+                'fill' => [
+                    'fillType' => Fill::FILL_SOLID,
+                    'startColor' => ['rgb' => $statusColors['fill']],
+                ],
+            ]);
+
+            $sheet->getStyle("A{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("B{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("F{$row}:G{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("J{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("N{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("H{$row}:I{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+            $sheet->getStyle("K{$row}:M{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+            $sheet->getStyle("H{$row}:I{$row}")->getNumberFormat()->setFormatCode('#,##0');
+            $sheet->getStyle("K{$row}:M{$row}")->getNumberFormat()->setFormatCode('#,##0');
+
+            $sheet->getRowDimension($row)->setRowHeight(20);
+            $row++;
+        }
+
+        $lastDataRow = $row - 1;
+        if ($lastDataRow >= 5) {
+            $sheet->setCellValue("A{$row}", 'TOTAL');
+            $sheet->mergeCells("A{$row}:G{$row}");
+            $sheet->setCellValue("H{$row}", "=SUM(H5:H{$lastDataRow})");
+            $sheet->setCellValue("M{$row}", "=SUM(M5:M{$lastDataRow})");
+            $sheet->getStyle("A{$row}:N{$row}")->applyFromArray([
+                'font' => ['bold' => true, 'color' => ['rgb' => '0F172A']],
+                'fill' => [
+                    'fillType' => Fill::FILL_SOLID,
+                    'startColor' => ['rgb' => 'E2E8F0'],
+                ],
+                'borders' => [
+                    'allBorders' => [
+                        'borderStyle' => Border::BORDER_THIN,
+                        'color' => ['rgb' => '94A3B8'],
+                    ],
+                    'top' => [
+                        'borderStyle' => Border::BORDER_MEDIUM,
+                        'color' => ['rgb' => '475569'],
+                    ],
+                ],
+                'alignment' => ['vertical' => Alignment::VERTICAL_CENTER],
+            ]);
+            $sheet->getStyle("A{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+            $sheet->getStyle("H{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+            $sheet->getStyle("M{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+            $sheet->getStyle("H{$row}")->getNumberFormat()->setFormatCode('#,##0');
+            $sheet->getStyle("M{$row}")->getNumberFormat()->setFormatCode('#,##0');
+            $sheet->getRowDimension($row)->setRowHeight(24);
+
+            $sheet->setAutoFilter("A4:N{$lastDataRow}");
+        } else {
+            $sheet->setCellValue('A5', 'Tidak ada data obat yang sesuai dengan filter.');
+            $sheet->mergeCells('A5:N5');
+            $sheet->getStyle('A5')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getRowDimension(5)->setRowHeight(24);
+        }
+
+        $sheet->freezePane('A5');
+
+        $colWidths = [
+            'A' => 6,
+            'B' => 14,
+            'C' => 28,
+            'D' => 22,
+            'E' => 20,
+            'F' => 13,
+            'G' => 11,
+            'H' => 14,
+            'I' => 11,
+            'J' => 15,
+            'K' => 16,
+            'L' => 16,
+            'M' => 20,
+            'N' => 18,
+        ];
+        foreach ($colWidths as $col => $width) {
+            $sheet->getColumnDimension($col)->setWidth($width);
+        }
+
+        $sheet->getPageSetup()
+            ->setOrientation(PageSetup::ORIENTATION_LANDSCAPE)
+            ->setPaperSize(PageSetup::PAPERSIZE_A4)
+            ->setFitToWidth(1)
+            ->setFitToHeight(0);
+
+        // =========================================================
+        // SHEET 2: Detail Batch (FEFO)
+        // =========================================================
+        $batchSheet = $spreadsheet->createSheet();
+        $batchSheet->setTitle('Detail Batch (FEFO)');
+
+        $batchSheet->setCellValue('A1', "{$pharmacyName} — DETAIL BATCH & KADALUARSA (URUTAN FEFO)");
+        $batchSheet->mergeCells('A1:J1');
+        $batchSheet->getStyle('A1')->applyFromArray([
+            'font' => ['bold' => true, 'size' => 14, 'color' => ['rgb' => '0F172A']],
+            'alignment' => ['horizontal' => Alignment::HORIZONTAL_LEFT, 'vertical' => Alignment::VERTICAL_CENTER],
+        ]);
+        $batchSheet->getRowDimension(1)->setRowHeight(26);
+
+        $batchSheet->setCellValue('A2', 'Dicetak: ' . Carbon::now()->format('d/m/Y H:i') . ' | Filter: ' . $filterSummary);
+        $batchSheet->mergeCells('A2:J2');
+        $batchSheet->getStyle('A2')->applyFromArray([
+            'font' => ['italic' => true, 'size' => 10, 'color' => ['rgb' => '475569']],
+            'alignment' => ['horizontal' => Alignment::HORIZONTAL_LEFT, 'vertical' => Alignment::VERTICAL_CENTER],
+        ]);
+        $batchSheet->getRowDimension(2)->setRowHeight(18);
+        $batchSheet->getRowDimension(3)->setRowHeight(8);
+
+        $batchHeaders = [
+            'No',
+            'Kode Obat',
+            'Nama Obat',
+            'Nomor Batch',
+            'Tanggal Kadaluarsa',
+            'Sisa Hari',
+            'Stok Awal',
+            'Stok Tersisa',
+            'Harga Beli Batch (Rp)',
+            'Status Batch',
+        ];
+        $batchSheet->fromArray([$batchHeaders], null, 'A4');
+        $batchSheet->getStyle('A4:J4')->applyFromArray([
+            'font' => ['bold' => true, 'size' => 10, 'color' => ['rgb' => 'FFFFFF']],
+            'fill' => [
+                'fillType' => Fill::FILL_SOLID,
+                'startColor' => ['rgb' => '1E293B'],
+            ],
+            'alignment' => [
+                'horizontal' => Alignment::HORIZONTAL_CENTER,
+                'vertical' => Alignment::VERTICAL_CENTER,
+                'wrapText' => true,
+            ],
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => Border::BORDER_THIN,
+                    'color' => ['rgb' => '334155'],
+                ],
+            ],
+        ]);
+        $batchSheet->getRowDimension(4)->setRowHeight(28);
+
+        $today = Carbon::today();
+        $bRow = 5;
+        $bNo = 1;
+        foreach ($medicines as $medicine) {
+            foreach ($medicine->batches->sortBy('expiry_date') as $batch) {
+                $expDate = $batch->expiry_date ? Carbon::parse($batch->expiry_date) : null;
+                $daysLeft = $expDate ? (int) $today->diffInDays($expDate, false) : null;
+
+                if ((int) $batch->current_stock <= 0) {
+                    $batchStatus = 'Habis';
+                    $bStatusColor = ['fill' => 'F1F5F9', 'font' => '475569'];
+                } elseif ($daysLeft !== null && $daysLeft < 0) {
+                    $batchStatus = 'Kadaluarsa';
+                    $bStatusColor = ['fill' => 'FEE2E2', 'font' => '991B1B'];
+                } elseif ($daysLeft !== null && $daysLeft <= 30) {
+                    $batchStatus = 'Kritis (<=30 Hari)';
+                    $bStatusColor = ['fill' => 'FFEDD5', 'font' => '9A3412'];
+                } elseif ($daysLeft !== null && $daysLeft <= 90) {
+                    $batchStatus = 'Hampir ED (<=90 Hari)';
+                    $bStatusColor = ['fill' => 'FEF3C7', 'font' => '92400E'];
+                } else {
+                    $batchStatus = 'Aman';
+                    $bStatusColor = ['fill' => 'DCFCE7', 'font' => '166534'];
+                }
+
+                $batchSheet->setCellValueExplicit("A{$bRow}", $bNo++, DataType::TYPE_NUMERIC);
+                $batchSheet->setCellValueExplicit("B{$bRow}", (string) $medicine->code, DataType::TYPE_STRING);
+                $batchSheet->setCellValueExplicit("C{$bRow}", (string) $medicine->name, DataType::TYPE_STRING);
+                $batchSheet->setCellValueExplicit("D{$bRow}", (string) $batch->batch_number, DataType::TYPE_STRING);
+                $batchSheet->setCellValueExplicit("E{$bRow}", $expDate ? $expDate->format('d/m/Y') : '-', DataType::TYPE_STRING);
+                if ($daysLeft !== null) {
+                    $batchSheet->setCellValueExplicit("F{$bRow}", $daysLeft, DataType::TYPE_NUMERIC);
+                } else {
+                    $batchSheet->setCellValueExplicit("F{$bRow}", '-', DataType::TYPE_STRING);
+                }
+                $batchSheet->setCellValueExplicit("G{$bRow}", (int) $batch->initial_stock, DataType::TYPE_NUMERIC);
+                $batchSheet->setCellValueExplicit("H{$bRow}", (int) $batch->current_stock, DataType::TYPE_NUMERIC);
+                $batchSheet->setCellValueExplicit("I{$bRow}", (float) $batch->buy_price, DataType::TYPE_NUMERIC);
+                $batchSheet->setCellValueExplicit("J{$bRow}", $batchStatus, DataType::TYPE_STRING);
+
+                $rowBg = ($bRow % 2 === 0) ? 'F8FAFC' : 'FFFFFF';
+                $batchSheet->getStyle("A{$bRow}:J{$bRow}")->applyFromArray([
+                    'fill' => [
+                        'fillType' => Fill::FILL_SOLID,
+                        'startColor' => ['rgb' => $rowBg],
+                    ],
+                    'borders' => [
+                        'allBorders' => [
+                            'borderStyle' => Border::BORDER_THIN,
+                            'color' => ['rgb' => 'CBD5E1'],
+                        ],
+                    ],
+                    'alignment' => ['vertical' => Alignment::VERTICAL_CENTER],
+                ]);
+                $batchSheet->getStyle("J{$bRow}")->applyFromArray([
+                    'font' => ['bold' => true, 'color' => ['rgb' => $bStatusColor['font']]],
+                    'fill' => [
+                        'fillType' => Fill::FILL_SOLID,
+                        'startColor' => ['rgb' => $bStatusColor['fill']],
+                    ],
+                ]);
+
+                $batchSheet->getStyle("A{$bRow}:B{$bRow}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+                $batchSheet->getStyle("D{$bRow}:E{$bRow}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+                $batchSheet->getStyle("J{$bRow}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+                $batchSheet->getStyle("F{$bRow}:I{$bRow}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+                $batchSheet->getStyle("F{$bRow}:I{$bRow}")->getNumberFormat()->setFormatCode('#,##0');
+
+                $batchSheet->getRowDimension($bRow)->setRowHeight(20);
+                $bRow++;
+            }
+        }
+
+        $lastBatchRow = $bRow - 1;
+        if ($lastBatchRow >= 5) {
+            $batchSheet->setAutoFilter("A4:J{$lastBatchRow}");
+        } else {
+            $batchSheet->setCellValue('A5', 'Belum ada data batch untuk obat yang dipilih.');
+            $batchSheet->mergeCells('A5:J5');
+            $batchSheet->getStyle('A5')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $batchSheet->getRowDimension(5)->setRowHeight(24);
+        }
+
+        $batchSheet->freezePane('A5');
+        foreach ([
+            'A' => 6,
+            'B' => 14,
+            'C' => 28,
+            'D' => 18,
+            'E' => 18,
+            'F' => 12,
+            'G' => 12,
+            'H' => 14,
+            'I' => 20,
+            'J' => 22,
+        ] as $col => $width) {
+            $batchSheet->getColumnDimension($col)->setWidth($width);
+        }
+        $batchSheet->getPageSetup()
+            ->setOrientation(PageSetup::ORIENTATION_LANDSCAPE)
+            ->setPaperSize(PageSetup::PAPERSIZE_A4)
+            ->setFitToWidth(1)
+            ->setFitToHeight(0);
+
+        $spreadsheet->setActiveSheetIndex(0);
+
+        $downloadName = 'data_stok_obat_' . date('Ymd_His') . '.xlsx';
+        $tempPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'export_stok_' . uniqid('', true) . '.xlsx';
+        $writer = new Xlsx($spreadsheet);
+        $writer->save($tempPath);
+
+        return response()->download($tempPath, $downloadName)->deleteFileAfterSend(true);
     }
 }

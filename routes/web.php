@@ -57,6 +57,7 @@ Route::middleware(['auth'])->group(function () {
         // Medicines & Stock Adjustments
         Route::prefix('medicines')->name('medicines.')->group(function () {
             Route::get('/', [MedicineController::class, 'index'])->name('index');
+            Route::get('/export/excel', [MedicineController::class, 'exportExcel'])->name('export.excel');
             Route::get('/import/template', [MedicineController::class, 'downloadTemplate'])->name('import.template');
             Route::post('/import', [MedicineController::class, 'import'])->name('import');
             Route::post('/', [MedicineController::class, 'store'])->name('store');

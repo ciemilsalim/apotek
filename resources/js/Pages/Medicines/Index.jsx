@@ -395,48 +395,60 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
     return (
         <AuthenticatedLayout
             header={
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full">
-                    <div>
-                        <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                <div className="flex flex-col 2xl:flex-row 2xl:items-center 2xl:justify-between gap-2.5 2xl:gap-4 w-full min-w-0">
+                    <div className="min-w-0 flex-1">
+                        <h1 className="text-lg sm:text-xl lg:text-2xl font-black text-slate-900 tracking-tight">
                             Data Obat, Stok & Batch
                         </h1>
-                        <p className="text-xs sm:text-sm text-slate-500 font-medium">
+                        <p className="mt-0.5 text-xs sm:text-sm text-slate-500 font-medium leading-snug break-words">
                             Kelola persediaan obat, kontrol nomor batch, pantau kadaluarsa, dan alur FEFO
                         </p>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <button
                             type="button"
                             onClick={() => window.dispatchEvent(new CustomEvent('start-spotlight-tour', { detail: { key: 'medicines' } }))}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-red-700 hover:bg-slate-50 shadow-xs transition"
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 sm:px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-red-700 hover:bg-slate-50 shadow-xs transition"
                             title="Panduan Interaktif Katalog Obat"
                         >
-                            <Compass className="h-4 w-4 text-red-600" />
+                            <Compass className="h-4 w-4 text-red-600 shrink-0" />
                             <span className="hidden sm:inline">Tour Obat</span>
                         </button>
 
                         <Link
                             href={route('medicines.adjustments')}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-red-700 hover:bg-slate-50 shadow-xs transition"
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 sm:px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-red-700 hover:bg-slate-50 shadow-xs transition"
                         >
-                            <ClipboardList className="h-4 w-4" />
+                            <ClipboardList className="h-4 w-4 shrink-0" />
                             <span className="hidden sm:inline">Riwayat Mutasi</span>
                         </Link>
+                        <a
+                            href={route('medicines.export.excel', {
+                                ...(search ? { search } : {}),
+                                ...(categoryId ? { category_id: categoryId } : {}),
+                                ...(status && status !== 'all' ? { status } : {}),
+                            })}
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 sm:px-3.5 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-100 shadow-xs transition"
+                            title="Export Data Stok ke Excel (.xlsx)"
+                        >
+                            <Download className="h-4 w-4 text-emerald-600 shrink-0" />
+                            <span>Export Excel</span>
+                        </a>
                         <button
                             type="button"
                             data-tour="med-import-btn"
                             onClick={() => setImportModalOpen(true)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-green-700 hover:bg-slate-50 shadow-xs transition"
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 sm:px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-green-700 hover:bg-slate-50 shadow-xs transition"
                         >
-                            <FileSpreadsheet className="h-4 w-4 text-green-600" />
+                            <FileSpreadsheet className="h-4 w-4 text-green-600 shrink-0" />
                             <span>Import Excel</span>
                         </button>
                         <button
                             onClick={openCreateModal}
                             data-tour="med-add-btn"
-                            className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-black text-white shadow-xs hover:bg-red-700 active:scale-[0.98] transition"
+                            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-red-600 px-3.5 sm:px-4 py-2 text-xs font-black text-white shadow-xs hover:bg-red-700 active:scale-[0.98] transition"
                         >
-                            <Plus className="h-4 w-4" />
+                            <Plus className="h-4 w-4 shrink-0" />
                             <span>Tambah Obat</span>
                         </button>
                     </div>

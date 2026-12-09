@@ -461,7 +461,7 @@ export default function AuthenticatedLayout({ header, children }) {
                 }`}
             >
                 {/* Top Clean App Bar */}
-                <header className="sticky top-0 z-30 flex min-h-16 lg:h-20 items-center justify-between border-b border-slate-200/90 bg-white/95 px-4 sm:px-6 lg:px-8 backdrop-blur-md">
+                <header className="sticky top-0 z-30 flex min-h-16 lg:min-h-20 lg:py-2.5 items-center justify-between border-b border-slate-200/90 bg-white/95 px-4 sm:px-6 lg:px-8 backdrop-blur-md">
                     {/* Mobile & Tablet Clean Brand Header (No hamburger icon) */}
                     <div className="flex items-center gap-2.5 lg:hidden">
                         {pharmacy?.logo_url ? (
@@ -551,9 +551,9 @@ export default function AuthenticatedLayout({ header, children }) {
                     </div>
                 </header>
 
-                {/* Subheader Title for Mobile */}
+                {/* Subheader Title for Mobile & Tablet */}
                 {header && (
-                    <div className="block lg:hidden border-b border-slate-200 bg-white px-4 py-3 shadow-xs">
+                    <div className="block lg:hidden border-b border-slate-200 bg-white px-4 sm:px-6 py-3 shadow-xs">
                         {header}
                     </div>
                 )}

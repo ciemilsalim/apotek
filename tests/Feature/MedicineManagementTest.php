@@ -285,4 +285,85 @@ class MedicineManagementTest extends TestCase
             })
         );
     }
+
+    public function test_admin_and_operator_can_export_stock_excel_with_batches_and_filters(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $category = Category::create(['name' => 'Antibiotik', 'slug' => 'antibiotik']);
+
+        $medNormal = Medicine::create([
+            'category_id' => $category->id,
+            'code' => 'OBT-EXP-1',
+            'name' => 'Amoxicillin 500mg',
+            'generic_name' => 'Amoxicillin',
+            'unit' => 'Strip',
+            'buy_price' => 10000,
+            'sell_price' => 15000,
+            'stock' => 40,
+            'min_stock' => 10,
+            'location' => 'Rak A-1',
+            'expiry_date' => now()->addMonths(8)->format('Y-m-d'),
+        ]);
+        $medNormal->batches()->create([
+            'batch_number' => 'B-AMX-01',
+            'expiry_date' => now()->addMonths(8)->format('Y-m-d'),
+            'initial_stock' => 40,
+            'current_stock' => 40,
+            'buy_price' => 10000,
+        ]);
+
+        $medLow = Medicine::create([
+            'category_id' => $category->id,
+            'code' => 'OBT-EXP-2',
+            'name' => 'Cefadroxil 500mg',
+            'unit' => 'Kapsul',
+            'buy_price' => 12000,
+            'sell_price' => 18000,
+            'stock' => 3,
+            'min_stock' => 5,
+            'location' => 'Rak B-2',
+        ]);
+
+        $response = $this->actingAs($admin)->get('/medicines/export/excel');
+        $response->assertOk();
+        $this->assertTrue(
+            str_contains($response->headers->get('content-disposition', ''), 'data_stok_obat_')
+        );
+
+        $file = $response->getFile();
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file->getPathname());
+
+        $this->assertSame(2, $spreadsheet->getSheetCount());
+        $sheet1 = $spreadsheet->getSheetByName('Data Stok Obat');
+        $sheet2 = $spreadsheet->getSheetByName('Detail Batch (FEFO)');
+        $this->assertNotNull($sheet1);
+        $this->assertNotNull($sheet2);
+
+        $this->assertSame('OBT-EXP-1', $sheet1->getCell('B5')->getValue());
+        $this->assertSame('Amoxicillin 500mg', $sheet1->getCell('C5')->getValue());
+        $this->assertSame('Aman', $sheet1->getCell('J5')->getValue());
+        $this->assertSame('=H5*K5', $sheet1->getCell('M5')->getValue());
+
+        $this->assertSame('OBT-EXP-2', $sheet1->getCell('B6')->getValue());
+        $this->assertSame('Stok Menipis', $sheet1->getCell('J6')->getValue());
+        $this->assertSame('=SUM(H5:H6)', $sheet1->getCell('H7')->getValue());
+
+        $this->assertSame('B-AMX-01', $sheet2->getCell('D5')->getValue());
+
+        // Filtered export (low_stock) should only include OBT-EXP-2
+        $filteredResponse = $this->actingAs($admin)->get('/medicines/export/excel?status=low_stock');
+        $filteredResponse->assertOk();
+        $filteredSpreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($filteredResponse->getFile()->getPathname());
+        $filteredSheet = $filteredSpreadsheet->getSheetByName('Data Stok Obat');
+        $this->assertSame('OBT-EXP-2', $filteredSheet->getCell('B5')->getValue());
+        $this->assertSame('TOTAL', $filteredSheet->getCell('A6')->getValue());
+    }
+
+    public function test_guest_and_kasir_cannot_export_stock_excel(): void
+    {
+        $this->get('/medicines/export/excel')->assertRedirect('/login');
+
+        $kasir = User::factory()->create(['role' => 'kasir']);
+        $this->actingAs($kasir)->get('/medicines/export/excel')->assertForbidden();
+    }
 }

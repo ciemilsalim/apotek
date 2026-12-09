@@ -423,11 +423,18 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                             <span className="hidden sm:inline">Riwayat Mutasi</span>
                         </Link>
                         <a
-                            href={route('medicines.export.excel', {
-                                ...(search ? { search } : {}),
-                                ...(categoryId ? { category_id: categoryId } : {}),
-                                ...(status && status !== 'all' ? { status } : {}),
-                            })}
+                            href={(() => {
+                                const params = {
+                                    ...(search ? { search } : {}),
+                                    ...(categoryId ? { category_id: categoryId } : {}),
+                                    ...(status && status !== 'all' ? { status } : {}),
+                                };
+                                if (typeof route === 'function' && route().has('medicines.export.excel')) {
+                                    return route('medicines.export.excel', params);
+                                }
+                                const qs = new URLSearchParams(params).toString();
+                                return `/medicines/export/excel${qs ? `?${qs}` : ''}`;
+                            })()}
                             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 sm:px-3.5 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-100 shadow-xs transition"
                             title="Export Data Stok ke Excel (.xlsx)"
                         >

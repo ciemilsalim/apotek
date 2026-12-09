@@ -8,6 +8,7 @@ import {
     ArrowRight,
     Banknote,
     Barcode,
+    Bluetooth,
     Camera,
     Check,
     CheckCircle2,
@@ -28,6 +29,17 @@ import {
     X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import {
+    connectBluetoothPrinter,
+    connectSerialPrinter,
+    disconnectBluetoothPrinter,
+    disconnectSerialPrinter,
+    getBluetoothPrinterStatus,
+    printReceiptViaBluetooth,
+    printReceiptViaRawBT,
+    printTestViaBluetooth,
+    subscribeBluetoothPrinter,
+} from '@/Utils/thermalPrinter';
 
 export default function PosIndex({
     medicines,
@@ -52,6 +64,16 @@ export default function PosIndex({
         const saved = localStorage.getItem('apotek_pos_auto_print');
         return saved !== null ? saved === 'true' : true;
     });
+    const [btStatus, setBtStatus] = useState(() => getBluetoothPrinterStatus());
+    const [btBusy, setBtBusy] = useState(false);
+    const [btError, setBtError] = useState('');
+    const [useRawBtAndroid, setUseRawBtAndroid] = useState(() => {
+        return localStorage.getItem('apotek_pos_rawbt') === 'true';
+    });
+
+    useEffect(() => {
+        return subscribeBluetoothPrinter(setBtStatus);
+    }, []);
 
     const searchInputRef = useRef(null);
 
@@ -108,7 +130,19 @@ export default function PosIndex({
 
             // 2. Otomatis cetak nota/kwitansi di printer termal saat berhasil bayar
             if (autoPrintThermal) {
-                const printTimer = setTimeout(() => {
+                const completedSale = flash.completed_sale;
+                const printTimer = setTimeout(async () => {
+                    if (getBluetoothPrinterStatus().connected) {
+                        try {
+                            await printReceiptViaBluetooth(completedSale, pharmacy, paperSize);
+                            return;
+                        } catch (err) {
+                            setBtError(err?.message || 'Gagal mencetak via koneksi langsung, beralih ke dialog browser.');
+                        }
+                    } else if (useRawBtAndroid) {
+                        printReceiptViaRawBT(completedSale, pharmacy, paperSize);
+                        return;
+                    }
                     window.print();
                 }, 350);
                 return () => clearTimeout(printTimer);
@@ -436,7 +470,71 @@ export default function PosIndex({
         );
     };
 
-    const handlePrintThermal = () => {
+    const handleConnectBluetooth = async () => {
+        setBtError('');
+        setBtBusy(true);
+        try {
+            await connectBluetoothPrinter();
+        } catch (err) {
+            if (err?.name !== 'NotFoundError') {
+                setBtError(err?.message || 'Gagal menghubungkan printer Bluetooth.');
+            }
+        } finally {
+            setBtBusy(false);
+        }
+    };
+
+    const handleConnectSerial = async () => {
+        setBtError('');
+        setBtBusy(true);
+        try {
+            await connectSerialPrinter(9600);
+        } catch (err) {
+            if (err?.name !== 'NotFoundError') {
+                setBtError(err?.message || 'Gagal membuka port Serial/COM printer.');
+            }
+        } finally {
+            setBtBusy(false);
+        }
+    };
+
+    const handleDisconnectPrinter = async () => {
+        setBtError('');
+        if (btStatus.serialConnected) {
+            await disconnectSerialPrinter();
+        } else {
+            disconnectBluetoothPrinter();
+        }
+    };
+
+    const handleTestPrintBluetooth = async () => {
+        setBtError('');
+        setBtBusy(true);
+        try {
+            await printTestViaBluetooth(pharmacy, paperSize);
+        } catch (err) {
+            setBtError(err?.message || 'Gagal mengirim tes cetak ke printer.');
+        } finally {
+            setBtBusy(false);
+        }
+    };
+
+    const handlePrintThermal = async () => {
+        setBtError('');
+        if (lastCompletedSale && getBluetoothPrinterStatus().connected) {
+            setBtBusy(true);
+            try {
+                await printReceiptViaBluetooth(lastCompletedSale, pharmacy, paperSize);
+                return;
+            } catch (err) {
+                setBtError(err?.message || 'Gagal mencetak langsung, beralih ke dialog browser.');
+            } finally {
+                setBtBusy(false);
+            }
+        } else if (lastCompletedSale && useRawBtAndroid) {
+            printReceiptViaRawBT(lastCompletedSale, pharmacy, paperSize);
+            return;
+        }
         window.print();
     };
 
@@ -811,6 +909,37 @@ export default function PosIndex({
                                     {readyPrescriptions.length}
                                 </span>
                             )}
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={
+                                btStatus.connected
+                                    ? handleDisconnectPrinter
+                                    : btStatus.serialSupported
+                                        ? handleConnectSerial
+                                        : handleConnectBluetooth
+                            }
+                            disabled={btBusy}
+                            className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold shadow-xs transition ${
+                                btStatus.connected
+                                    ? 'border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100'
+                                    : 'border-slate-200 bg-white text-slate-700 hover:text-blue-700 hover:bg-slate-50'
+                            }`}
+                            title={
+                                btStatus.connected
+                                    ? `Printer Terhubung: ${btStatus.deviceName || 'BP-LITE58'} (Klik untuk putus)`
+                                    : 'Hubungkan Printer BLUEPRINT BP-LITE58 (RPP02N COM/USB)'
+                            }
+                        >
+                            <Bluetooth className={`h-4 w-4 ${btStatus.connected ? 'text-blue-600' : 'text-slate-500'}`} />
+                            <span className="hidden md:inline">
+                                {btBusy
+                                    ? 'Menghubungkan...'
+                                    : btStatus.connected
+                                        ? `Printer: ${btStatus.deviceName || '58mm'}`
+                                        : 'BP-LITE58'}
+                            </span>
                         </button>
 
                         <Link
@@ -1282,6 +1411,91 @@ export default function PosIndex({
                                 }`}>
                                     {autoPrintThermal ? 'Aktif' : 'Manual'}
                                 </span>
+                            </div>
+
+                            {/* Direct Thermal Printer Controls (BLUEPRINT BP-LITE58 / RPP02N) */}
+                            <div className="no-print mt-2.5 p-2.5 rounded-xl border border-blue-200/80 bg-blue-50/60 space-y-2">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2 min-w-0">
+                                        <Bluetooth className={`h-4 w-4 shrink-0 ${btStatus.connected ? 'text-blue-600' : 'text-slate-400'}`} />
+                                        <div className="min-w-0">
+                                            <p className="text-[11px] font-bold text-slate-800 truncate">
+                                                {btStatus.connected
+                                                    ? `Terhubung: ${btStatus.deviceName || 'BP-LITE58'}`
+                                                    : 'BLUEPRINT BP-LITE58 (RPP02N - 58mm)'}
+                                            </p>
+                                            <p className="text-[10px] text-slate-500">
+                                                {btStatus.connected
+                                                    ? 'Cetak langsung ESC/POS tanpa dialog browser'
+                                                    : 'Windows: pilih COM/USB (Serial) atau Driver USB. Android: aktifkan RawBT.'}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                                        {btStatus.connected ? (
+                                            <>
+                                                <button
+                                                    type="button"
+                                                    onClick={handleTestPrintBluetooth}
+                                                    disabled={btBusy}
+                                                    className="rounded-lg border border-blue-200 bg-white px-2.5 py-1 text-[11px] font-bold text-blue-700 hover:bg-blue-100 transition"
+                                                >
+                                                    Tes Cetak
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={handleDisconnectPrinter}
+                                                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-100 transition"
+                                                >
+                                                    Putus
+                                                </button>
+                                            </>
+                                        ) : (
+                                            <>
+                                                {btStatus.serialSupported && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={handleConnectSerial}
+                                                        disabled={btBusy}
+                                                        className="rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-blue-700 transition"
+                                                        title="Hubungkan via Port COM Bluetooth RPP02N atau USB Serial (Windows)"
+                                                    >
+                                                        {btBusy ? 'Menyambung...' : 'Hubungkan COM/USB'}
+                                                    </button>
+                                                )}
+                                                {btStatus.btSupported && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={handleConnectBluetooth}
+                                                        disabled={btBusy}
+                                                        className="rounded-lg border border-blue-200 bg-white px-2.5 py-1 text-[11px] font-bold text-blue-700 hover:bg-blue-100 transition"
+                                                        title="Hubungkan via Web Bluetooth BLE"
+                                                    >
+                                                        BLE
+                                                    </button>
+                                                )}
+                                            </>
+                                        )}
+                                    </div>
+                                </div>
+                                <label className="flex items-center gap-2 cursor-pointer text-[11px] font-medium text-slate-700 pt-1 border-t border-blue-200/60">
+                                    <input
+                                        type="checkbox"
+                                        checked={useRawBtAndroid}
+                                        onChange={(e) => {
+                                            const val = e.target.checked;
+                                            setUseRawBtAndroid(val);
+                                            localStorage.setItem('apotek_pos_rawbt', val);
+                                        }}
+                                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                    />
+                                    <span>Mode Android RawBT (RPP02N Bluetooth PIN 0000)</span>
+                                </label>
+                                {btError && (
+                                    <p className="text-[10px] font-semibold text-red-600">
+                                        {btError}
+                                    </p>
+                                )}
                             </div>
                         </div>
 

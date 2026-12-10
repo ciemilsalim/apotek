@@ -166,7 +166,15 @@ async function sendRawBytesSerial(bytes) {
 // =========================================================================
 async function resolveWritableCharacteristic(server) {
     const services = await server.getPrimaryServices();
-    for (const service of services) {
+
+    // Prioritize known thermal printer GATT services over generic device services (e.g. 0x1800/0x180A)
+    const sortedServices = [...services].sort((a, b) => {
+        const aKnown = THERMAL_SERVICE_UUIDS.includes(a.uuid.toLowerCase()) ? 0 : 1;
+        const bKnown = THERMAL_SERVICE_UUIDS.includes(b.uuid.toLowerCase()) ? 0 : 1;
+        return aKnown - bKnown;
+    });
+
+    for (const service of sortedServices) {
         const characteristics = await service.getCharacteristics();
         for (const char of characteristics) {
             if (char.properties.writeWithoutResponse || char.properties.write) {
@@ -175,7 +183,7 @@ async function resolveWritableCharacteristic(server) {
         }
     }
     throw new Error(
-        'Karakteristik tulis (write) tidak ditemukan pada perangkat BLE ini. Catatan: BP-LITE58 (RPP02N) menggunakan Bluetooth Classic SPP — gunakan mode Serial/COM di Windows atau RawBT/Driver di Android.'
+        'Karakteristik tulis (write) tidak ditemukan pada perangkat BLE ini.'
     );
 }
 
@@ -235,6 +243,8 @@ async function sendRawBytesBle(bytes) {
         const chunk = bytes.slice(offset, offset + chunkSize);
         if (char.properties.writeWithoutResponse && typeof char.writeValueWithoutResponse === 'function') {
             await char.writeValueWithoutResponse(chunk);
+        } else if (typeof char.writeValueWithResponse === 'function') {
+            await char.writeValueWithResponse(chunk);
         } else {
             await char.writeValue(chunk);
         }
@@ -251,6 +261,8 @@ function formatRupiah(amount) {
 
 function sanitizeAscii(text) {
     return String(text ?? '')
+        .replace(/[–—]/g, '-')
+        .replace(/×/g, 'x')
         .replace(/[^\x20-\x7E\n]/g, ' ')
         .trim();
 }

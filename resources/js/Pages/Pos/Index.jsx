@@ -57,7 +57,10 @@ export default function PosIndex({
     const [selectedPrescription, setSelectedPrescription] = useState(null);
     const [lastCompletedSale, setLastCompletedSale] = useState(null);
     const [barcodeFeedback, setBarcodeFeedback] = useState(null);
-    const [paperSize, setPaperSize] = useState('58mm'); // '58mm' or '80mm'
+    const [paperSize, setPaperSize] = useState(() => {
+        const saved = localStorage.getItem('apotek_pos_paper_size');
+        return saved === '80mm' ? '80mm' : '58mm';
+    }); // '58mm' or '80mm'
     const [cameraScannerOpen, setCameraScannerOpen] = useState(false);
     const [autoPrintThermal, setAutoPrintThermal] = useState(() => {
         const saved = localStorage.getItem('apotek_pos_auto_print');
@@ -137,7 +140,7 @@ export default function PosIndex({
                         }
                     }
                     window.print();
-                }, 350);
+                }, 450);
                 return () => clearTimeout(printTimer);
             }
         }
@@ -954,11 +957,14 @@ export default function PosIndex({
                         size: ${paperSize === '80mm' ? '80mm auto' : '58mm auto'};
                         margin: 0;
                     }
-                    body {
+                    html, body {
                         margin: 0 !important;
                         padding: 0 !important;
                         background: #ffffff !important;
                         color: #000000 !important;
+                        width: 100% !important;
+                        height: auto !important;
+                        overflow: visible !important;
                         -webkit-print-color-adjust: exact;
                         print-color-adjust: exact;
                     }
@@ -966,8 +972,15 @@ export default function PosIndex({
                     body * {
                         visibility: hidden !important;
                     }
+                    /* Reset modal/dialog ancestors so transform/overflow-hidden/max-h do not clip or offset receipt */
+                    #modal, #modal * {
+                        transform: none !important;
+                        max-height: none !important;
+                        overflow: visible !important;
+                    }
                     #thermal-receipt, #thermal-receipt * {
                         visibility: visible !important;
+                        opacity: 1 !important;
                     }
                     #thermal-receipt {
                         position: absolute !important;
@@ -978,6 +991,7 @@ export default function PosIndex({
                         padding: 2mm 3mm 15mm 3mm !important;
                         margin: 0 !important;
                         border: none !important;
+                        border-radius: 0 !important;
                         box-shadow: none !important;
                         font-family: 'Courier New', Courier, monospace !important;
                         font-size: ${paperSize === '80mm' ? '12px' : '10.5px'} !important;
@@ -1295,39 +1309,6 @@ export default function PosIndex({
             >
                 {lastCompletedSale && (
                     <div className="flex flex-col max-h-[88vh] text-slate-900">
-                        {/* Thermal Print CSS */}
-                        <style dangerouslySetInnerHTML={{ __html: `
-                            @media print {
-                                @page {
-                                    size: ${paperSize === '80mm' ? '80mm auto' : '58mm auto'};
-                                    margin: 0;
-                                }
-                                body {
-                                    margin: 0 !important;
-                                    padding: 0 !important;
-                                    background: #fff !important;
-                                }
-                                /* Sembunyikan seluruh UI layar saat mencetak */
-                                body * {
-                                    visibility: hidden !important;
-                                }
-                                #thermal-receipt, #thermal-receipt * {
-                                    visibility: visible !important;
-                                }
-                                #thermal-receipt {
-                                    position: fixed !important;
-                                    left: 0 !important;
-                                    top: 0 !important;
-                                    width: ${paperSize === '80mm' ? '80mm' : '58mm'} !important;
-                                    margin: 0 !important;
-                                    padding: 2mm !important;
-                                    box-shadow: none !important;
-                                    border: none !important;
-                                    background: white !important;
-                                }
-                            }
-                        ` }} />
-
                         {/* Header & Thermal Printer Paper Size Selector */}
                         <div className="shrink-0 p-4 border-b border-slate-200 bg-white">
                             <div className="flex items-center justify-between mb-3">
@@ -1360,7 +1341,10 @@ export default function PosIndex({
                                 <div className="flex gap-1">
                                     <button
                                         type="button"
-                                        onClick={() => setPaperSize('58mm')}
+                                        onClick={() => {
+                                            setPaperSize('58mm');
+                                            localStorage.setItem('apotek_pos_paper_size', '58mm');
+                                        }}
                                         className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
                                             paperSize === '58mm'
                                                 ? 'bg-red-600 text-white border-red-600'
@@ -1371,7 +1355,10 @@ export default function PosIndex({
                                     </button>
                                     <button
                                         type="button"
-                                        onClick={() => setPaperSize('80mm')}
+                                        onClick={() => {
+                                            setPaperSize('80mm');
+                                            localStorage.setItem('apotek_pos_paper_size', '80mm');
+                                        }}
                                         className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
                                             paperSize === '80mm'
                                                 ? 'bg-red-600 text-white border-red-600'
@@ -1543,10 +1530,10 @@ export default function PosIndex({
                                             </div>
                                             <div className="flex justify-between">
                                                 <span>
-                                                    {item.quantity} x {item.price.toLocaleString('id-ID')}
+                                                    {item.quantity} x {Number(item.price || 0).toLocaleString('id-ID')}
                                                 </span>
                                                 <span>
-                                                    {item.subtotal.toLocaleString('id-ID')}
+                                                    {Number(item.subtotal || 0).toLocaleString('id-ID')}
                                                 </span>
                                             </div>
                                         </div>
@@ -1557,25 +1544,25 @@ export default function PosIndex({
                                 <div className="py-2 space-y-1 text-[11px] border-b border-dashed border-black">
                                     <div className="flex justify-between">
                                         <span>Subtotal:</span>
-                                        <span>{lastCompletedSale.subtotal.toLocaleString('id-ID')}</span>
+                                        <span>{Number(lastCompletedSale.subtotal || 0).toLocaleString('id-ID')}</span>
                                     </div>
-                                    {lastCompletedSale.discount > 0 && (
+                                    {Number(lastCompletedSale.discount || 0) > 0 && (
                                         <div className="flex justify-between">
                                             <span>Diskon:</span>
-                                            <span>-{lastCompletedSale.discount.toLocaleString('id-ID')}</span>
+                                            <span>-{Number(lastCompletedSale.discount || 0).toLocaleString('id-ID')}</span>
                                         </div>
                                     )}
                                     <div className="flex justify-between font-black text-xs pt-1">
                                         <span>TOTAL:</span>
-                                        <span>Rp {lastCompletedSale.total_amount.toLocaleString('id-ID')}</span>
+                                        <span>Rp {Number(lastCompletedSale.total_amount || 0).toLocaleString('id-ID')}</span>
                                     </div>
                                     <div className="flex justify-between">
                                         <span>Bayar:</span>
-                                        <span>Rp {lastCompletedSale.cash_paid.toLocaleString('id-ID')}</span>
+                                        <span>Rp {Number(lastCompletedSale.cash_paid || 0).toLocaleString('id-ID')}</span>
                                     </div>
                                     <div className="flex justify-between font-bold">
                                         <span>Kembali:</span>
-                                        <span>Rp {lastCompletedSale.change_amount.toLocaleString('id-ID')}</span>
+                                        <span>Rp {Number(lastCompletedSale.change_amount || 0).toLocaleString('id-ID')}</span>
                                     </div>
                                 </div>
 

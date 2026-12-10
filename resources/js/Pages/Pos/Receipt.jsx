@@ -14,7 +14,10 @@ import {
 
 export default function PosReceipt({ sale }) {
     const { pharmacy } = usePage().props;
-    const [paperSize, setPaperSize] = useState('58mm'); // '58mm' or '80mm'
+    const [paperSize, setPaperSize] = useState(() => {
+        const saved = localStorage.getItem('apotek_pos_paper_size');
+        return saved === '80mm' ? '80mm' : '58mm';
+    }); // '58mm' or '80mm'
     const [btStatus, setBtStatus] = useState(() => getBluetoothPrinterStatus());
     const [btBusy, setBtBusy] = useState(false);
     const [btError, setBtError] = useState('');
@@ -156,19 +159,24 @@ export default function PosReceipt({ sale }) {
                         size: ${paperSize === '80mm' ? '80mm auto' : '58mm auto'};
                         margin: 0;
                     }
-                    body {
+                    html, body {
                         margin: 0 !important;
                         padding: 0 !important;
                         background: #ffffff !important;
                         color: #000000 !important;
+                        width: 100% !important;
+                        height: auto !important;
+                        overflow: visible !important;
                         -webkit-print-color-adjust: exact;
                         print-color-adjust: exact;
                     }
                     body * {
                         visibility: hidden !important;
+                        transform: none !important;
                     }
                     #thermal-receipt, #thermal-receipt * {
                         visibility: visible !important;
+                        opacity: 1 !important;
                     }
                     #thermal-receipt {
                         position: absolute !important;
@@ -201,7 +209,10 @@ export default function PosReceipt({ sale }) {
                     <div className="flex gap-1">
                         <button
                             type="button"
-                            onClick={() => setPaperSize('58mm')}
+                            onClick={() => {
+                                setPaperSize('58mm');
+                                localStorage.setItem('apotek_pos_paper_size', '58mm');
+                            }}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                                 paperSize === '58mm'
                                     ? 'bg-red-600 text-white border-red-600'
@@ -212,7 +223,10 @@ export default function PosReceipt({ sale }) {
                         </button>
                         <button
                             type="button"
-                            onClick={() => setPaperSize('80mm')}
+                            onClick={() => {
+                                setPaperSize('80mm');
+                                localStorage.setItem('apotek_pos_paper_size', '80mm');
+                            }}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                                 paperSize === '80mm'
                                     ? 'bg-red-600 text-white border-red-600'
@@ -300,10 +314,10 @@ export default function PosReceipt({ sale }) {
                                 </div>
                                 <div className="flex justify-between">
                                     <span>
-                                        {item.quantity} {item.unit} x {item.price.toLocaleString('id-ID')}
+                                        {item.quantity} {item.unit} x {Number(item.price || 0).toLocaleString('id-ID')}
                                     </span>
                                     <span>
-                                        {item.subtotal.toLocaleString('id-ID')}
+                                        {Number(item.subtotal || 0).toLocaleString('id-ID')}
                                     </span>
                                 </div>
                             </div>
@@ -314,25 +328,25 @@ export default function PosReceipt({ sale }) {
                     <div className="py-2.5 space-y-1 text-[11px] border-b border-dashed border-black">
                         <div className="flex justify-between">
                             <span>Subtotal:</span>
-                            <span>{sale.subtotal.toLocaleString('id-ID')}</span>
+                            <span>{Number(sale.subtotal || 0).toLocaleString('id-ID')}</span>
                         </div>
-                        {sale.discount > 0 && (
+                        {Number(sale.discount || 0) > 0 && (
                             <div className="flex justify-between">
                                 <span>Diskon:</span>
-                                <span>-{sale.discount.toLocaleString('id-ID')}</span>
+                                <span>-{Number(sale.discount || 0).toLocaleString('id-ID')}</span>
                             </div>
                         )}
                         <div className="flex justify-between font-black text-xs pt-1">
                             <span>TOTAL BAYAR:</span>
-                            <span>Rp {sale.total_amount.toLocaleString('id-ID')}</span>
+                            <span>Rp {Number(sale.total_amount || 0).toLocaleString('id-ID')}</span>
                         </div>
                         <div className="flex justify-between">
                             <span>Uang Diterima:</span>
-                            <span>Rp {sale.cash_paid.toLocaleString('id-ID')}</span>
+                            <span>Rp {Number(sale.cash_paid || 0).toLocaleString('id-ID')}</span>
                         </div>
                         <div className="flex justify-between font-bold">
                             <span>Uang Kembalian:</span>
-                            <span>Rp {sale.change_amount.toLocaleString('id-ID')}</span>
+                            <span>Rp {Number(sale.change_amount || 0).toLocaleString('id-ID')}</span>
                         </div>
                     </div>
 

@@ -9,7 +9,6 @@ import {
     disconnectSerialPrinter,
     getBluetoothPrinterStatus,
     printReceiptViaBluetooth,
-    printReceiptViaRawBT,
     subscribeBluetoothPrinter,
 } from '@/Utils/thermalPrinter';
 
@@ -19,9 +18,6 @@ export default function PosReceipt({ sale }) {
     const [btStatus, setBtStatus] = useState(() => getBluetoothPrinterStatus());
     const [btBusy, setBtBusy] = useState(false);
     const [btError, setBtError] = useState('');
-    const [useRawBtAndroid, setUseRawBtAndroid] = useState(() => {
-        return localStorage.getItem('apotek_pos_rawbt') === 'true';
-    });
 
     useEffect(() => {
         return subscribeBluetoothPrinter(setBtStatus);
@@ -64,12 +60,6 @@ export default function PosReceipt({ sale }) {
         }
     };
 
-    const handleToggleRawBt = () => {
-        const next = !useRawBtAndroid;
-        setUseRawBtAndroid(next);
-        localStorage.setItem('apotek_pos_rawbt', next);
-    };
-
     const handlePrint = async () => {
         setBtError('');
         if (getBluetoothPrinterStatus().connected) {
@@ -82,9 +72,6 @@ export default function PosReceipt({ sale }) {
             } finally {
                 setBtBusy(false);
             }
-        } else if (useRawBtAndroid) {
-            printReceiptViaRawBT(sale, pharmacy, paperSize);
-            return;
         }
         window.print();
     };
@@ -119,29 +106,13 @@ export default function PosReceipt({ sale }) {
                     </div>
 
                     <div className="flex items-center gap-2">
-                        {btStatus.isAndroid ? (
-                            <button
-                                type="button"
-                                onClick={handleToggleRawBt}
-                                className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2.5 text-xs font-bold transition ${
-                                    useRawBtAndroid
-                                        ? 'border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100'
-                                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                                }`}
-                                title="Aktifkan/Nonaktifkan Mode RawBT untuk Bluetooth RPP02N di Tablet Android/Huawei"
-                            >
-                                <Bluetooth className="h-4 w-4" />
-                                <span className="hidden sm:inline">
-                                    {useRawBtAndroid ? 'RawBT: Aktif' : 'Aktifkan RawBT'}
-                                </span>
-                            </button>
-                        ) : (btStatus.serialSupported || btStatus.supported) && (
+                        {(btStatus.serialSupported || btStatus.supported) && (
                             <button
                                 type="button"
                                 onClick={
                                     btStatus.connected
                                         ? handleDisconnect
-                                        : btStatus.serialSupported
+                                        : btStatus.serialSupported && !btStatus.isAndroid
                                             ? handleConnectSerial
                                             : handleConnectBluetooth
                                 }
@@ -156,7 +127,7 @@ export default function PosReceipt({ sale }) {
                                 <span className="hidden sm:inline">
                                     {btStatus.connected
                                         ? `Printer: ${btStatus.deviceName || '58mm'}`
-                                        : btStatus.serialSupported
+                                        : btStatus.serialSupported && !btStatus.isAndroid
                                             ? 'Hubungkan COM/USB'
                                             : 'Hubungkan BT'}
                                 </span>

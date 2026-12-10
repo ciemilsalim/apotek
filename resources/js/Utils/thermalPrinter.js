@@ -34,7 +34,18 @@ const state = {
 };
 
 export function isAndroidDevice() {
-    return typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
+    if (typeof navigator === 'undefined') return false;
+    const ua = navigator.userAgent || '';
+    if (/Android|Xiaomi|Redmi|MIUI|HyperOS|Huawei|HarmonyOS|HMS/i.test(ua)) {
+        return true;
+    }
+    // Chrome on Android/HyperOS tablets (e.g. Redmi Pad 2 Pro) in "Desktop site" mode
+    // reports a Linux x86_64 UA while still having multi-touch support.
+    const isTouchLinux =
+        (navigator.maxTouchPoints || 0) > 1 &&
+        /Linux/i.test(ua) &&
+        !/Windows|Macintosh/i.test(ua);
+    return isTouchLinux;
 }
 
 export function isWebBluetoothSupported() {
@@ -404,6 +415,31 @@ export function printReceiptViaRawBT(sale, pharmacy, paperSize = '58mm') {
     const bytes = buildEscPosReceipt(sale, pharmacy, paperSize);
     const base64 = uint8ToBase64(bytes);
     window.location.href = `rawbt:base64,${base64}`;
+}
+
+export function printTestViaRawBT(pharmacy, paperSize = '58mm') {
+    const sampleSale = {
+        invoice_number: 'TES-BP-LITE58',
+        created_at: new Date().toISOString(),
+        customer_name: 'Tes Koneksi RPP02N',
+        payment_method: 'cash',
+        subtotal: 15000,
+        discount: 0,
+        total_amount: 15000,
+        cash_paid: 20000,
+        change_amount: 5000,
+        user: { name: 'Admin' },
+        items: [
+            {
+                medicine_name: 'Paracetamol 500mg (Tes)',
+                quantity: 2,
+                unit: 'Strip',
+                price: 7500,
+                subtotal: 15000,
+            },
+        ],
+    };
+    printReceiptViaRawBT(sampleSale, pharmacy, paperSize);
 }
 
 export async function printReceiptViaBluetooth(sale, pharmacy, paperSize = '58mm') {

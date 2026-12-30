@@ -1721,14 +1721,29 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                             </div>
 
                             {extraUnits.length > 0 && (
-                                <div className="space-y-2">
+                                <div className="space-y-2.5">
                                     {extraUnits.map((eu, idx) => (
                                         <div
                                             key={idx}
-                                            className="grid grid-cols-12 gap-2 items-end bg-white p-2.5 rounded-xl border border-slate-200"
+                                            className="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end bg-white p-3 rounded-xl border border-slate-200"
                                         >
-                                            <div className="col-span-3">
-                                                <label className="block text-[10px] font-bold text-slate-500">
+                                            <div className="col-span-2 sm:col-span-12 flex items-center justify-between sm:hidden pb-1 border-b border-slate-100">
+                                                <span className="text-[11px] font-extrabold text-slate-700">
+                                                    Satuan Tambahan #{idx + 1}
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setExtraUnits(extraUnits.filter((_, i) => i !== idx))
+                                                    }
+                                                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50"
+                                                >
+                                                    <Trash2 className="h-3.5 w-3.5" />
+                                                    <span>Hapus</span>
+                                                </button>
+                                            </div>
+                                            <div className="col-span-1 sm:col-span-3">
+                                                <label className="block text-[11px] font-bold text-slate-600 mb-1">
                                                     Nama Satuan
                                                 </label>
                                                 <input
@@ -1740,11 +1755,11 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                         setExtraUnits(next);
                                                     }}
                                                     placeholder="Strip / Box"
-                                                    className="w-full rounded-lg border border-slate-300 px-2 py-1.5 font-bold"
+                                                    className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold"
                                                 />
                                             </div>
-                                            <div className="col-span-3">
-                                                <label className="block text-[10px] font-bold text-slate-500">
+                                            <div className="col-span-1 sm:col-span-3">
+                                                <label className="block text-[11px] font-bold text-slate-600 mb-1">
                                                     Isi ({data.unit || 'Tab'})
                                                 </label>
                                                 <input
@@ -1756,11 +1771,11 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                         next[idx].conversion_quantity = e.target.value;
                                                         setExtraUnits(next);
                                                     }}
-                                                    className="w-full rounded-lg border border-slate-300 px-2 py-1.5 font-black"
+                                                    className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-black"
                                                 />
                                             </div>
-                                            <div className="col-span-2">
-                                                <label className="block text-[10px] font-bold text-slate-500">
+                                            <div className="col-span-1 sm:col-span-2">
+                                                <label className="block text-[11px] font-bold text-slate-600 mb-1">
                                                     Hrg Beli
                                                 </label>
                                                 <input
@@ -1772,11 +1787,11 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                         next[idx].buy_price = e.target.value;
                                                         setExtraUnits(next);
                                                     }}
-                                                    className="w-full rounded-lg border border-slate-300 px-2 py-1.5"
+                                                    className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
                                                 />
                                             </div>
-                                            <div className="col-span-3">
-                                                <label className="block text-[10px] font-bold text-red-600">
+                                            <div className="col-span-1 sm:col-span-3">
+                                                <label className="block text-[11px] font-bold text-red-600 mb-1">
                                                     Hrg Jual (Rp)
                                                 </label>
                                                 <input
@@ -1788,17 +1803,18 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                         next[idx].sell_price = e.target.value;
                                                         setExtraUnits(next);
                                                     }}
-                                                    className="w-full rounded-lg border border-red-300 px-2 py-1.5 font-bold text-red-700"
+                                                    className="w-full rounded-xl border border-red-300 px-2.5 py-2 text-xs font-bold text-red-700"
                                                     required
                                                 />
                                             </div>
-                                            <div className="col-span-1 flex justify-end">
+                                            <div className="hidden sm:flex sm:col-span-1 justify-end">
                                                 <button
                                                     type="button"
                                                     onClick={() =>
                                                         setExtraUnits(extraUnits.filter((_, i) => i !== idx))
                                                     }
-                                                    className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50"
+                                                    className="rounded-xl p-2 text-rose-600 hover:bg-rose-50"
+                                                    title="Hapus Satuan"
                                                 >
                                                     <Trash2 className="h-4 w-4" />
                                                 </button>

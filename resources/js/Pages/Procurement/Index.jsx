@@ -1,5 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import Modal from '@/Components/Modal';
+import Pagination from '@/Components/Pagination';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import {
     CheckCircle2,
@@ -301,12 +302,12 @@ export default function ProcurementIndex({
     return (
         <AuthenticatedLayout
             header={
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full">
-                    <div>
-                        <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
+                <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 xl:gap-4 w-full min-w-0">
+                    <div className="min-w-0 flex-1">
+                        <h1 className="text-lg sm:text-xl lg:text-2xl font-black tracking-tight text-slate-900">
                             Surat Pesanan & Penerimaan Obat (2 Tahap)
                         </h1>
-                        <p className="text-xs sm:text-sm text-slate-500 font-medium">
+                        <p className="mt-0.5 text-xs sm:text-sm text-slate-500 font-medium leading-snug break-words">
                             Pisahkan pengadaan & data obat masuk berdasarkan SP OOT, Prekursor, dan Biasa
                         </p>
                     </div>
@@ -314,17 +315,17 @@ export default function ProcurementIndex({
                         <button
                             type="button"
                             onClick={() => openCreateOrderModal()}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-3.5 py-2.5 text-xs font-black text-white shadow-xs hover:bg-red-700 transition"
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-red-600 px-3.5 py-2.5 text-xs font-black text-white shadow-xs hover:bg-red-700 active:scale-[0.98] transition"
                         >
-                            <FilePlus2 className="h-4 w-4" />
+                            <FilePlus2 className="h-4 w-4 shrink-0" />
                             <span>1. Buat Surat Pesanan (SP)</span>
                         </button>
                         <button
                             type="button"
                             onClick={openGenericReceiveModal}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2.5 text-xs font-black text-white shadow-xs hover:bg-emerald-700 transition"
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-600 px-3.5 py-2.5 text-xs font-black text-white shadow-xs hover:bg-emerald-700 active:scale-[0.98] transition"
                         >
-                            <PackageCheck className="h-4 w-4" />
+                            <PackageCheck className="h-4 w-4 shrink-0" />
                             <span>2. Terima Barang Masuk ({summary?.orders_pending || 0})</span>
                         </button>
                     </div>
@@ -468,7 +469,86 @@ export default function ProcurementIndex({
 
             {/* VIEW 1: TAHAP 1 - DAFTAR SURAT PESANAN */}
             {tab === 'orders' ? (
-                <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs mb-6">
+                <>
+                {/* Mobile View Orders (< 768px) */}
+                <div className="grid grid-cols-1 gap-3 md:hidden mb-6">
+                    {orders.data && orders.data.length > 0 ? (
+                        orders.data.map((po) => {
+                            const badge = SP_BADGES[po.sp_type] || SP_BADGES.biasa;
+                            const canReceive = ['ordered', 'partial'].includes(po.status);
+                            const fullOpenPo = openOrders.find((o) => o.id === po.id) || po;
+                            return (
+                                <div key={po.id} className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-3">
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="min-w-0">
+                                            <div className="font-mono font-black text-sm text-slate-900 break-all">
+                                                {po.sp_number}
+                                            </div>
+                                            <div className="text-xs font-bold text-slate-700 mt-0.5">
+                                                {po.supplier?.name || '-'}
+                                            </div>
+                                            <div className="text-[11px] text-slate-500">
+                                                Tgl SP: {po.sp_date ? new Date(po.sp_date).toLocaleDateString('id-ID') : '-'}
+                                            </div>
+                                        </div>
+                                        <span className={`shrink-0 rounded-lg border px-2.5 py-1 text-[10px] font-black ${badge.cls}`}>
+                                            {badge.short}
+                                        </span>
+                                    </div>
+
+                                    <div className="rounded-xl bg-slate-50 border border-slate-100 p-3 space-y-1">
+                                        {po.items?.map((it) => (
+                                            <div key={it.id} className="text-xs flex justify-between gap-2">
+                                                <span className="font-bold text-slate-800">{it.medicine?.name}</span>
+                                                <span className="shrink-0 font-semibold text-slate-600">
+                                                    {it.quantity_received}/{it.quantity_ordered} {it.unit_name}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                                        <a
+                                            href={route('procurement.orders.pdf', po.id)}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700"
+                                        >
+                                            <Printer className="h-3.5 w-3.5 text-red-600" />
+                                            <span>Cetak SP</span>
+                                        </a>
+                                        {canReceive && (
+                                            <button
+                                                type="button"
+                                                onClick={() => populateReceivingFromOrder(fullOpenPo)}
+                                                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-2.5 text-xs font-extrabold text-white"
+                                            >
+                                                <PackageCheck className="h-3.5 w-3.5" />
+                                                <span>Terima Barang</span>
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })
+                    ) : (
+                        <div className="py-12 text-center text-xs text-slate-400 bg-white rounded-2xl border border-slate-200">
+                            Belum ada Surat Pesanan pada kategori ini.
+                        </div>
+                    )}
+                    <div className="rounded-2xl border border-slate-200 overflow-hidden">
+                        <Pagination
+                            links={orders.links}
+                            from={orders.from}
+                            to={orders.to}
+                            total={orders.total}
+                            label="Surat Pesanan"
+                        />
+                    </div>
+                </div>
+
+                {/* Desktop & Tablet Table Orders (>= 768px) */}
+                <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs mb-6">
                     <div className="overflow-x-auto">
                         <table className="min-w-full text-left text-xs">
                             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
@@ -594,32 +674,15 @@ export default function ProcurementIndex({
                             </tbody>
                         </table>
                     </div>
-                    {orders.links && orders.links.length > 3 && (
-                        <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-xs">
-                            <div className="text-slate-500">
-                                Menampilkan {orders.from || 0} - {orders.to || 0} dari {orders.total} Surat Pesanan
-                            </div>
-                            <div className="flex gap-1">
-                                {orders.links.map((link, idx) => (
-                                    <button
-                                        key={idx}
-                                        type="button"
-                                        disabled={!link.url}
-                                        onClick={() => link.url && router.visit(link.url)}
-                                        dangerouslySetInnerHTML={{ __html: link.label }}
-                                        className={`rounded-lg px-2.5 py-1 ${
-                                            link.active
-                                                ? 'bg-red-600 text-white font-bold'
-                                                : link.url
-                                                ? 'text-slate-600 hover:bg-slate-100'
-                                                : 'text-slate-300 cursor-not-allowed'
-                                        }`}
-                                    />
-                                ))}
-                            </div>
-                        </div>
-                    )}
+                    <Pagination
+                        links={orders.links}
+                        from={orders.from}
+                        to={orders.to}
+                        total={orders.total}
+                        label="Surat Pesanan"
+                    />
                 </div>
+                </>
             ) : (
                 /* VIEW 2: TAHAP 2 - DATA OBAT MASUK TERPISAH BERDASARKAN SP (OOT, PREKURSOR, BIASA) */
                 <div className="space-y-3 mb-6">
@@ -642,7 +705,78 @@ export default function ProcurementIndex({
                         </Link>
                     </div>
 
-                    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+                    {/* Mobile View Receivings (< 768px) */}
+                    <div className="grid grid-cols-1 gap-3 md:hidden">
+                        {receivings.data && receivings.data.length > 0 ? (
+                            receivings.data.map((rcv) => {
+                                const badge = SP_BADGES[rcv.sp_type] || SP_BADGES.biasa;
+                                return (
+                                    <div key={rcv.id} className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-3">
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="min-w-0">
+                                                <div className="font-black text-sm text-slate-900 break-all">
+                                                    Faktur: {rcv.invoice_number}
+                                                </div>
+                                                <div className="text-[11px] font-mono text-slate-500">
+                                                    SP: {rcv.purchase_order?.sp_number || '-'} • {rcv.receiving_date ? new Date(rcv.receiving_date).toLocaleDateString('id-ID') : '-'}
+                                                </div>
+                                                <div className="text-xs font-bold text-slate-700 mt-0.5">
+                                                    {rcv.supplier?.name || '-'}
+                                                </div>
+                                            </div>
+                                            <span className={`shrink-0 rounded-lg border px-2 py-0.5 text-[10px] font-black ${badge.cls}`}>
+                                                {badge.short}
+                                            </span>
+                                        </div>
+
+                                        <div className="rounded-xl bg-slate-50 border border-slate-100 p-3 space-y-1">
+                                            {rcv.items?.map((it) => (
+                                                <div key={it.id} className="text-xs">
+                                                    <span className="font-bold text-slate-900">{it.medicine?.name}</span>{' '}
+                                                    <span className="font-black text-emerald-700">+{it.quantity_received} {it.unit_name}</span>
+                                                    <div className="text-[11px] font-mono text-slate-500">
+                                                        Batch: {it.batch_number} • ED: {it.expiry_date ? new Date(it.expiry_date).toLocaleDateString('id-ID') : '-'}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        <div className="flex items-center justify-between text-xs pt-1">
+                                            <div className="font-black text-sm text-slate-900">
+                                                {formatCurrency(rcv.grand_total)}
+                                            </div>
+                                            {rcv.payment_status === 'paid' ? (
+                                                <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-black text-emerald-800">
+                                                    LUNAS
+                                                </span>
+                                            ) : (
+                                                <span className="rounded-full bg-rose-100 px-2.5 py-1 text-[10px] font-black text-rose-800">
+                                                    HUTANG • Tempo {rcv.due_date ? new Date(rcv.due_date).toLocaleDateString('id-ID') : '-'}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+                                );
+                            })
+                        ) : (
+                            <div className="py-12 text-center text-xs text-slate-400 bg-white rounded-2xl border border-slate-200">
+                                Belum ada data penerimaan obat masuk.
+                            </div>
+                        )}
+                        <div className="rounded-2xl border border-slate-200 overflow-hidden">
+                            <Pagination
+                                links={receivings.links}
+                                from={receivings.from}
+                                to={receivings.to}
+                                total={receivings.total}
+                                label="penerimaan"
+                                activeColor="bg-emerald-600 text-white font-bold"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Desktop & Tablet Table Receivings (>= 768px) */}
+                    <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
                         <div className="overflow-x-auto">
                             <table className="min-w-full text-left text-xs">
                                 <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
@@ -736,31 +870,14 @@ export default function ProcurementIndex({
                                 </tbody>
                             </table>
                         </div>
-                        {receivings.links && receivings.links.length > 3 && (
-                            <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-xs">
-                                <div className="text-slate-500">
-                                    Menampilkan {receivings.from || 0} - {receivings.to || 0} dari {receivings.total} penerimaan
-                                </div>
-                                <div className="flex gap-1">
-                                    {receivings.links.map((link, idx) => (
-                                        <button
-                                            key={idx}
-                                            type="button"
-                                            disabled={!link.url}
-                                            onClick={() => link.url && router.visit(link.url)}
-                                            dangerouslySetInnerHTML={{ __html: link.label }}
-                                            className={`rounded-lg px-2.5 py-1 ${
-                                                link.active
-                                                    ? 'bg-emerald-600 text-white font-bold'
-                                                    : link.url
-                                                    ? 'text-slate-600 hover:bg-slate-100'
-                                                    : 'text-slate-300 cursor-not-allowed'
-                                            }`}
-                                        />
-                                    ))}
-                                </div>
-                            </div>
-                        )}
+                        <Pagination
+                            links={receivings.links}
+                            from={receivings.from}
+                            to={receivings.to}
+                            total={receivings.total}
+                            label="penerimaan"
+                            activeColor="bg-emerald-600 text-white font-bold"
+                        />
                     </div>
                 </div>
             )}
@@ -792,7 +909,7 @@ export default function ProcurementIndex({
                             <label className="block font-bold text-slate-700 mb-1.5">
                                 Jenis Surat Pesanan (Pemisahan Regulasi) *
                             </label>
-                            <div className="grid grid-cols-3 gap-2">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                 {[
                                     { id: 'biasa', title: 'SP Biasa (Reguler)' },
                                     { id: 'prekursor', title: 'SP Prekursor' },
@@ -894,9 +1011,9 @@ export default function ProcurementIndex({
                                 return (
                                     <div
                                         key={idx}
-                                        className="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 grid grid-cols-1 sm:grid-cols-12 gap-2 items-end"
+                                        className="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 grid grid-cols-2 lg:grid-cols-12 gap-2.5 items-end"
                                     >
-                                        <div className="sm:col-span-5">
+                                        <div className="col-span-2 lg:col-span-5">
                                             <label className="block text-[11px] font-bold text-slate-600 mb-1">
                                                 Obat
                                             </label>
@@ -921,7 +1038,7 @@ export default function ProcurementIndex({
                                                 ))}
                                             </select>
                                         </div>
-                                        <div className="sm:col-span-2">
+                                        <div className="col-span-1 lg:col-span-2">
                                             <label className="block text-[11px] font-bold text-slate-600 mb-1">
                                                 Qty Pesan
                                             </label>
@@ -936,7 +1053,7 @@ export default function ProcurementIndex({
                                                 required
                                             />
                                         </div>
-                                        <div className="sm:col-span-2">
+                                        <div className="col-span-1 lg:col-span-2">
                                             <label className="block text-[11px] font-bold text-slate-600 mb-1">
                                                 Satuan
                                             </label>
@@ -959,7 +1076,7 @@ export default function ProcurementIndex({
                                                 <option value="Tab" />
                                             </datalist>
                                         </div>
-                                        <div className="sm:col-span-2">
+                                        <div className="col-span-1 lg:col-span-2">
                                             <label className="block text-[11px] font-bold text-slate-600 mb-1">
                                                 Est. Harga Beli
                                             </label>
@@ -974,7 +1091,7 @@ export default function ProcurementIndex({
                                                 required
                                             />
                                         </div>
-                                        <div className="sm:col-span-1 flex justify-end">
+                                        <div className="col-span-1 lg:col-span-1 flex justify-end">
                                             <button
                                                 type="button"
                                                 onClick={() => removeOrderItemRow(idx)}
@@ -1163,7 +1280,7 @@ export default function ProcurementIndex({
                                             </button>
                                         )}
                                     </div>
-                                    <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
                                         <div>
                                             <label className="block text-[10px] font-bold text-slate-500">
                                                 Qty Masuk

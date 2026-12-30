@@ -1,6 +1,8 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import Modal from '@/Components/Modal';
-import { Head, Link, router, useForm } from '@inertiajs/react';
+import Pagination from '@/Components/Pagination';
+import ReportNavTabs from '@/Components/ReportNavTabs';
+import { Head, router, useForm } from '@inertiajs/react';
 import {
     AlertTriangle,
     Banknote,
@@ -8,6 +10,7 @@ import {
     Clock,
     FileSpreadsheet,
     FileText,
+    Filter,
     History,
     Search,
     Wallet,
@@ -125,30 +128,30 @@ export default function DebtsReport({ debts, suppliers, summary, filters }) {
     return (
         <AuthenticatedLayout
             header={
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full">
-                    <div>
-                        <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 xl:gap-4 w-full min-w-0">
+                    <div className="min-w-0 flex-1">
+                        <h1 className="text-lg sm:text-xl lg:text-2xl font-black text-slate-900 tracking-tight">
                             Laporan Hutang (Berdasarkan Waktu Jatuh Tempo)
                         </h1>
-                        <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                            Monitoring faktur kredit distributor & pelunasan otomatis ke Keuangan & Arus Kas (Khusus Admin)
+                        <p className="mt-0.5 text-xs sm:text-sm text-slate-500 font-medium leading-snug break-words">
+                            Monitoring faktur kredit distributor &amp; pelunasan otomatis ke Keuangan &amp; Arus Kas (Khusus Admin)
                         </p>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <a
                             href={getExportUrl('pdf')}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-red-700 hover:bg-slate-50 shadow-xs"
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-red-700 hover:bg-slate-50 shadow-xs"
                         >
-                            <FileText className="h-4 w-4 text-red-600" />
+                            <FileText className="h-4 w-4 text-red-600 shrink-0" />
                             <span>Cetak PDF</span>
                         </a>
                         <a
                             href={getExportUrl('excel')}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-green-700 hover:bg-slate-50 shadow-xs"
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-green-700 hover:bg-slate-50 shadow-xs"
                         >
-                            <FileSpreadsheet className="h-4 w-4 text-green-600" />
+                            <FileSpreadsheet className="h-4 w-4 text-green-600 shrink-0" />
                             <span>Unduh Excel</span>
                         </a>
                     </div>
@@ -158,38 +161,7 @@ export default function DebtsReport({ debts, suppliers, summary, filters }) {
             <Head title="Laporan Hutang Jatuh Tempo" />
 
             {/* Report Module Navigation Tabs */}
-            <div className="mb-4 flex overflow-x-auto border-b border-slate-200 bg-white px-4 pt-2 rounded-t-xl shadow-xs no-scrollbar">
-                <Link
-                    href={route('reports.index')}
-                    className="shrink-0 border-b-2 border-transparent px-3.5 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800"
-                >
-                    Laporan Penjualan
-                </Link>
-                <Link
-                    href={route('reports.incoming-medicines')}
-                    className="shrink-0 border-b-2 border-transparent px-3.5 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800"
-                >
-                    Laporan Pemasukan Obat (SP)
-                </Link>
-                <Link
-                    href={route('reports.outgoing-medicines')}
-                    className="shrink-0 border-b-2 border-transparent px-3.5 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800"
-                >
-                    Pengeluaran (Tab/Strip/Box)
-                </Link>
-                <Link
-                    href={route('debts.index')}
-                    className="shrink-0 border-b-2 border-red-600 px-3.5 py-2.5 text-xs font-bold text-red-700"
-                >
-                    Laporan Hutang Jatuh Tempo
-                </Link>
-                <Link
-                    href={route('finance.index')}
-                    className="shrink-0 border-b-2 border-transparent px-3.5 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800"
-                >
-                    Keuangan & Arus Kas
-                </Link>
-            </div>
+            <ReportNavTabs active="debts" />
 
             {/* Summary Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
@@ -234,7 +206,7 @@ export default function DebtsReport({ debts, suppliers, summary, filters }) {
             </div>
 
             {/* Due Status Quick Tabs */}
-            <div className="mb-4 flex flex-wrap gap-2">
+            <div className="mb-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
                 {[
                     { id: 'unpaid_all', label: 'Semua Belum Lunas' },
                     { id: 'overdue', label: `Lewat Jatuh Tempo (${summary.overdueCount})` },
@@ -250,9 +222,9 @@ export default function DebtsReport({ debts, suppliers, summary, filters }) {
                             setDueFilter(t.id);
                             applyFilter({ due_filter: t.id });
                         }}
-                        className={`rounded-xl px-3.5 py-2 text-xs font-extrabold border-2 transition ${
+                        className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-extrabold border-2 transition ${
                             dueFilter === t.id
-                                ? 'bg-red-600 text-white border-red-600'
+                                ? 'bg-red-600 text-white border-red-600 shadow-xs'
                                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                         }`}
                     >
@@ -262,73 +234,157 @@ export default function DebtsReport({ debts, suppliers, summary, filters }) {
             </div>
 
             {/* Filter Bar */}
-            <div className="mb-6 rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
+            <div className="mb-6 rounded-2xl bg-white border border-slate-200/90 p-4 shadow-xs">
                 <form
                     onSubmit={(e) => {
                         e.preventDefault();
                         applyFilter();
                     }}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end text-xs"
+                    className="space-y-3"
                 >
-                    <div>
-                        <label className="block font-bold text-slate-600 mb-1">Distributor (PBF)</label>
-                        <select
-                            value={supplierId}
-                            onChange={(e) => setSupplierId(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-bold bg-white"
-                        >
-                            <option value="">Semua Distributor</option>
-                            {suppliers.map((s) => (
-                                <option key={s.id} value={s.id}>
-                                    {s.name}
-                                </option>
-                            ))}
-                        </select>
+                    <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5 text-xs font-bold uppercase tracking-wider text-slate-600">
+                        <Filter className="h-4 w-4 text-red-600" />
+                        <span>Filter Waktu Jatuh Tempo &amp; Distributor</span>
                     </div>
-                    <div>
-                        <label className="block font-bold text-slate-600 mb-1">Jatuh Tempo Dari</label>
-                        <input
-                            type="date"
-                            value={startDueDate}
-                            onChange={(e) => setStartDueDate(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5"
-                        />
-                    </div>
-                    <div>
-                        <label className="block font-bold text-slate-600 mb-1">Jatuh Tempo Sampai</label>
-                        <input
-                            type="date"
-                            value={endDueDate}
-                            onChange={(e) => setEndDueDate(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5"
-                        />
-                    </div>
-                    <div>
-                        <label className="block font-bold text-slate-600 mb-1">Cari No. Faktur / SP</label>
-                        <div className="relative">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end text-xs">
+                        <div>
+                            <label className="block font-bold text-slate-600 mb-1">Distributor (PBF)</label>
+                            <select
+                                value={supplierId}
+                                onChange={(e) => setSupplierId(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-bold bg-white"
+                            >
+                                <option value="">Semua Distributor</option>
+                                {suppliers.map((s) => (
+                                    <option key={s.id} value={s.id}>
+                                        {s.name}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        <div>
+                            <label className="block font-bold text-slate-600 mb-1">Jatuh Tempo Dari</label>
                             <input
-                                type="text"
-                                value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                                placeholder="No. Faktur / SP..."
-                                className="w-full rounded-xl border border-slate-300 pl-8 pr-3 py-2.5"
+                                type="date"
+                                value={startDueDate}
+                                onChange={(e) => setStartDueDate(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5"
                             />
                         </div>
-                    </div>
-                    <div>
-                        <button
-                            type="submit"
-                            className="w-full rounded-xl bg-red-600 px-5 py-2.5 font-extrabold text-white hover:bg-red-700"
-                        >
-                            Filter Jatuh Tempo
-                        </button>
+                        <div>
+                            <label className="block font-bold text-slate-600 mb-1">Jatuh Tempo Sampai</label>
+                            <input
+                                type="date"
+                                value={endDueDate}
+                                onChange={(e) => setEndDueDate(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5"
+                            />
+                        </div>
+                        <div>
+                            <label className="block font-bold text-slate-600 mb-1">Cari No. Faktur / SP</label>
+                            <div className="relative">
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
+                                <input
+                                    type="text"
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                    placeholder="No. Faktur / SP..."
+                                    className="w-full rounded-xl border border-slate-300 pl-8 pr-3 py-2.5"
+                                />
+                            </div>
+                        </div>
+                        <div>
+                            <button
+                                type="submit"
+                                className="w-full rounded-xl bg-red-600 px-5 py-2.5 font-extrabold text-white hover:bg-red-700 transition shadow-xs"
+                            >
+                                Filter Jatuh Tempo
+                            </button>
+                        </div>
                     </div>
                 </form>
             </div>
 
-            {/* Debts Table */}
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs mb-6">
+            {/* Mobile Card View (< 768px) */}
+            <div className="grid grid-cols-1 gap-3 md:hidden mb-6">
+                {debts.data && debts.data.length > 0 ? (
+                    debts.data.map((d) => (
+                        <div key={d.id} className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-3">
+                            <div className="flex items-start justify-between gap-2">
+                                <div className="min-w-0">
+                                    <div className="text-sm font-black text-slate-900 break-all">
+                                        Faktur: {d.invoice_number}
+                                    </div>
+                                    <div className="text-xs font-bold text-slate-700 mt-0.5">
+                                        {d.supplier?.name || '-'}
+                                    </div>
+                                    <div className="text-[11px] font-mono text-slate-500">
+                                        Tempo: {d.due_date ? new Date(d.due_date).toLocaleDateString('id-ID') : '-'}
+                                    </div>
+                                </div>
+                                <div className="shrink-0">{renderDueBadge(d)}</div>
+                            </div>
+
+                            <div className="rounded-xl bg-slate-50 border border-slate-100 p-3 text-xs space-y-1">
+                                <div className="flex justify-between">
+                                    <span className="text-slate-500">Total Faktur:</span>
+                                    <span className="font-semibold text-slate-800">{formatCurrency(d.grand_total)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-slate-500">Sudah Dibayar:</span>
+                                    <span className="font-bold text-emerald-700">{formatCurrency(d.paid_amount)}</span>
+                                </div>
+                                <div className="flex justify-between border-t border-slate-200 pt-1">
+                                    <span className="font-bold text-slate-700">Sisa Hutang:</span>
+                                    <span className="font-black text-rose-700">{formatCurrency(d.remaining_debt)}</span>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-2 pt-0.5">
+                                {d.debt_payments?.length > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setSelectedDebt(d);
+                                            setHistoryModalOpen(true);
+                                        }}
+                                        className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-700"
+                                    >
+                                        <History className="h-3.5 w-3.5" />
+                                        <span>Riwayat ({d.debt_payments.length})</span>
+                                    </button>
+                                )}
+                                {d.payment_status !== 'paid' && (
+                                    <button
+                                        type="button"
+                                        onClick={() => openPayModal(d)}
+                                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-2.5 text-xs font-extrabold text-white"
+                                    >
+                                        <Banknote className="h-4 w-4" />
+                                        <span>Bayar / Lunasi</span>
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    ))
+                ) : (
+                    <div className="py-12 text-center text-xs text-slate-400 bg-white rounded-2xl border border-slate-200">
+                        Tidak ada faktur hutang pada filter jatuh tempo ini.
+                    </div>
+                )}
+                <div className="rounded-2xl border border-slate-200 overflow-hidden">
+                    <Pagination
+                        links={debts.links}
+                        from={debts.from}
+                        to={debts.to}
+                        total={debts.total}
+                        label="faktur hutang"
+                    />
+                </div>
+            </div>
+
+            {/* Desktop & Tablet Debts Table (>= 768px) */}
+            <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs mb-6">
                 <div className="overflow-x-auto">
                     <table className="min-w-full text-left text-xs">
                         <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase text-slate-600">
@@ -417,31 +473,13 @@ export default function DebtsReport({ debts, suppliers, summary, filters }) {
                         </tbody>
                     </table>
                 </div>
-                {debts.links && debts.links.length > 3 && (
-                    <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-xs">
-                        <div className="text-slate-500">
-                            Menampilkan {debts.from || 0} - {debts.to || 0} dari {debts.total} faktur hutang
-                        </div>
-                        <div className="flex gap-1">
-                            {debts.links.map((link, idx) => (
-                                <button
-                                    key={idx}
-                                    type="button"
-                                    disabled={!link.url}
-                                    onClick={() => link.url && router.visit(link.url)}
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
-                                    className={`rounded-lg px-2.5 py-1 ${
-                                        link.active
-                                            ? 'bg-red-600 text-white font-bold'
-                                            : link.url
-                                            ? 'text-slate-600 hover:bg-slate-100'
-                                            : 'text-slate-300 cursor-not-allowed'
-                                    }`}
-                                />
-                            ))}
-                        </div>
-                    </div>
-                )}
+                <Pagination
+                    links={debts.links}
+                    from={debts.from}
+                    to={debts.to}
+                    total={debts.total}
+                    label="faktur hutang"
+                />
             </div>
 
             {/* Modal Pembayaran / Pelunasan Hutang */}

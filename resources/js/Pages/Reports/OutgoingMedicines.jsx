@@ -1,10 +1,12 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import ReportNavTabs from '@/Components/ReportNavTabs';
+import { Head, router } from '@inertiajs/react';
 import {
     Boxes,
     Calendar,
     FileSpreadsheet,
     FileText,
+    Filter,
     Layers,
     Pill,
     Search,
@@ -19,8 +21,6 @@ export default function OutgoingMedicinesReport({
     categories,
     filters,
 }) {
-    const { auth } = usePage().props;
-    const isAdmin = auth?.user?.role === 'admin';
 
     const [viewMode, setViewMode] = useState('rekap'); // 'rekap' or 'logs'
     const [period, setPeriod] = useState(filters.period || 'monthly');
@@ -68,30 +68,30 @@ export default function OutgoingMedicinesReport({
     return (
         <AuthenticatedLayout
             header={
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full">
-                    <div>
-                        <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 xl:gap-4 w-full min-w-0">
+                    <div className="min-w-0 flex-1">
+                        <h1 className="text-lg sm:text-xl lg:text-2xl font-black text-slate-900 tracking-tight">
                             Laporan Pengeluaran Obat (Tab, Strip, dan Box)
                         </h1>
-                        <p className="text-xs sm:text-sm text-slate-500 font-medium">
+                        <p className="mt-0.5 text-xs sm:text-sm text-slate-500 font-medium leading-snug break-words">
                             Rincian kuantitas obat keluar berdasarkan satuan Tablet (Tab), Strip, dan Box
                         </p>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <a
                             href={getExportUrl('pdf')}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-red-700 hover:bg-slate-50 shadow-xs"
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-red-700 hover:bg-slate-50 shadow-xs"
                         >
-                            <FileText className="h-4 w-4 text-red-600" />
+                            <FileText className="h-4 w-4 text-red-600 shrink-0" />
                             <span>Cetak PDF</span>
                         </a>
                         <a
                             href={getExportUrl('excel')}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-green-700 hover:bg-slate-50 shadow-xs"
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-green-700 hover:bg-slate-50 shadow-xs"
                         >
-                            <FileSpreadsheet className="h-4 w-4 text-green-600" />
+                            <FileSpreadsheet className="h-4 w-4 text-green-600 shrink-0" />
                             <span>Unduh Excel</span>
                         </a>
                     </div>
@@ -101,40 +101,7 @@ export default function OutgoingMedicinesReport({
             <Head title="Laporan Pengeluaran Obat (Tab, Strip, Box)" />
 
             {/* Report Module Navigation Tabs */}
-            <div className="mb-4 flex overflow-x-auto border-b border-slate-200 bg-white px-4 pt-2 rounded-t-xl shadow-xs no-scrollbar">
-                <Link
-                    href={route('reports.index')}
-                    className="shrink-0 border-b-2 border-transparent px-3.5 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800"
-                >
-                    Laporan Penjualan
-                </Link>
-                <Link
-                    href={route('reports.incoming-medicines')}
-                    className="shrink-0 border-b-2 border-transparent px-3.5 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800"
-                >
-                    Laporan Pemasukan Obat (SP)
-                </Link>
-                <Link
-                    href={route('reports.outgoing-medicines')}
-                    className="shrink-0 border-b-2 border-red-600 px-3.5 py-2.5 text-xs font-bold text-red-700"
-                >
-                    Pengeluaran (Tab/Strip/Box)
-                </Link>
-                <Link
-                    href={route('reports.profit-loss')}
-                    className="shrink-0 border-b-2 border-transparent px-3.5 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800"
-                >
-                    Laba Rugi
-                </Link>
-                {isAdmin && (
-                    <Link
-                        href={route('debts.index')}
-                        className="shrink-0 border-b-2 border-transparent px-3.5 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800"
-                    >
-                        Laporan Hutang Jatuh Tempo
-                    </Link>
-                )}
-            </div>
+            <ReportNavTabs active="outgoing" />
 
             {/* 4 Prominent Unit Summary Cards: Tab | Strip | Box | Lainnya */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
@@ -185,7 +152,7 @@ export default function OutgoingMedicinesReport({
             </div>
 
             {/* Quick Unit Filter Pills */}
-            <div className="mb-4 flex flex-wrap gap-2">
+            <div className="mb-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
                 {[
                     { id: 'all', label: 'Semua Satuan' },
                     { id: 'tab', label: 'Khusus Tab / Tablet' },
@@ -200,7 +167,7 @@ export default function OutgoingMedicinesReport({
                             setUnitFilter(u.id);
                             applyFilter({ unit_filter: u.id });
                         }}
-                        className={`rounded-xl px-3.5 py-2 text-xs font-extrabold border-2 transition ${
+                        className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-extrabold border-2 transition ${
                             unitFilter === u.id
                                 ? 'bg-slate-900 text-white border-slate-900'
                                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -211,123 +178,141 @@ export default function OutgoingMedicinesReport({
                 ))}
             </div>
 
-            {/* Filter Form */}
-            <div className="mb-6 rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
+            {/* 2-Tier Filter Bar (Spacious columns, zero w-1/2 cramping) */}
+            <div className="mb-6 rounded-2xl bg-white border border-slate-200/90 p-4 shadow-xs">
                 <form
                     onSubmit={(e) => {
                         e.preventDefault();
                         applyFilter();
                     }}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end text-xs"
+                    className="space-y-3"
                 >
-                    <div>
-                        <label className="block font-bold text-slate-600 mb-1">Periode</label>
-                        <select
-                            value={period}
-                            onChange={(e) => setPeriod(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-bold bg-white"
-                        >
-                            <option value="daily">Harian</option>
-                            <option value="monthly">Bulanan</option>
-                            <option value="custom">Rentang Tanggal</option>
-                        </select>
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600">
+                            <Filter className="h-4 w-4 text-red-600" />
+                            <span>Filter Pengeluaran Obat</span>
+                        </div>
+                        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-xs font-medium">
+                            {[
+                                { id: 'monthly', label: 'Bulanan' },
+                                { id: 'daily', label: 'Harian' },
+                                { id: 'custom', label: 'Rentang Tanggal' },
+                            ].map((p) => (
+                                <button
+                                    key={p.id}
+                                    type="button"
+                                    onClick={() => setPeriod(p.id)}
+                                    className={`rounded-lg px-3 py-1.5 transition ${
+                                        period === p.id
+                                            ? 'bg-white font-bold text-red-700 shadow-xs'
+                                            : 'text-slate-600 hover:text-slate-900'
+                                    }`}
+                                >
+                                    {p.label}
+                                </button>
+                            ))}
+                        </div>
                     </div>
 
-                    {period === 'daily' && (
-                        <div>
-                            <label className="block font-bold text-slate-600 mb-1">Tanggal</label>
-                            <input
-                                type="date"
-                                value={date}
-                                onChange={(e) => setDate(e.target.value)}
-                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5"
-                            />
-                        </div>
-                    )}
-
-                    {period === 'monthly' && (
-                        <div>
-                            <label className="block font-bold text-slate-600 mb-1">Bulan</label>
-                            <input
-                                type="month"
-                                value={month}
-                                onChange={(e) => setMonth(e.target.value)}
-                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5"
-                            />
-                        </div>
-                    )}
-
-                    {period === 'custom' && (
-                        <>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end text-xs">
+                        {period === 'daily' && (
                             <div>
-                                <label className="block font-bold text-slate-600 mb-1">Dari</label>
+                                <label className="block font-bold text-slate-600 mb-1">Tanggal</label>
                                 <input
                                     type="date"
-                                    value={startDate}
-                                    onChange={(e) => setStartDate(e.target.value)}
+                                    value={date}
+                                    onChange={(e) => setDate(e.target.value)}
                                     className="w-full rounded-xl border border-slate-300 px-3 py-2.5"
                                 />
                             </div>
+                        )}
+
+                        {period === 'monthly' && (
                             <div>
-                                <label className="block font-bold text-slate-600 mb-1">Sampai</label>
+                                <label className="block font-bold text-slate-600 mb-1">Bulan</label>
                                 <input
-                                    type="date"
-                                    value={endDate}
-                                    onChange={(e) => setEndDate(e.target.value)}
+                                    type="month"
+                                    value={month}
+                                    onChange={(e) => setMonth(e.target.value)}
                                     className="w-full rounded-xl border border-slate-300 px-3 py-2.5"
                                 />
                             </div>
-                        </>
-                    )}
+                        )}
 
-                    <div>
-                        <label className="block font-bold text-slate-600 mb-1">Sumber Pengeluaran</label>
-                        <select
-                            value={source}
-                            onChange={(e) => setSource(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-bold bg-white"
-                        >
-                            <option value="all">Semua (Kasir POS + Stok Keluar)</option>
-                            <option value="sale">Penjualan Kasir / Resep</option>
-                            <option value="manual">Mutasi Stok Keluar Manual</option>
-                        </select>
-                    </div>
+                        {period === 'custom' && (
+                            <>
+                                <div>
+                                    <label className="block font-bold text-slate-600 mb-1">Dari Tanggal</label>
+                                    <input
+                                        type="date"
+                                        value={startDate}
+                                        onChange={(e) => setStartDate(e.target.value)}
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2.5"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block font-bold text-slate-600 mb-1">Sampai Tanggal</label>
+                                    <input
+                                        type="date"
+                                        value={endDate}
+                                        onChange={(e) => setEndDate(e.target.value)}
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2.5"
+                                    />
+                                </div>
+                            </>
+                        )}
 
-                    <div>
-                        <label className="block font-bold text-slate-600 mb-1">Cari Obat / Kategori</label>
-                        <div className="flex gap-1.5">
+                        <div>
+                            <label className="block font-bold text-slate-600 mb-1">Sumber Pengeluaran</label>
+                            <select
+                                value={source}
+                                onChange={(e) => setSource(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-bold bg-white"
+                            >
+                                <option value="all">Semua (Kasir POS + Stok Keluar)</option>
+                                <option value="sale">Penjualan Kasir / Resep</option>
+                                <option value="manual">Mutasi Stok Keluar Manual</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="block font-bold text-slate-600 mb-1">Kategori Obat</label>
                             <select
                                 value={categoryId}
                                 onChange={(e) => setCategoryId(e.target.value)}
-                                className="w-1/2 rounded-xl border border-slate-300 px-2 py-2.5 bg-white"
+                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-bold bg-white"
                             >
-                                <option value="">Semua Kat.</option>
+                                <option value="">Semua Kategori</option>
                                 {categories.map((c) => (
                                     <option key={c.id} value={c.id}>
                                         {c.name}
                                     </option>
                                 ))}
                             </select>
-                            <div className="relative w-1/2">
-                                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                        </div>
+
+                        <div>
+                            <label className="block font-bold text-slate-600 mb-1">Cari Nama / Kode Obat</label>
+                            <div className="relative">
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
                                 <input
                                     type="text"
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
-                                    placeholder="Nama obat..."
-                                    className="w-full rounded-xl border border-slate-300 pl-7 pr-2 py-2.5"
+                                    placeholder="Nama / kode obat..."
+                                    className="w-full rounded-xl border border-slate-300 pl-8 pr-3 py-2.5"
                                 />
                             </div>
                         </div>
-                    </div>
 
-                    <div>
-                        <button
-                            type="submit"
-                            className="w-full rounded-xl bg-red-600 px-5 py-2.5 font-extrabold text-white hover:bg-red-700"
-                        >
-                            Terapkan
-                        </button>
+                        <div>
+                            <button
+                                type="submit"
+                                className="w-full rounded-xl bg-red-600 px-5 py-2.5 font-extrabold text-white hover:bg-red-700 transition shadow-xs"
+                            >
+                                Terapkan Filter
+                            </button>
+                        </div>
                     </div>
                 </form>
             </div>
@@ -365,7 +350,51 @@ export default function OutgoingMedicinesReport({
             </div>
 
             {viewMode === 'rekap' ? (
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs mb-6">
+                <>
+                {/* Mobile Card View Rekap (< 768px) */}
+                <div className="grid grid-cols-1 gap-3 md:hidden mb-6">
+                    {medicineBreakdown && medicineBreakdown.length > 0 ? (
+                        medicineBreakdown.map((row) => (
+                            <div key={row.medicine_id} className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-3">
+                                <div className="flex items-start justify-between gap-2">
+                                    <div className="min-w-0">
+                                        <div className="text-sm font-extrabold text-slate-900 break-words">{row.medicine_name}</div>
+                                        <div className="text-[11px] font-mono text-slate-500">{row.medicine_code} • {row.category_name}</div>
+                                    </div>
+                                    <span className="shrink-0 rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-black text-slate-800">
+                                        Total: {row.total_base_qty} {row.base_unit}
+                                    </span>
+                                </div>
+                                <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                                    <div className="rounded-xl bg-blue-50 border border-blue-200 p-2">
+                                        <div className="text-[10px] font-bold text-blue-700 uppercase">TAB</div>
+                                        <div className="font-black text-blue-900 mt-0.5">{row.qty_tab > 0 ? row.qty_tab : '-'}</div>
+                                    </div>
+                                    <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-2">
+                                        <div className="text-[10px] font-bold text-emerald-700 uppercase">STRIP</div>
+                                        <div className="font-black text-emerald-900 mt-0.5">{row.qty_strip > 0 ? row.qty_strip : '-'}</div>
+                                    </div>
+                                    <div className="rounded-xl bg-red-50 border border-red-200 p-2">
+                                        <div className="text-[10px] font-bold text-red-700 uppercase">BOX</div>
+                                        <div className="font-black text-red-900 mt-0.5">{row.qty_box > 0 ? row.qty_box : '-'}</div>
+                                    </div>
+                                </div>
+                                {row.qty_other > 0 && (
+                                    <div className="text-[11px] text-slate-600 font-semibold">
+                                        Satuan Lain: {row.qty_other} ({row.other_unit_labels})
+                                    </div>
+                                )}
+                            </div>
+                        ))
+                    ) : (
+                        <div className="py-12 text-center text-xs text-slate-400 bg-white rounded-2xl border border-slate-200">
+                            Belum ada data pengeluaran obat pada filter periode ini.
+                        </div>
+                    )}
+                </div>
+
+                {/* Desktop & Tablet Table Rekap (>= 768px) */}
+                <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs mb-6">
                     <div className="overflow-x-auto">
                         <table className="min-w-full text-left text-xs">
                             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase text-slate-600">
@@ -430,8 +459,43 @@ export default function OutgoingMedicinesReport({
                         </table>
                     </div>
                 </div>
+                </>
             ) : (
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs mb-6">
+                <>
+                {/* Mobile Card View Logs (< 768px) */}
+                <div className="grid grid-cols-1 gap-3 md:hidden mb-6">
+                    {logs && logs.length > 0 ? (
+                        logs.map((log) => (
+                            <div key={log.id} className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2">
+                                <div className="flex items-start justify-between gap-2">
+                                    <div className="min-w-0">
+                                        <div className="text-sm font-extrabold text-slate-900 break-words">
+                                            {log.medicine?.name || '-'}
+                                        </div>
+                                        <div className="text-[11px] font-mono text-slate-500">
+                                            Batch: {log.batch_number || '-'}
+                                        </div>
+                                    </div>
+                                    <span className="shrink-0 rounded-xl bg-red-100 px-2.5 py-1 text-xs font-black text-red-800">
+                                        {log.resolved_unit_qty} {log.resolved_unit}
+                                    </span>
+                                </div>
+                                <div className="text-xs text-slate-600">{log.notes || '-'}</div>
+                                <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                                    <span>{new Date(log.created_at).toLocaleString('id-ID')}</span>
+                                    <span className="font-semibold text-slate-700">{log.user?.name || '-'}</span>
+                                </div>
+                            </div>
+                        ))
+                    ) : (
+                        <div className="py-12 text-center text-xs text-slate-400 bg-white rounded-2xl border border-slate-200">
+                            Tidak ada riwayat pengeluaran obat.
+                        </div>
+                    )}
+                </div>
+
+                {/* Desktop & Tablet Table Logs (>= 768px) */}
+                <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs mb-6">
                     <div className="overflow-x-auto">
                         <table className="min-w-full text-left text-xs">
                             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase text-slate-600">
@@ -486,6 +550,7 @@ export default function OutgoingMedicinesReport({
                         </table>
                     </div>
                 </div>
+                </>
             )}
         </AuthenticatedLayout>
     );

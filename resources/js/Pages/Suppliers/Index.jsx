@@ -1,5 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import Modal from '@/Components/Modal';
+import Pagination from '@/Components/Pagination';
 import { Head, router, useForm } from '@inertiajs/react';
 import {
     Building2,
@@ -126,21 +127,21 @@ export default function SuppliersIndex({ suppliers, filters, stats }) {
     return (
         <AuthenticatedLayout
             header={
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full">
-                    <div>
-                        <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
+                <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 xl:gap-4 w-full min-w-0">
+                    <div className="min-w-0 flex-1">
+                        <h1 className="text-lg sm:text-xl lg:text-2xl font-black tracking-tight text-slate-900">
                             Data Supplier & Distributor (PBF)
                         </h1>
-                        <p className="text-xs sm:text-sm text-slate-500 font-medium">
+                        <p className="mt-0.5 text-xs sm:text-sm text-slate-500 font-medium leading-snug break-words">
                             Kelola daftar Pedagang Besar Farmasi (PBF), kontak sales, dan termin jatuh tempo
                         </p>
                     </div>
                     <button
                         type="button"
                         onClick={openCreateModal}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-xs font-black text-white shadow-xs hover:bg-red-700 transition shrink-0"
+                        className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-red-600 px-4 py-2.5 text-xs font-black text-white shadow-xs hover:bg-red-700 active:scale-[0.98] transition shrink-0 self-start xl:self-auto"
                     >
-                        <Plus className="h-4 w-4" />
+                        <Plus className="h-4 w-4 shrink-0" />
                         <span>Tambah Supplier</span>
                     </button>
                 </div>
@@ -149,53 +150,142 @@ export default function SuppliersIndex({ suppliers, filters, stats }) {
             <Head title="Data Supplier (PBF)" />
 
             {/* Summary & Filter Tabs */}
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex gap-2">
-                    {[
-                        { id: 'all', label: `Semua (${stats?.total || 0})` },
-                        { id: 'active', label: `Aktif (${stats?.active || 0})` },
-                        { id: 'inactive', label: 'Nonaktif' },
-                    ].map((t) => (
-                        <button
-                            key={t.id}
-                            type="button"
-                            onClick={() => handleStatusFilter(t.id)}
-                            className={`rounded-xl px-3.5 py-2 text-xs font-extrabold border-2 transition ${
-                                status === t.id
-                                    ? 'bg-red-600 text-white border-red-600'
-                                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                            }`}
-                        >
-                            {t.label}
-                        </button>
-                    ))}
-                </div>
+            <div className="mb-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+                {[
+                    { id: 'all', label: `Semua (${stats?.total || 0})` },
+                    { id: 'active', label: `Aktif (${stats?.active || 0})` },
+                    { id: 'inactive', label: 'Nonaktif' },
+                ].map((t) => (
+                    <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => handleStatusFilter(t.id)}
+                        className={`shrink-0 rounded-xl px-4 py-2 text-xs font-extrabold border-2 transition ${
+                            status === t.id
+                                ? 'bg-red-600 text-white border-red-600 shadow-xs'
+                                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                        }`}
+                    >
+                        {t.label}
+                    </button>
+                ))}
             </div>
 
             {/* Search Bar */}
-            <div className="mb-6 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
-                <form onSubmit={handleSearch} className="flex gap-2">
+            <div className="mb-6 rounded-2xl border border-slate-200/80 bg-white p-3.5 sm:p-4 shadow-xs">
+                <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-2.5">
                     <div className="relative flex-1">
-                        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
                         <input
                             type="text"
-                            placeholder="Cari nama distributor / PBF, kode supplier, nama sales, atau nomor telepon..."
+                            placeholder="Cari nama distributor / PBF, kode supplier, nama sales, atau telepon..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-4 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:outline-none"
+                            className="w-full rounded-xl border border-slate-300 bg-slate-50/70 pl-10 pr-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:outline-none"
                         />
                     </div>
                     <button
                         type="submit"
-                        className="rounded-xl bg-red-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-red-700 transition shadow-xs"
+                        className="w-full sm:w-auto rounded-xl bg-red-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-red-700 transition shadow-xs shrink-0"
                     >
                         Cari
                     </button>
                 </form>
             </div>
 
-            {/* Suppliers Table */}
-            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs mb-6">
+            {/* Mobile View: High Contrast Flat Cards (< 768px) */}
+            <div className="grid grid-cols-1 gap-3 md:hidden mb-6">
+                {suppliers.data && suppliers.data.length > 0 ? (
+                    suppliers.data.map((sup) => (
+                        <div
+                            key={sup.id}
+                            className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-3"
+                        >
+                            <div className="flex items-start justify-between gap-2">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 text-red-700 shrink-0">
+                                        <Truck className="h-5 w-5" />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <div className="text-sm font-extrabold text-slate-900 break-words">
+                                            {sup.name}
+                                        </div>
+                                        <div className="text-[11px] font-mono text-slate-500">
+                                            {sup.code}
+                                            {!sup.is_active && ' • Nonaktif'}
+                                        </div>
+                                    </div>
+                                </div>
+                                <span className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-1 text-[11px] font-bold text-amber-800">
+                                    <Clock className="h-3 w-3" />
+                                    <span>TOP {sup.default_term_days} Hr</span>
+                                </span>
+                            </div>
+
+                            <div className="rounded-xl bg-slate-50 border border-slate-100 p-3 space-y-1.5 text-xs">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="font-bold text-slate-800 flex items-center gap-1.5">
+                                        <User className="h-3.5 w-3.5 text-slate-400" />
+                                        <span>{sup.contact_person || 'Belum ada PIC'}</span>
+                                    </span>
+                                    <span className="text-[11px] font-bold text-slate-600">
+                                        {sup.purchase_orders_count || 0} SP • {sup.purchase_receivings_count || 0} Faktur
+                                    </span>
+                                </div>
+                                {sup.phone && (
+                                    <div className="text-slate-600 flex items-center gap-1.5">
+                                        <Phone className="h-3.5 w-3.5 text-slate-400" />
+                                        <span>{sup.phone}</span>
+                                    </div>
+                                )}
+                                {sup.address && (
+                                    <div className="text-slate-500 flex items-start gap-1.5">
+                                        <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0 mt-0.5" />
+                                        <span className="break-words">{sup.address}</span>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="flex items-center gap-2 pt-1">
+                                <button
+                                    type="button"
+                                    onClick={() => openEditModal(sup)}
+                                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                                >
+                                    <Edit className="h-3.5 w-3.5" />
+                                    <span>Ubah Data</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => confirmDelete(sup)}
+                                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-100"
+                                >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                    <span>Hapus</span>
+                                </button>
+                            </div>
+                        </div>
+                    ))
+                ) : (
+                    <div className="py-12 text-center text-xs text-slate-400 bg-white rounded-2xl border border-slate-200">
+                        <Building2 className="mx-auto h-9 w-9 text-slate-300 mb-2" />
+                        <p className="font-bold text-slate-600">Belum ada data supplier / distributor</p>
+                    </div>
+                )}
+
+                <div className="rounded-2xl border border-slate-200 overflow-hidden">
+                    <Pagination
+                        links={suppliers.links}
+                        from={suppliers.from}
+                        to={suppliers.to}
+                        total={suppliers.total}
+                        label="supplier"
+                    />
+                </div>
+            </div>
+
+            {/* Desktop & Tablet Unified Table (>= 768px) */}
+            <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs mb-6">
                 <div className="overflow-x-auto">
                     <table className="min-w-full text-left text-xs">
                         <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
@@ -309,30 +399,13 @@ export default function SuppliersIndex({ suppliers, filters, stats }) {
                     </table>
                 </div>
 
-                {suppliers.links && suppliers.links.length > 3 && (
-                    <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-xs">
-                        <div className="text-slate-500">
-                            Menampilkan {suppliers.from || 0} - {suppliers.to || 0} dari {suppliers.total} supplier
-                        </div>
-                        <div className="flex gap-1">
-                            {suppliers.links.map((link, idx) => (
-                                <button
-                                    key={idx}
-                                    disabled={!link.url}
-                                    onClick={() => link.url && router.visit(link.url)}
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
-                                    className={`rounded-lg px-2.5 py-1 ${
-                                        link.active
-                                            ? 'bg-red-600 text-white font-bold'
-                                            : link.url
-                                            ? 'text-slate-600 hover:bg-slate-100'
-                                            : 'text-slate-300 cursor-not-allowed'
-                                    }`}
-                                />
-                            ))}
-                        </div>
-                    </div>
-                )}
+                <Pagination
+                    links={suppliers.links}
+                    from={suppliers.from}
+                    to={suppliers.to}
+                    total={suppliers.total}
+                    label="supplier"
+                />
             </div>
 
             {/* Create / Edit Modal */}

@@ -740,31 +740,32 @@ export default function PosIndex({
                                         key={itemKey}
                                         className="p-3 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition"
                                     >
-                                        <div className="min-w-0 flex-1">
+                                        <div className="min-w-0 flex-1 space-y-1">
                                             <div className="text-sm font-bold text-slate-900 truncate">
                                                 {item.name}
                                             </div>
-                                            <div className="text-xs font-semibold text-slate-700 flex flex-wrap items-center gap-1.5 mt-0.5">
-                                                <span>{formatCurrency(item.price)} /</span>
+                                            <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-700">
                                                 {hasMultiUnits ? (
                                                     <select
                                                         value={item.unit}
                                                         onChange={(e) => changeCartItemUnit(itemKey, e.target.value)}
-                                                        className="rounded-lg border border-red-300 bg-red-50 px-2 py-0.5 text-xs font-black text-red-700 focus:outline-none"
+                                                        className="rounded-lg border border-red-300 bg-red-50 px-2 py-1 text-xs font-black text-red-700 focus:outline-none max-w-full"
                                                         title="Pilih satuan pengeluaran (Tab / Strip / Box)"
                                                     >
                                                         {item.available_units.map((u) => (
                                                             <option key={u.unit_name} value={u.unit_name}>
-                                                                {u.unit_name} ({formatCurrency(u.sell_price)})
+                                                                {u.unit_name} • {formatCurrency(u.sell_price)}
                                                             </option>
                                                         ))}
                                                     </select>
                                                 ) : (
-                                                    <span>{item.unit}</span>
+                                                    <span>
+                                                        {formatCurrency(item.price)} / {item.unit}
+                                                    </span>
                                                 )}
-                                                <span className="text-slate-400 font-normal">
-                                                    (Subtotal: {formatCurrency(item.price * item.quantity)})
-                                                </span>
+                                            </div>
+                                            <div className="text-[11px] font-bold text-slate-500">
+                                                Subtotal: <span className="text-slate-900">{formatCurrency(item.price * item.quantity)}</span>
                                             </div>
                                         </div>
 

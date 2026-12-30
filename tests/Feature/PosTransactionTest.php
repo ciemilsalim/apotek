@@ -123,11 +123,11 @@ class PosTransactionTest extends TestCase
             'min_stock' => 5,
         ]);
 
-        // Batch A expires earlier
+        // Batch A expires earlier (still valid/saleable)
         $batchA = \App\Models\MedicineBatch::create([
             'medicine_id' => $medicine->id,
             'batch_number' => 'BATCH-EXP-EARLY',
-            'expiry_date' => '2026-11-15',
+            'expiry_date' => now()->addMonths(2)->toDateString(),
             'initial_stock' => 10,
             'current_stock' => 10,
             'buy_price' => 5000,
@@ -137,7 +137,7 @@ class PosTransactionTest extends TestCase
         $batchB = \App\Models\MedicineBatch::create([
             'medicine_id' => $medicine->id,
             'batch_number' => 'BATCH-EXP-LATER',
-            'expiry_date' => '2027-06-20',
+            'expiry_date' => now()->addMonths(8)->toDateString(),
             'initial_stock' => 20,
             'current_stock' => 20,
             'buy_price' => 5000,

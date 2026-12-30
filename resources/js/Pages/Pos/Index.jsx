@@ -226,36 +226,61 @@ export default function PosIndex({
         return matchesCategory && matchesSearch;
     });
 
-    // Add to cart
-    const addToCart = (med, notify = false) => {
-        let addedSuccessfully = false;
+    // Calculate total base stock already allocated in cart for a medicine
+    const getAllocatedBaseStock = (cartList, medId, excludeCartKey = null) => {
+        return cartList.reduce((acc, c) => {
+            if (c.id === medId && c.cartKey !== excludeCartKey) {
+                return acc + c.quantity * (c.conversion_quantity || 1);
+            }
+            return acc;
+        }, 0);
+    };
+
+    // Add to cart (supports multi-unit Tab, Strip, Box with distinct prices)
+    const addToCart = (med, notify = false, preferredUnitName = null) => {
+        const units = med.available_units && med.available_units.length > 0
+            ? med.available_units
+            : [{ unit_name: med.unit, conversion_quantity: 1, sell_price: parseFloat(med.sell_price) }];
+
+        const chosenUnit = preferredUnitName
+            ? (units.find((u) => u.unit_name.toLowerCase() === preferredUnitName.toLowerCase()) || units[0])
+            : units[0];
+
+        const unitName = chosenUnit.unit_name;
+        const convQty = Math.max(1, parseInt(chosenUnit.conversion_quantity || 1, 10));
+        const unitPrice = parseFloat(chosenUnit.sell_price ?? med.sell_price);
+        const cartKey = `${med.id}__${unitName.toLowerCase()}`;
 
         setCart((prev) => {
-            const existingIndex = prev.findIndex((item) => item.id === med.id);
+            const allocatedOther = getAllocatedBaseStock(prev, med.id, cartKey);
+            const existingIndex = prev.findIndex((item) => (item.cartKey || `${item.id}__${item.unit.toLowerCase()}`) === cartKey);
+
             if (existingIndex > -1) {
-                const currentQty = prev[existingIndex].quantity;
-                if (currentQty >= med.stock) {
+                const nextQty = prev[existingIndex].quantity + 1;
+                if (allocatedOther + nextQty * convQty > med.stock) {
                     alert(`Stok ${med.name} hanya tersisa ${med.stock} ${med.unit}.`);
                     return prev;
                 }
                 const updated = [...prev];
-                updated[existingIndex].quantity += 1;
-                addedSuccessfully = true;
+                updated[existingIndex] = { ...updated[existingIndex], quantity: nextQty };
                 return updated;
             } else {
-                if (med.stock < 1) {
-                    alert(`Stok ${med.name} habis.`);
+                if (allocatedOther + convQty > med.stock) {
+                    alert(`Stok ${med.name} tidak mencukupi untuk 1 ${unitName} (butuh ${convQty} ${med.unit}, sisa ${med.stock - allocatedOther} ${med.unit}).`);
                     return prev;
                 }
-                addedSuccessfully = true;
                 return [
                     ...prev,
                     {
+                        cartKey,
                         id: med.id,
                         code: med.code,
                         name: med.name,
-                        unit: med.unit,
-                        price: parseFloat(med.sell_price),
+                        base_unit: med.unit,
+                        unit: unitName,
+                        conversion_quantity: convQty,
+                        available_units: units,
+                        price: unitPrice,
                         stock: med.stock,
                         quantity: 1,
                     },
@@ -265,7 +290,7 @@ export default function PosIndex({
 
         if (notify) {
             playBeep();
-            setBarcodeFeedback(`✓ ${med.name} (+1 ${med.unit})`);
+            setBarcodeFeedback(`✓ ${med.name} (+1 ${unitName})`);
             setTimeout(() => setBarcodeFeedback(null), 2500);
         }
 
@@ -350,15 +375,18 @@ export default function PosIndex({
     };
 
     // Update quantity (with delta +1 or -1)
-    const updateQuantity = (id, delta) => {
+    const updateQuantity = (targetKey, delta) => {
         setCart((prev) => {
             return prev
                 .map((item) => {
-                    if (item.id === id) {
+                    const iKey = item.cartKey || String(item.id);
+                    if (iKey === targetKey) {
                         const newQty = item.quantity + delta;
                         if (newQty <= 0) return null; // removed
-                        if (newQty > item.stock) {
-                            alert(`Maksimal stok tersedia adalah ${item.stock} ${item.unit}.`);
+                        const conv = item.conversion_quantity || 1;
+                        const allocatedOther = getAllocatedBaseStock(prev, item.id, iKey);
+                        if (allocatedOther + newQty * conv > item.stock) {
+                            alert(`Maksimal stok tersedia adalah ${item.stock} ${item.base_unit || item.unit}.`);
                             return item;
                         }
                         return { ...item, quantity: newQty };
@@ -370,8 +398,55 @@ export default function PosIndex({
         searchInputRef.current?.focus();
     };
 
-    const removeFromCart = (id) => {
-        setCart((prev) => prev.filter((item) => item.id !== id));
+    // Change unit (Tab / Strip / Box) directly in cart
+    const changeCartItemUnit = (targetKey, newUnitName) => {
+        setCart((prev) => {
+            const idx = prev.findIndex((i) => (i.cartKey || String(i.id)) === targetKey);
+            if (idx === -1) return prev;
+            const current = prev[idx];
+            const foundUnit = (current.available_units || []).find(
+                (u) => u.unit_name.toLowerCase() === newUnitName.toLowerCase(),
+            );
+            if (!foundUnit) return prev;
+
+            const newConv = Math.max(1, parseInt(foundUnit.conversion_quantity || 1, 10));
+            const newCartKey = `${current.id}__${foundUnit.unit_name.toLowerCase()}`;
+            const allocatedOther = getAllocatedBaseStock(prev, current.id, targetKey);
+
+            if (allocatedOther + current.quantity * newConv > current.stock) {
+                alert(
+                    `Stok tidak cukup untuk ${current.quantity} ${foundUnit.unit_name} (butuh ${current.quantity * newConv} ${current.base_unit || current.unit}, sisa ${current.stock - allocatedOther}).`,
+                );
+                return prev;
+            }
+
+            const duplicateIdx = prev.findIndex(
+                (i, iIdx) => iIdx !== idx && (i.cartKey || String(i.id)) === newCartKey,
+            );
+
+            if (duplicateIdx > -1) {
+                const merged = [...prev];
+                merged[duplicateIdx] = {
+                    ...merged[duplicateIdx],
+                    quantity: merged[duplicateIdx].quantity + current.quantity,
+                };
+                return merged.filter((_, iIdx) => iIdx !== idx);
+            }
+
+            const updated = [...prev];
+            updated[idx] = {
+                ...current,
+                cartKey: newCartKey,
+                unit: foundUnit.unit_name,
+                conversion_quantity: newConv,
+                price: parseFloat(foundUnit.sell_price),
+            };
+            return updated;
+        });
+    };
+
+    const removeFromCart = (targetKey) => {
+        setCart((prev) => prev.filter((item) => (item.cartKey || String(item.id)) !== targetKey));
         searchInputRef.current?.focus();
     };
 
@@ -432,6 +507,7 @@ export default function PosIndex({
         const formattedItems = cart.map((item) => ({
             medicine_id: item.id,
             quantity: item.quantity,
+            unit_name: item.unit,
         }));
 
         router.post(
@@ -645,18 +721,37 @@ export default function PosIndex({
                     <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
                         {cart.length > 0 ? (
                             <div className="overflow-y-auto max-h-48 sm:max-h-56 divide-y divide-slate-100">
-                                {cart.map((item) => (
+                                {cart.map((item) => {
+                                    const itemKey = item.cartKey || String(item.id);
+                                    const hasMultiUnits = item.available_units && item.available_units.length > 1;
+                                    return (
                                     <div
-                                        key={item.id}
+                                        key={itemKey}
                                         className="p-3 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition"
                                     >
                                         <div className="min-w-0 flex-1">
                                             <div className="text-sm font-bold text-slate-900 truncate">
                                                 {item.name}
                                             </div>
-                                            <div className="text-xs font-semibold text-slate-700">
-                                                {formatCurrency(item.price)} / {item.unit}
-                                                <span className="text-slate-400 font-normal ml-1.5">
+                                            <div className="text-xs font-semibold text-slate-700 flex flex-wrap items-center gap-1.5 mt-0.5">
+                                                <span>{formatCurrency(item.price)} /</span>
+                                                {hasMultiUnits ? (
+                                                    <select
+                                                        value={item.unit}
+                                                        onChange={(e) => changeCartItemUnit(itemKey, e.target.value)}
+                                                        className="rounded-lg border border-red-300 bg-red-50 px-2 py-0.5 text-xs font-black text-red-700 focus:outline-none"
+                                                        title="Pilih satuan pengeluaran (Tab / Strip / Box)"
+                                                    >
+                                                        {item.available_units.map((u) => (
+                                                            <option key={u.unit_name} value={u.unit_name}>
+                                                                {u.unit_name} ({formatCurrency(u.sell_price)})
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                ) : (
+                                                    <span>{item.unit}</span>
+                                                )}
+                                                <span className="text-slate-400 font-normal">
                                                     (Subtotal: {formatCurrency(item.price * item.quantity)})
                                                 </span>
                                             </div>
@@ -666,7 +761,7 @@ export default function PosIndex({
                                         <div className="flex items-center gap-1.5">
                                             <button
                                                 type="button"
-                                                onClick={() => updateQuantity(item.id, -1)}
+                                                onClick={() => updateQuantity(itemKey, -1)}
                                                 className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 active:scale-95 transition"
                                                 title="Kurangi 1"
                                             >
@@ -677,7 +772,7 @@ export default function PosIndex({
                                             </span>
                                             <button
                                                 type="button"
-                                                onClick={() => updateQuantity(item.id, 1)}
+                                                onClick={() => updateQuantity(itemKey, 1)}
                                                 className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600 text-white hover:bg-red-700 active:scale-95 transition"
                                                 title="Tambah 1"
                                             >
@@ -685,7 +780,7 @@ export default function PosIndex({
                                             </button>
                                             <button
                                                 type="button"
-                                                onClick={() => removeFromCart(item.id)}
+                                                onClick={() => removeFromCart(itemKey)}
                                                 className="p-1.5 text-slate-300 hover:text-rose-600 ml-0.5 transition"
                                                 title="Hapus dari keranjang"
                                             >
@@ -693,7 +788,8 @@ export default function PosIndex({
                                             </button>
                                         </div>
                                     </div>
-                                ))}
+                                    );
+                                })}
                             </div>
                         ) : (
                             <div className="py-8 text-center text-xs text-slate-400">
@@ -1530,7 +1626,9 @@ export default function PosIndex({
                                             </div>
                                             <div className="flex justify-between">
                                                 <span>
-                                                    {item.quantity} x {Number(item.price || 0).toLocaleString('id-ID')}
+                                                    {item.sold_quantity && Number(item.conversion_quantity) > 1
+                                                        ? `${Number(item.sold_quantity)} ${item.sold_unit || item.unit} x ${Number(item.sold_unit_price || item.price || 0).toLocaleString('id-ID')}`
+                                                        : `${item.quantity} ${item.unit || ''} x ${Number(item.price || 0).toLocaleString('id-ID')}`}
                                                 </span>
                                                 <span>
                                                     {Number(item.subtotal || 0).toLocaleString('id-ID')}

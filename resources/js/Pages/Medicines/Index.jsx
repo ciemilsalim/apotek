@@ -41,6 +41,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
     const { pharmacy } = usePage().props;
     const [search, setSearch] = useState(filters.search || '');
     const [categoryId, setCategoryId] = useState(filters.category_id || '');
+    const [spCategoryFilter, setSpCategoryFilter] = useState(filters.sp_category || '');
     const [status, setStatus] = useState(filters.status || 'all');
 
     // Camera Scanner & Excel Import States
@@ -89,12 +90,15 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
 
     // Form for Create / Edit Medicine
     const [imagePreview, setImagePreview] = useState(null);
+    const [extraUnits, setExtraUnits] = useState([]);
+    const [convertStockMultiplier, setConvertStockMultiplier] = useState(1);
     const { data, setData, post, put, processing, errors, reset, clearErrors } =
         useForm({
             code: '',
             name: '',
             generic_name: '',
             category_id: categories[0]?.id || '',
+            sp_category: 'biasa',
             unit: 'Strip',
             buy_price: '',
             sell_price: '',
@@ -112,6 +116,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
     const restockForm = useForm({
         type: 'in',
         quantity: 10,
+        unit_name: '',
         notes: 'Penerimaan stok dari distributor',
         batch_mode: 'new', // 'new' or 'existing'
         batch_id: '',
@@ -141,7 +146,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
         e.preventDefault();
         router.get(
             route('medicines.index'),
-            { search, category_id: categoryId, status },
+            { search, category_id: categoryId, sp_category: spCategoryFilter, status },
             { preserveState: true },
         );
     };
@@ -150,7 +155,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
         setStatus(newStatus);
         router.get(
             route('medicines.index'),
-            { search, category_id: categoryId, status: newStatus },
+            { search, category_id: categoryId, sp_category: spCategoryFilter, status: newStatus },
             { preserveState: true },
         );
     };
@@ -200,6 +205,8 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
         reset();
         clearErrors();
         setImagePreview(null);
+        setExtraUnits([]);
+        setConvertStockMultiplier(1);
         // Generate barcode custom 12-digit otomatis
         const randomDigits = Math.floor(100000000 + Math.random() * 900000000);
         const newCode = `200${randomDigits}`;
@@ -211,7 +218,8 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
             name: '',
             generic_name: '',
             category_id: categories[0]?.id || '',
-            unit: 'Strip',
+            sp_category: 'biasa',
+            unit: 'Tab',
             buy_price: '',
             sell_price: '',
             stock: 10,
@@ -230,11 +238,25 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
         setEditingMedicine(med);
         clearErrors();
         setImagePreview(med.image_url || null);
+        setConvertStockMultiplier(1);
+        const nonBase = (med.available_units || []).filter(
+            (u) => !u.is_base && Number(u.conversion_quantity) > 1,
+        );
+        setExtraUnits(
+            nonBase.map((u) => ({
+                unit_name: u.unit_name,
+                conversion_quantity: u.conversion_quantity,
+                buy_price: u.buy_price,
+                sell_price: u.sell_price,
+                barcode: u.barcode || '',
+            })),
+        );
         setData({
             code: med.code,
             name: med.name,
             generic_name: med.generic_name || '',
             category_id: med.category_id,
+            sp_category: med.sp_category || 'biasa',
             unit: med.unit,
             buy_price: med.buy_price,
             sell_price: med.sell_price,
@@ -265,16 +287,25 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        const payload = {
+            ...data,
+            unit_conversions: JSON.stringify(extraUnits),
+        };
         if (editingMedicine) {
-            router.post(route('medicines.update', editingMedicine.id), {
-                ...data,
-                _method: 'put',
-            }, {
-                forceFormData: true,
-                onSuccess: () => setModalOpen(false),
-            });
+            router.post(
+                route('medicines.update', editingMedicine.id),
+                {
+                    ...payload,
+                    convert_stock_multiplier: convertStockMultiplier,
+                    _method: 'put',
+                },
+                {
+                    forceFormData: true,
+                    onSuccess: () => setModalOpen(false),
+                },
+            );
         } else {
-            post(route('medicines.store'), {
+            router.post(route('medicines.store'), payload, {
                 forceFormData: true,
                 onSuccess: () => setModalOpen(false),
             });
@@ -293,6 +324,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
         restockForm.setData({
             type: 'in',
             quantity: 10,
+            unit_name: med.unit || '',
             notes: 'Penerimaan stok dari distributor',
             batch_mode: hasBatches ? 'existing' : 'new',
             batch_id: hasBatches ? String(med.batches[0].id) : '',
@@ -530,6 +562,16 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
 
                     <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
                         <select
+                            value={spCategoryFilter}
+                            onChange={(e) => setSpCategoryFilter(e.target.value)}
+                            className="w-full sm:w-40 rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold text-slate-700 focus:border-red-500 focus:outline-none bg-white"
+                        >
+                            <option value="">Semua Gol. SP</option>
+                            <option value="biasa">SP Biasa</option>
+                            <option value="prekursor">SP Prekursor</option>
+                            <option value="oot">SP OOT</option>
+                        </select>
+                        <select
                             value={categoryId}
                             onChange={(e) => setCategoryId(e.target.value)}
                             className="w-full sm:w-48 rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-700 focus:border-red-500 focus:outline-none bg-white"
@@ -712,12 +754,35 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                         )}
                                                     </div>
                                                     <div>
-                                                        <div className="font-extrabold text-sm text-slate-900">
-                                                            {med.name}
+                                                        <div className="flex items-center gap-1.5 flex-wrap">
+                                                            <span className="font-extrabold text-sm text-slate-900">
+                                                                {med.name}
+                                                            </span>
+                                                            {med.sp_category && med.sp_category !== 'biasa' && (
+                                                                <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-black uppercase ${
+                                                                    med.sp_category === 'oot'
+                                                                        ? 'bg-purple-100 text-purple-800'
+                                                                        : 'bg-amber-100 text-amber-900'
+                                                                }`}>
+                                                                    {med.sp_category}
+                                                                </span>
+                                                            )}
                                                         </div>
                                                         <div className="text-[11px] text-slate-500 font-mono">
                                                             {med.code} {med.generic_name && `• ${med.generic_name}`}
                                                         </div>
+                                                        {med.available_units && med.available_units.length > 1 && (
+                                                            <div className="mt-0.5 flex flex-wrap gap-1">
+                                                                {med.available_units.map((u) => (
+                                                                    <span
+                                                                        key={u.unit_name}
+                                                                        className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700"
+                                                                    >
+                                                                        {u.unit_name}: {formatCurrency(u.sell_price)}
+                                                                    </span>
+                                                                ))}
+                                                            </div>
+                                                        )}
                                                     </div>
                                                 </div>
                                             </td>
@@ -1018,21 +1083,43 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                             </div>
                         )}
 
-                        {/* Quantity */}
-                        <div>
-                            <label className="block font-bold text-slate-700 mb-1">
-                                {restockForm.data.type === 'adjustment'
-                                    ? 'Target Stok Fisik Hasil Opname'
-                                    : 'Jumlah Kuantitas (' + (targetMedicine?.unit || 'Item') + ')'}
-                            </label>
-                            <input
-                                type="number"
-                                min="1"
-                                value={restockForm.data.quantity}
-                                onChange={(e) => restockForm.setData('quantity', e.target.value)}
-                                className="w-full rounded-2xl border border-slate-300 p-3 text-lg font-black text-slate-900 focus:border-red-600 focus:outline-none"
-                                required
-                            />
+                        {/* Quantity & Unit Selection */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label className="block font-bold text-slate-700 mb-1">
+                                    {restockForm.data.type === 'adjustment'
+                                        ? `Target Stok Fisik (${targetMedicine?.unit || 'Unit'})`
+                                        : 'Jumlah Kuantitas'}
+                                </label>
+                                <input
+                                    type="number"
+                                    min="1"
+                                    value={restockForm.data.quantity}
+                                    onChange={(e) => restockForm.setData('quantity', e.target.value)}
+                                    className="w-full rounded-2xl border border-slate-300 p-2.5 text-base font-black text-slate-900 focus:border-red-600 focus:outline-none"
+                                    required
+                                />
+                            </div>
+                            {restockForm.data.type !== 'adjustment' && (
+                                <div>
+                                    <label className="block font-bold text-slate-700 mb-1">
+                                        Satuan (Tab / Strip / Box)
+                                    </label>
+                                    <select
+                                        value={restockForm.data.unit_name || targetMedicine?.unit || ''}
+                                        onChange={(e) => restockForm.setData('unit_name', e.target.value)}
+                                        className="w-full rounded-2xl border border-slate-300 p-3 text-xs font-extrabold text-slate-900 bg-white focus:border-red-600 focus:outline-none"
+                                    >
+                                        {(targetMedicine?.available_units || [
+                                            { unit_name: targetMedicine?.unit || 'Pcs', conversion_quantity: 1 },
+                                        ]).map((u) => (
+                                            <option key={u.unit_name} value={u.unit_name}>
+                                                {u.unit_name} (1 {u.unit_name} = {u.conversion_quantity} {targetMedicine?.unit})
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                            )}
                         </div>
 
                         {/* Notes */}
@@ -1344,6 +1431,21 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                             </select>
                         </div>
 
+                        <div>
+                            <label className="block font-bold text-slate-700 mb-1">
+                                Golongan Surat Pesanan (SP)
+                            </label>
+                            <select
+                                value={data.sp_category || 'biasa'}
+                                onChange={(e) => setData('sp_category', e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold focus:border-red-600 focus:outline-none bg-white"
+                            >
+                                <option value="biasa">SP Biasa (Reguler)</option>
+                                <option value="prekursor">SP Prekursor Farmasi</option>
+                                <option value="oot">SP Obat-Obat Tertentu (OOT)</option>
+                            </select>
+                        </div>
+
                         <div className="sm:col-span-2">
                             <label className="block font-bold text-slate-700 mb-1">
                                 Nama Obat / Merk
@@ -1551,6 +1653,171 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                 onChange={(e) => setData('expiry_date', e.target.value)}
                                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-red-600 focus:outline-none"
                             />
+                        </div>
+
+                        {/* Multi-Satuan Bertingkat: Tab, Strip, Box dengan Harga Jual Berbeda */}
+                        <div className="sm:col-span-2 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 space-y-2.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div className="font-extrabold text-slate-800">
+                                        Multi-Satuan & Harga Jual Berbeda (Tab, Strip, Box)
+                                    </div>
+                                    <p className="text-[11px] text-slate-500">
+                                        Satuan terkecil/dasar di atas adalah <strong>1 {data.unit || 'Tab'}</strong> ({formatCurrency(data.sell_price)}). Tambahkan Strip / Box di bawah jika dijual multi-satuan:
+                                    </p>
+                                </div>
+                                <div className="flex gap-1.5">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            const baseSell = parseFloat(data.sell_price || 1000);
+                                            const baseBuy = parseFloat(data.buy_price || 600);
+                                            if (data.unit.toLowerCase() !== 'tab' && data.unit.toLowerCase() !== 'tablet') {
+                                                setData('unit', 'Tab');
+                                            }
+                                            setExtraUnits([
+                                                {
+                                                    unit_name: 'Strip',
+                                                    conversion_quantity: 10,
+                                                    buy_price: baseBuy * 10,
+                                                    sell_price: baseSell * 10,
+                                                    barcode: '',
+                                                },
+                                                {
+                                                    unit_name: 'Box',
+                                                    conversion_quantity: 100,
+                                                    buy_price: baseBuy * 100,
+                                                    sell_price: baseSell * 100,
+                                                    barcode: '',
+                                                },
+                                            ]);
+                                        }}
+                                        className="rounded-xl border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] font-extrabold text-red-700 hover:bg-red-100"
+                                    >
+                                        Preset Tab / Strip / Box
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            setExtraUnits([
+                                                ...extraUnits,
+                                                {
+                                                    unit_name: extraUnits.length === 0 ? 'Strip' : 'Box',
+                                                    conversion_quantity: extraUnits.length === 0 ? 10 : 100,
+                                                    buy_price: '',
+                                                    sell_price: '',
+                                                    barcode: '',
+                                                },
+                                            ])
+                                        }
+                                        className="rounded-xl bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800"
+                                    >
+                                        + Tambah Satuan
+                                    </button>
+                                </div>
+                            </div>
+
+                            {extraUnits.length > 0 && (
+                                <div className="space-y-2">
+                                    {extraUnits.map((eu, idx) => (
+                                        <div
+                                            key={idx}
+                                            className="grid grid-cols-12 gap-2 items-end bg-white p-2.5 rounded-xl border border-slate-200"
+                                        >
+                                            <div className="col-span-3">
+                                                <label className="block text-[10px] font-bold text-slate-500">
+                                                    Nama Satuan
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    value={eu.unit_name}
+                                                    onChange={(e) => {
+                                                        const next = [...extraUnits];
+                                                        next[idx].unit_name = e.target.value;
+                                                        setExtraUnits(next);
+                                                    }}
+                                                    placeholder="Strip / Box"
+                                                    className="w-full rounded-lg border border-slate-300 px-2 py-1.5 font-bold"
+                                                />
+                                            </div>
+                                            <div className="col-span-3">
+                                                <label className="block text-[10px] font-bold text-slate-500">
+                                                    Isi ({data.unit || 'Tab'})
+                                                </label>
+                                                <input
+                                                    type="number"
+                                                    min="2"
+                                                    value={eu.conversion_quantity}
+                                                    onChange={(e) => {
+                                                        const next = [...extraUnits];
+                                                        next[idx].conversion_quantity = e.target.value;
+                                                        setExtraUnits(next);
+                                                    }}
+                                                    className="w-full rounded-lg border border-slate-300 px-2 py-1.5 font-black"
+                                                />
+                                            </div>
+                                            <div className="col-span-2">
+                                                <label className="block text-[10px] font-bold text-slate-500">
+                                                    Hrg Beli
+                                                </label>
+                                                <input
+                                                    type="number"
+                                                    min="0"
+                                                    value={eu.buy_price}
+                                                    onChange={(e) => {
+                                                        const next = [...extraUnits];
+                                                        next[idx].buy_price = e.target.value;
+                                                        setExtraUnits(next);
+                                                    }}
+                                                    className="w-full rounded-lg border border-slate-300 px-2 py-1.5"
+                                                />
+                                            </div>
+                                            <div className="col-span-3">
+                                                <label className="block text-[10px] font-bold text-red-600">
+                                                    Hrg Jual (Rp)
+                                                </label>
+                                                <input
+                                                    type="number"
+                                                    min="0"
+                                                    value={eu.sell_price}
+                                                    onChange={(e) => {
+                                                        const next = [...extraUnits];
+                                                        next[idx].sell_price = e.target.value;
+                                                        setExtraUnits(next);
+                                                    }}
+                                                    className="w-full rounded-lg border border-red-300 px-2 py-1.5 font-bold text-red-700"
+                                                />
+                                            </div>
+                                            <div className="col-span-1 flex justify-end">
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setExtraUnits(extraUnits.filter((_, i) => i !== idx))
+                                                    }
+                                                    className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50"
+                                                >
+                                                    <Trash2 className="h-4 w-4" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {editingMedicine && editingMedicine.unit !== data.unit && (
+                                <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+                                    <span className="text-[11px] font-semibold text-amber-900">
+                                        Satuan dasar diubah ({editingMedicine.unit} &rarr; {data.unit}). Kalikan stok lama ({editingMedicine.stock} {editingMedicine.unit}) dengan faktor:
+                                    </span>
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        value={convertStockMultiplier}
+                                        onChange={(e) => setConvertStockMultiplier(e.target.value)}
+                                        className="w-20 rounded-lg border border-amber-300 px-2 py-1 text-center font-black bg-white"
+                                    />
+                                </div>
+                            )}
                         </div>
 
                         {/* Foto Produk Obat (Opsional) */}

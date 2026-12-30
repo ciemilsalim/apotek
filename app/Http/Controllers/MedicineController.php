@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Medicine;
 use App\Models\MedicineBatch;
+use App\Models\MedicineUnit;
 use App\Models\PharmacyProfile;
 use App\Models\StockAdjustment;
 use Carbon\Carbon;
@@ -35,9 +36,10 @@ class MedicineController extends Controller
     {
         $search = $request->input('search');
         $categoryId = $request->input('category_id');
+        $spCategory = $request->input('sp_category');
         $status = $request->input('status'); // 'all', 'low_stock', 'out_of_stock', 'expiring'
 
-        $query = Medicine::with(['category:id,name', 'batches'])
+        $query = Medicine::with(['category:id,name', 'batches', 'medicineUnits'])
             ->when($search, function ($q, $search) {
                 $q->where(function ($sub) use ($search) {
                     $sub->where('name', 'like', "%{$search}%")
@@ -46,11 +48,17 @@ class MedicineController extends Controller
                         ->orWhere('location', 'like', "%{$search}%")
                         ->orWhereHas('batches', function ($bq) use ($search) {
                             $bq->where('batch_number', 'like', "%{$search}%");
+                        })
+                        ->orWhereHas('medicineUnits', function ($uq) use ($search) {
+                            $uq->where('barcode', 'like', "%{$search}%");
                         });
                 });
             })
             ->when($categoryId, function ($q, $categoryId) {
                 $q->where('category_id', $categoryId);
+            })
+            ->when($spCategory, function ($q, $spCategory) {
+                $q->where('sp_category', $spCategory);
             });
 
         if ($status === 'low_stock') {
@@ -70,16 +78,21 @@ class MedicineController extends Controller
         [$query, $search, $categoryId, $status] = $this->buildFilteredMedicineQuery($request);
 
         $medicines = $query->latest()->paginate(10)->withQueryString();
+        $medicines->getCollection()->transform(function (Medicine $med) {
+            $med->setAttribute('available_units', $med->resolveAvailableUnits());
+            return $med;
+        });
 
         $categories = Category::select('id', 'name')->orderBy('name')->get();
 
         $defaultUnits = [
+            'Tab',
             'Strip',
+            'Box',
             'Botol',
             'Tablet',
             'Kaplet',
             'Kapsul',
-            'Box',
             'Ampul',
             'Tube',
             'Pot',
@@ -111,10 +124,95 @@ class MedicineController extends Controller
             'filters' => [
                 'search' => $search,
                 'category_id' => $categoryId,
+                'sp_category' => $request->input('sp_category', ''),
                 'status' => $status ?? 'all',
             ],
             'units' => $units,
         ]);
+    }
+
+    /**
+     * Sync multi-unit configurations (e.g., Tab, Strip, Box with per-unit buy & sell prices).
+     */
+    private function syncMedicineUnits(Medicine $medicine, $rawUnits): void
+    {
+        if ($rawUnits === null) {
+            // If medicine already has configured units, keep base unit price/name aligned
+            if ($medicine->medicineUnits()->exists()) {
+                $medicine->medicineUnits()
+                    ->where('is_base', true)
+                    ->orWhere('conversion_quantity', 1)
+                    ->update([
+                        'unit_name' => $medicine->unit,
+                        'buy_price' => $medicine->buy_price,
+                        'sell_price' => $medicine->sell_price,
+                        'is_base' => true,
+                    ]);
+            }
+            return;
+        }
+
+        if (is_string($rawUnits)) {
+            $decoded = json_decode($rawUnits, true);
+            $rawUnits = is_array($decoded) ? $decoded : [];
+        }
+
+        if (!is_array($rawUnits)) {
+            return;
+        }
+
+        $medicine->medicineUnits()->delete();
+
+        $cleaned = [];
+        $seenNames = [];
+
+        // Always include the base unit (conversion_quantity = 1)
+        $baseKey = mb_strtolower(trim($medicine->unit));
+        $seenNames[$baseKey] = true;
+        $cleaned[] = [
+            'unit_name' => trim($medicine->unit),
+            'conversion_quantity' => 1,
+            'buy_price' => (float) $medicine->buy_price,
+            'sell_price' => (float) $medicine->sell_price,
+            'barcode' => null,
+            'is_base' => true,
+            'sort_order' => 0,
+        ];
+
+        $order = 1;
+        foreach ($rawUnits as $u) {
+            if (!is_array($u)) continue;
+            $uName = trim((string) ($u['unit_name'] ?? ''));
+            $conv = (int) ($u['conversion_quantity'] ?? 0);
+            if ($uName === '' || $conv < 1) continue;
+
+            $key = mb_strtolower($uName);
+            if (isset($seenNames[$key])) {
+                // If user passed explicit barcode for base unit, update it
+                if ($key === $baseKey && !empty($u['barcode'])) {
+                    $cleaned[0]['barcode'] = trim((string) $u['barcode']);
+                }
+                continue;
+            }
+
+            $seenNames[$key] = true;
+            $cleaned[] = [
+                'unit_name' => $uName,
+                'conversion_quantity' => $conv,
+                'buy_price' => max(0, (float) ($u['buy_price'] ?? ($medicine->buy_price * $conv))),
+                'sell_price' => max(0, (float) ($u['sell_price'] ?? ($medicine->sell_price * $conv))),
+                'barcode' => !empty($u['barcode']) ? trim((string) $u['barcode']) : null,
+                'is_base' => false,
+                'sort_order' => $order++,
+            ];
+        }
+
+        // Only persist rows in medicine_units if multi-unit (> 1 unit) is configured
+        if (count($cleaned) > 1) {
+            foreach ($cleaned as $row) {
+                $medicine->medicineUnits()->create($row);
+            }
+        }
     }
 
     public function store(Request $request): RedirectResponse
@@ -124,6 +222,7 @@ class MedicineController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'generic_name' => ['nullable', 'string', 'max:255'],
             'category_id' => ['required', 'exists:categories,id'],
+            'sp_category' => ['nullable', 'string', Rule::in(['biasa', 'prekursor', 'oot'])],
             'unit' => ['required', 'string', 'max:50'],
             'buy_price' => ['required', 'numeric', 'min:0'],
             'sell_price' => ['required', 'numeric', 'min:0'],
@@ -134,7 +233,10 @@ class MedicineController extends Controller
             'location' => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:1000'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'unit_conversions' => ['nullable'],
         ]);
+
+        $validated['sp_category'] = $validated['sp_category'] ?? 'biasa';
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('medicines', 'public');
@@ -142,7 +244,11 @@ class MedicineController extends Controller
 
         DB::transaction(function () use ($validated, $request) {
             $stock = (int) $validated['stock'];
+            $rawUnits = $validated['unit_conversions'] ?? null;
+            unset($validated['unit_conversions']);
+
             $medicine = Medicine::create($validated);
+            $this->syncMedicineUnits($medicine, $rawUnits);
 
             if ($stock > 0) {
                 $batchNumber = !empty($validated['batch_number'])
@@ -189,6 +295,7 @@ class MedicineController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'generic_name' => ['nullable', 'string', 'max:255'],
             'category_id' => ['required', 'exists:categories,id'],
+            'sp_category' => ['nullable', 'string', Rule::in(['biasa', 'prekursor', 'oot'])],
             'unit' => ['required', 'string', 'max:50'],
             'buy_price' => ['required', 'numeric', 'min:0'],
             'sell_price' => ['required', 'numeric', 'min:0'],
@@ -198,7 +305,11 @@ class MedicineController extends Controller
             'description' => ['nullable', 'string', 'max:1000'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
             'remove_image' => ['nullable', 'boolean'],
+            'unit_conversions' => ['nullable'],
+            'convert_stock_multiplier' => ['nullable', 'integer', 'min:1', 'max:10000'],
         ]);
+
+        $validated['sp_category'] = $validated['sp_category'] ?? ($medicine->sp_category ?: 'biasa');
 
         if ($request->boolean('remove_image')) {
             if ($medicine->image) {
@@ -212,7 +323,48 @@ class MedicineController extends Controller
             $validated['image'] = $request->file('image')->store('medicines', 'public');
         }
 
-        $medicine->update($validated);
+        DB::transaction(function () use ($medicine, $validated, $request) {
+            $rawUnits = $validated['unit_conversions'] ?? null;
+            $multiplier = (int) ($validated['convert_stock_multiplier'] ?? 1);
+            $oldUnit = $medicine->unit;
+            $oldStock = $medicine->stock;
+            unset($validated['unit_conversions'], $validated['convert_stock_multiplier']);
+
+            $medicine->update($validated);
+
+            if ($multiplier > 1) {
+                foreach ($medicine->batches()->get() as $batch) {
+                    $batch->update([
+                        'initial_stock' => $batch->initial_stock * $multiplier,
+                        'current_stock' => $batch->current_stock * $multiplier,
+                    ]);
+                }
+                if ($medicine->batches()->exists()) {
+                    $medicine->syncStockFromBatches();
+                } else {
+                    $medicine->update(['stock' => $oldStock * $multiplier]);
+                }
+
+                $newStock = $medicine->fresh()->stock;
+                if ($newStock !== $oldStock) {
+                    StockAdjustment::create([
+                        'medicine_id' => $medicine->id,
+                        'user_id' => $request->user()->id,
+                        'type' => 'adjustment',
+                        'quantity' => $newStock,
+                        'unit_used' => $medicine->unit,
+                        'unit_quantity' => $newStock,
+                        'conversion_quantity' => 1,
+                        'stock_before' => $oldStock,
+                        'stock_after' => $newStock,
+                        'notes' => "Konversi satuan stok dasar dari {$oldStock} {$oldUnit} ke {$newStock} {$medicine->unit} (x{$multiplier})",
+                        'source_type' => 'unit_conversion',
+                    ]);
+                }
+            }
+
+            $this->syncMedicineUnits($medicine, $rawUnits);
+        });
 
         return redirect()->route('medicines.index')->with('success', 'Data obat berhasil diperbarui.');
     }
@@ -222,6 +374,7 @@ class MedicineController extends Controller
         $validated = $request->validate([
             'type' => ['required', Rule::in(['in', 'out', 'adjustment'])],
             'quantity' => ['required', 'integer', 'min:1'],
+            'unit_name' => ['nullable', 'string', 'max:50'],
             'notes' => ['required', 'string', 'max:255'],
             'batch_mode' => ['nullable', 'string', Rule::in(['existing', 'new'])],
             'batch_id' => ['nullable', 'exists:medicine_batches,id'],
@@ -232,10 +385,24 @@ class MedicineController extends Controller
 
         $currentStock = $medicine->stock;
         $type = $validated['type'];
-        $qty = (int) $validated['quantity'];
+        $unitQty = (int) $validated['quantity'];
+
+        $chosenUnitName = $medicine->unit;
+        $conversionQty = 1;
+        if (!empty($validated['unit_name']) && $type !== 'adjustment') {
+            foreach ($medicine->resolveAvailableUnits() as $u) {
+                if (mb_strtolower($u['unit_name']) === mb_strtolower(trim($validated['unit_name']))) {
+                    $chosenUnitName = $u['unit_name'];
+                    $conversionQty = max(1, (int) $u['conversion_quantity']);
+                    break;
+                }
+            }
+        }
+
+        $qty = $type === 'adjustment' ? $unitQty : ($unitQty * $conversionQty);
 
         try {
-            DB::transaction(function () use ($medicine, $request, $type, $qty, $currentStock, $validated) {
+            DB::transaction(function () use ($medicine, $request, $type, $qty, $unitQty, $chosenUnitName, $conversionQty, $currentStock, $validated) {
                 // Ensure legacy unbatched stock has a batch row before mutating
                 if ($medicine->stock > 0 && $medicine->batches()->count() === 0) {
                     MedicineBatch::create([
@@ -298,9 +465,13 @@ class MedicineController extends Controller
                         'user_id' => $request->user()->id,
                         'type' => 'in',
                         'quantity' => $qty,
+                        'unit_used' => $chosenUnitName,
+                        'unit_quantity' => $unitQty,
+                        'conversion_quantity' => $conversionQty,
                         'stock_before' => $currentStock,
                         'stock_after' => $currentStock + $qty,
-                        'notes' => $validated['notes'] . ($batch ? " (Batch: {$batch->batch_number})" : ''),
+                        'notes' => $validated['notes'] . ($conversionQty > 1 ? " ({$unitQty} {$chosenUnitName})" : '') . ($batch ? " (Batch: {$batch->batch_number})" : ''),
+                        'source_type' => 'manual',
                     ]);
 
                     $medicine->syncStockFromBatches();
@@ -340,9 +511,13 @@ class MedicineController extends Controller
                         'user_id' => $request->user()->id,
                         'type' => 'out',
                         'quantity' => $qty,
+                        'unit_used' => $chosenUnitName,
+                        'unit_quantity' => $unitQty,
+                        'conversion_quantity' => $conversionQty,
                         'stock_before' => $currentStock,
                         'stock_after' => $currentStock - $qty,
-                        'notes' => $validated['notes'] . ($batch ? " (Batch: {$batch->batch_number})" : ''),
+                        'notes' => $validated['notes'] . ($conversionQty > 1 ? " ({$unitQty} {$chosenUnitName})" : '') . ($batch ? " (Batch: {$batch->batch_number})" : ''),
+                        'source_type' => 'manual',
                     ]);
 
                     $medicine->syncStockFromBatches();

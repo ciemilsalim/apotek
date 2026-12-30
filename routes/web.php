@@ -2,15 +2,20 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DebtReportController;
 use App\Http\Controllers\ExpiryController;
 use App\Http\Controllers\FinanceController;
+use App\Http\Controllers\IncomingMedicineReportController;
 use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\OutgoingMedicineReportController;
 use App\Http\Controllers\PharmacyProfileController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\PrescriptionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfitLossController;
+use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +47,14 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/pharmacy', [PharmacyProfileController::class, 'edit'])->name('pharmacy.edit');
             Route::post('/pharmacy', [PharmacyProfileController::class, 'update'])->name('pharmacy.update');
         });
+
+        // Admin Only: Laporan Hutang Berdasarkan Waktu Jatuh Tempo & Pelunasan PBF
+        Route::prefix('debts')->name('debts.')->group(function () {
+            Route::get('/', [DebtReportController::class, 'index'])->name('index');
+            Route::post('/{receiving}/pay', [DebtReportController::class, 'pay'])->name('pay');
+            Route::get('/export/pdf', [DebtReportController::class, 'exportPdf'])->name('export.pdf');
+            Route::get('/export/excel', [DebtReportController::class, 'exportExcel'])->name('export.excel');
+        });
     });
 
     // 4. Admin & Operator: Medicine Stock Management (CRUD) & Categories
@@ -52,6 +65,23 @@ Route::middleware(['auth'])->group(function () {
             Route::post('/', [CategoryController::class, 'store'])->name('store');
             Route::put('/{category}', [CategoryController::class, 'update'])->name('update');
             Route::delete('/{category}', [CategoryController::class, 'destroy'])->name('destroy');
+        });
+
+        // Master Data Supplier / Distributor (PBF)
+        Route::prefix('suppliers')->name('suppliers.')->group(function () {
+            Route::get('/', [SupplierController::class, 'index'])->name('index');
+            Route::post('/', [SupplierController::class, 'store'])->name('store');
+            Route::put('/{supplier}', [SupplierController::class, 'update'])->name('update');
+            Route::delete('/{supplier}', [SupplierController::class, 'destroy'])->name('destroy');
+        });
+
+        // Pengadaan 2 Tahap: Surat Pesanan (OOT, Prekursor, Biasa) & Penerimaan Obat Masuk
+        Route::prefix('procurement')->name('procurement.')->group(function () {
+            Route::get('/', [PurchaseOrderController::class, 'index'])->name('index');
+            Route::post('/orders', [PurchaseOrderController::class, 'storeOrder'])->name('orders.store');
+            Route::get('/orders/{purchaseOrder}/pdf', [PurchaseOrderController::class, 'printOrderPdf'])->name('orders.pdf');
+            Route::patch('/orders/{purchaseOrder}/cancel', [PurchaseOrderController::class, 'cancelOrder'])->name('orders.cancel');
+            Route::post('/receivings', [PurchaseOrderController::class, 'storeReceiving'])->name('receivings.store');
         });
 
         // Medicines & Stock Adjustments
@@ -96,6 +126,16 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/profit-loss', [ProfitLossController::class, 'index'])->name('profit-loss');
             Route::get('/profit-loss/export/pdf', [ProfitLossController::class, 'exportPdf'])->name('profit-loss.export.pdf');
             Route::get('/profit-loss/export/excel', [ProfitLossController::class, 'exportExcel'])->name('profit-loss.export.excel');
+
+            // Laporan Pemasukan Obat (Sesuai Surat Pesanan & Penerimaan Distributor)
+            Route::get('/incoming-medicines', [IncomingMedicineReportController::class, 'index'])->name('incoming-medicines');
+            Route::get('/incoming-medicines/export/pdf', [IncomingMedicineReportController::class, 'exportPdf'])->name('incoming-medicines.export.pdf');
+            Route::get('/incoming-medicines/export/excel', [IncomingMedicineReportController::class, 'exportExcel'])->name('incoming-medicines.export.excel');
+
+            // Laporan Pengeluaran Obat (Rincian per Tab, Strip, dan Box)
+            Route::get('/outgoing-medicines', [OutgoingMedicineReportController::class, 'index'])->name('outgoing-medicines');
+            Route::get('/outgoing-medicines/export/pdf', [OutgoingMedicineReportController::class, 'exportPdf'])->name('outgoing-medicines.export.pdf');
+            Route::get('/outgoing-medicines/export/excel', [OutgoingMedicineReportController::class, 'exportExcel'])->name('outgoing-medicines.export.excel');
         });
 
         // Finance & Cash Flow (Manajemen Keuangan & Arus Kas)

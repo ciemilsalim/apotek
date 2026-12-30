@@ -13,6 +13,7 @@ class Medicine extends Model
 
     protected $fillable = [
         'category_id',
+        'sp_category',
         'code',
         'name',
         'generic_name',
@@ -73,6 +74,56 @@ class Medicine extends Model
     public function batches(): HasMany
     {
         return $this->hasMany(MedicineBatch::class)->orderBy('expiry_date', 'asc');
+    }
+
+    public function medicineUnits(): HasMany
+    {
+        return $this->hasMany(MedicineUnit::class)->orderBy('conversion_quantity', 'asc');
+    }
+
+    /**
+     * Resolve available units (Tab, Strip, Box, or default base unit) with distinct sell/buy prices.
+     */
+    public function resolveAvailableUnits(): array
+    {
+        $configured = $this->relationLoaded('medicineUnits')
+            ? $this->medicineUnits
+            : $this->medicineUnits()->get();
+
+        $baseUnitName = $this->unit ?: 'Pcs';
+        $unitsList = [];
+        $hasBase = false;
+
+        foreach ($configured as $mu) {
+            if (mb_strtolower($mu->unit_name) === mb_strtolower($baseUnitName) || (int) $mu->conversion_quantity === 1) {
+                $hasBase = true;
+            }
+            $unitsList[] = [
+                'id' => $mu->id,
+                'unit_name' => $mu->unit_name,
+                'conversion_quantity' => max(1, (int) $mu->conversion_quantity),
+                'buy_price' => (float) $mu->buy_price,
+                'sell_price' => (float) $mu->sell_price,
+                'barcode' => $mu->barcode,
+                'is_base' => (bool) $mu->is_base || (int) $mu->conversion_quantity === 1,
+            ];
+        }
+
+        if (!$hasBase) {
+            array_unshift($unitsList, [
+                'id' => null,
+                'unit_name' => $baseUnitName,
+                'conversion_quantity' => 1,
+                'buy_price' => (float) $this->buy_price,
+                'sell_price' => (float) $this->sell_price,
+                'barcode' => $this->code,
+                'is_base' => true,
+            ]);
+        }
+
+        usort($unitsList, fn ($a, $b) => $a['conversion_quantity'] <=> $b['conversion_quantity']);
+
+        return $unitsList;
     }
 
     public function activeBatches(): HasMany

@@ -18,6 +18,10 @@ class SaleItem extends Model
         'medicine_name',
         'medicine_code',
         'unit',
+        'sold_unit',
+        'sold_quantity',
+        'sold_unit_price',
+        'conversion_quantity',
         'price',
         'quantity',
         'subtotal',
@@ -27,6 +31,9 @@ class SaleItem extends Model
     {
         return [
             'price' => 'decimal:2',
+            'sold_quantity' => 'decimal:2',
+            'sold_unit_price' => 'decimal:2',
+            'conversion_quantity' => 'integer',
             'quantity' => 'integer',
             'subtotal' => 'decimal:2',
         ];

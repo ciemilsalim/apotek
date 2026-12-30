@@ -314,7 +314,9 @@ export default function PosReceipt({ sale }) {
                                 </div>
                                 <div className="flex justify-between">
                                     <span>
-                                        {item.quantity} {item.unit} x {Number(item.price || 0).toLocaleString('id-ID')}
+                                        {item.sold_quantity && Number(item.conversion_quantity) > 1
+                                            ? `${Number(item.sold_quantity)} ${item.sold_unit || item.unit} x ${Number(item.sold_unit_price || item.price || 0).toLocaleString('id-ID')}`
+                                            : `${item.quantity} ${item.unit} x ${Number(item.price || 0).toLocaleString('id-ID')}`}
                                     </span>
                                     <span>
                                         {Number(item.subtotal || 0).toLocaleString('id-ID')}

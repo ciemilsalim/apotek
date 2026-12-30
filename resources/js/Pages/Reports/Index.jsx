@@ -104,22 +104,34 @@ export default function ReportsIndex({ title, sales, filters, summary }) {
             <Head title="Laporan Penjualan - Apotek Sehat" />
 
             {/* Top Module Navigation Bar */}
-            <div className="mb-4 flex border-b border-slate-200 bg-white px-4 pt-2 rounded-t-xl shadow-xs">
+            <div className="mb-4 flex overflow-x-auto border-b border-slate-200 bg-white px-4 pt-2 rounded-t-xl shadow-xs no-scrollbar">
                 <Link
                     href={route('reports.index')}
-                    className="border-b-2 border-red-600 px-4 py-2.5 text-xs font-bold text-red-700 transition"
+                    className="shrink-0 border-b-2 border-red-600 px-4 py-2.5 text-xs font-bold text-red-700 transition"
                 >
                     Laporan Transaksi Penjualan
                 </Link>
                 <Link
+                    href={route('reports.incoming-medicines')}
+                    className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+                >
+                    Laporan Pemasukan Obat (SP)
+                </Link>
+                <Link
+                    href={route('reports.outgoing-medicines')}
+                    className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+                >
+                    Pengeluaran (Tab/Strip/Box)
+                </Link>
+                <Link
                     href={route('reports.profit-loss')}
-                    className="border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+                    className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
                 >
                     Laporan Laba Rugi & HPP
                 </Link>
                 <Link
                     href={route('finance.index')}
-                    className="border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+                    className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
                 >
                     Buku Kas & Arus Kas
                 </Link>

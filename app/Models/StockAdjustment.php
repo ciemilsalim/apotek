@@ -17,15 +17,22 @@ class StockAdjustment extends Model
         'user_id',
         'type',
         'quantity',
+        'unit_used',
+        'unit_quantity',
+        'conversion_quantity',
         'stock_before',
         'stock_after',
         'notes',
+        'source_type',
+        'source_id',
     ];
 
     protected function casts(): array
     {
         return [
             'quantity' => 'integer',
+            'unit_quantity' => 'decimal:2',
+            'conversion_quantity' => 'integer',
             'stock_before' => 'integer',
             'stock_after' => 'integer',
         ];

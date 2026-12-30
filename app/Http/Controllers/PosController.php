@@ -24,7 +24,7 @@ class PosController extends Controller
         $search = $request->input('search');
         $categoryId = $request->input('category_id');
 
-        $medicines = Medicine::with('category:id,name')
+        $medicines = Medicine::with(['category:id,name', 'medicineUnits'])
             ->where('stock', '>', 0)
             ->when($search, function ($q, $search) {
                 $q->where(function ($sub) use ($search) {
@@ -37,7 +37,11 @@ class PosController extends Controller
                 $q->where('category_id', $categoryId);
             })
             ->orderBy('name')
-            ->get();
+            ->get()
+            ->map(function (Medicine $med) {
+                $med->setAttribute('available_units', $med->resolveAvailableUnits());
+                return $med;
+            });
 
         $categories = Category::select('id', 'name')->orderBy('name')->get();
 
@@ -79,6 +83,7 @@ class PosController extends Controller
             'items' => ['required', 'array', 'min:1'],
             'items.*.medicine_id' => ['required', 'exists:medicines,id'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
+            'items.*.unit_name' => ['nullable', 'string', 'max:50'],
         ]);
 
         $user = $request->user();
@@ -93,11 +98,29 @@ class PosController extends Controller
 
                 // 1. Validate each item and check stock with lock
                 foreach ($validated['items'] as $item) {
-                    $medicine = Medicine::where('id', $item['medicine_id'])->lockForUpdate()->first();
+                    $medicine = Medicine::with('medicineUnits')->where('id', $item['medicine_id'])->lockForUpdate()->first();
 
                     if (!$medicine) {
                         throw new Exception("Obat dengan ID {$item['medicine_id']} tidak ditemukan.");
                     }
+
+                    // Resolve chosen packaging unit (Tab, Strip, Box, or default base unit)
+                    $availableUnits = $medicine->resolveAvailableUnits();
+                    $chosenUnit = $availableUnits[0];
+                    if (!empty($item['unit_name'])) {
+                        foreach ($availableUnits as $u) {
+                            if (mb_strtolower($u['unit_name']) === mb_strtolower(trim($item['unit_name']))) {
+                                $chosenUnit = $u;
+                                break;
+                            }
+                        }
+                    }
+
+                    $unitQty = (int) $item['quantity'];
+                    $convQty = max(1, (int) $chosenUnit['conversion_quantity']);
+                    $baseQtyNeeded = $unitQty * $convQty;
+                    $unitSellPrice = (float) $chosenUnit['sell_price'];
+                    $effectiveBasePrice = $convQty > 1 ? round($unitSellPrice / $convQty, 2) : $unitSellPrice;
 
                     // Ensure legacy unbatched stock has a batch row
                     if ($medicine->batches()->count() === 0 && $medicine->stock > 0) {
@@ -112,23 +135,27 @@ class PosController extends Controller
                         ]);
                     }
 
-                    // Verify saleable (non-expired) stock
+                    // Verify saleable (non-expired) stock against total base quantity needed
                     $saleableStock = (int) $medicine->saleableBatches()->sum('current_stock');
-                    if ($saleableStock < $item['quantity']) {
+                    if ($saleableStock < $baseQtyNeeded) {
                         $expiredCount = (int) $medicine->expiredBatches()->sum('current_stock');
                         if ($expiredCount > 0) {
-                            throw new Exception("Stok layak jual untuk '{$medicine->name}' tidak mencukupi (stok layak jual: {$saleableStock}, terdapat {$expiredCount} unit kadaluarsa).");
+                            throw new Exception("Stok layak jual untuk '{$medicine->name}' tidak mencukupi (stok layak jual: {$saleableStock} {$medicine->unit}, terdapat {$expiredCount} {$medicine->unit} kadaluarsa).");
                         }
-                        throw new Exception("Stok untuk {$medicine->name} tidak mencukupi (sisa: {$medicine->stock}, diminta: {$item['quantity']}).");
+                        throw new Exception("Stok untuk {$medicine->name} tidak mencukupi (sisa: {$medicine->stock} {$medicine->unit}, diminta: {$unitQty} {$chosenUnit['unit_name']} = {$baseQtyNeeded} {$medicine->unit}).");
                     }
 
-                    $itemSubtotal = $medicine->sell_price * $item['quantity'];
+                    $itemSubtotal = $unitSellPrice * $unitQty;
                     $subtotal += $itemSubtotal;
 
                     $processedItems[] = [
                         'medicine' => $medicine,
-                        'quantity' => $item['quantity'],
-                        'price' => $medicine->sell_price,
+                        'quantity' => $baseQtyNeeded,
+                        'unit_qty' => $unitQty,
+                        'unit_name' => $chosenUnit['unit_name'],
+                        'conv_qty' => $convQty,
+                        'unit_sell_price' => $unitSellPrice,
+                        'price' => $effectiveBasePrice,
                         'subtotal' => $itemSubtotal,
                     ];
                 }
@@ -183,7 +210,12 @@ class PosController extends Controller
                 foreach ($processedItems as $pItem) {
                     /** @var Medicine $med */
                     $med = $pItem['medicine'];
-                    $neededQty = $pItem['quantity'];
+                    $totalBaseQty = (int) $pItem['quantity'];
+                    $neededQty = $totalBaseQty;
+                    $convQty = max(1, (int) $pItem['conv_qty']);
+                    $soldUnitName = $pItem['unit_name'];
+                    $soldUnitPrice = (float) $pItem['unit_sell_price'];
+                    $remainingSubtotal = (float) $pItem['subtotal'];
                     $oldStock = $med->stock;
 
                     // Ensure legacy unbatched stock has a batch row before FEFO deduction
@@ -209,6 +241,12 @@ class PosController extends Controller
                             $batch->decrement('current_stock', $deduct);
                             $neededQty -= $deduct;
 
+                            $sliceUnitQty = round($deduct / $convQty, 2);
+                            $sliceSubtotal = $neededQty <= 0
+                                ? $remainingSubtotal
+                                : round(($deduct / $totalBaseQty) * $pItem['subtotal'], 2);
+                            $remainingSubtotal = max(0, $remainingSubtotal - $sliceSubtotal);
+
                             SaleItem::create([
                                 'sale_id' => $sale->id,
                                 'medicine_id' => $med->id,
@@ -216,10 +254,14 @@ class PosController extends Controller
                                 'batch_number' => $batch->batch_number,
                                 'medicine_name' => $med->name,
                                 'medicine_code' => $med->code,
-                                'unit' => $med->unit,
+                                'unit' => $soldUnitName,
+                                'sold_unit' => $soldUnitName,
+                                'sold_quantity' => $sliceUnitQty,
+                                'sold_unit_price' => $soldUnitPrice,
+                                'conversion_quantity' => $convQty,
                                 'price' => $pItem['price'],
                                 'quantity' => $deduct,
-                                'subtotal' => $pItem['price'] * $deduct,
+                                'subtotal' => $sliceSubtotal,
                             ]);
 
                             StockAdjustment::create([
@@ -229,23 +271,33 @@ class PosController extends Controller
                                 'user_id' => $user->id,
                                 'type' => 'out',
                                 'quantity' => $deduct,
+                                'unit_used' => $soldUnitName,
+                                'unit_quantity' => $sliceUnitQty,
+                                'conversion_quantity' => $convQty,
                                 'stock_before' => $batch->current_stock + $deduct,
                                 'stock_after' => $batch->current_stock,
-                                'notes' => "Penjualan #{$invoiceNumber} (Batch: {$batch->batch_number})",
+                                'notes' => "Penjualan #{$invoiceNumber}" . ($convQty > 1 ? " ({$sliceUnitQty} {$soldUnitName})" : '') . " (Batch: {$batch->batch_number})",
+                                'source_type' => 'sale',
+                                'source_id' => $sale->id,
                             ]);
                         }
 
                         // If any remaining quantity wasn't covered by active batches
                         if ($neededQty > 0) {
+                            $sliceUnitQty = round($neededQty / $convQty, 2);
                             SaleItem::create([
                                 'sale_id' => $sale->id,
                                 'medicine_id' => $med->id,
                                 'medicine_name' => $med->name,
                                 'medicine_code' => $med->code,
-                                'unit' => $med->unit,
+                                'unit' => $soldUnitName,
+                                'sold_unit' => $soldUnitName,
+                                'sold_quantity' => $sliceUnitQty,
+                                'sold_unit_price' => $soldUnitPrice,
+                                'conversion_quantity' => $convQty,
                                 'price' => $pItem['price'],
                                 'quantity' => $neededQty,
-                                'subtotal' => $pItem['price'] * $neededQty,
+                                'subtotal' => $remainingSubtotal,
                             ]);
 
                             StockAdjustment::create([
@@ -253,9 +305,14 @@ class PosController extends Controller
                                 'user_id' => $user->id,
                                 'type' => 'out',
                                 'quantity' => $neededQty,
+                                'unit_used' => $soldUnitName,
+                                'unit_quantity' => $sliceUnitQty,
+                                'conversion_quantity' => $convQty,
                                 'stock_before' => $oldStock,
                                 'stock_after' => max(0, $oldStock - $neededQty),
-                                'notes' => "Penjualan #{$invoiceNumber}",
+                                'notes' => "Penjualan #{$invoiceNumber}" . ($convQty > 1 ? " ({$sliceUnitQty} {$soldUnitName})" : ''),
+                                'source_type' => 'sale',
+                                'source_id' => $sale->id,
                             ]);
                         }
 
@@ -267,7 +324,11 @@ class PosController extends Controller
                             'medicine_id' => $med->id,
                             'medicine_name' => $med->name,
                             'medicine_code' => $med->code,
-                            'unit' => $med->unit,
+                            'unit' => $soldUnitName,
+                            'sold_unit' => $soldUnitName,
+                            'sold_quantity' => $pItem['unit_qty'],
+                            'sold_unit_price' => $soldUnitPrice,
+                            'conversion_quantity' => $convQty,
                             'price' => $pItem['price'],
                             'quantity' => $neededQty,
                             'subtotal' => $pItem['subtotal'],
@@ -281,9 +342,14 @@ class PosController extends Controller
                             'user_id' => $user->id,
                             'type' => 'out',
                             'quantity' => $neededQty,
+                            'unit_used' => $soldUnitName,
+                            'unit_quantity' => $pItem['unit_qty'],
+                            'conversion_quantity' => $convQty,
                             'stock_before' => $oldStock,
                             'stock_after' => $newStock,
-                            'notes' => "Penjualan #{$invoiceNumber}",
+                            'notes' => "Penjualan #{$invoiceNumber}" . ($convQty > 1 ? " ({$pItem['unit_qty']} {$soldUnitName})" : ''),
+                            'source_type' => 'sale',
+                            'source_id' => $sale->id,
                         ]);
                     }
                 }

@@ -16,6 +16,9 @@ class PrescriptionItemMedicine extends Model
         'medicine_name',
         'dosage',
         'quantity',
+        'unit_used',
+        'unit_quantity',
+        'conversion_quantity',
         'price',
         'subtotal',
     ];
@@ -24,6 +27,8 @@ class PrescriptionItemMedicine extends Model
     {
         return [
             'quantity' => 'integer',
+            'unit_quantity' => 'integer',
+            'conversion_quantity' => 'integer',
             'price' => 'decimal:2',
             'subtotal' => 'decimal:2',
         ];

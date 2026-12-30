@@ -95,8 +95,9 @@ class PosController extends Controller
             $sale = DB::transaction(function () use ($validated, $user, $discount, $cashPaid, $customerName) {
                 $subtotal = 0;
                 $processedItems = [];
+                $cumulativeBaseNeeded = [];
 
-                // 1. Validate each item and check stock with lock
+                // 1. Validate each item and check stock with lock (including cumulative multi-unit lines of the same medicine)
                 foreach ($validated['items'] as $item) {
                     $medicine = Medicine::with('medicineUnits')->where('id', $item['medicine_id'])->lockForUpdate()->first();
 
@@ -119,6 +120,9 @@ class PosController extends Controller
                     $unitQty = (int) $item['quantity'];
                     $convQty = max(1, (int) $chosenUnit['conversion_quantity']);
                     $baseQtyNeeded = $unitQty * $convQty;
+                    $cumulativeBaseNeeded[$medicine->id] = ($cumulativeBaseNeeded[$medicine->id] ?? 0) + $baseQtyNeeded;
+                    $totalRequestedForMed = $cumulativeBaseNeeded[$medicine->id];
+
                     $unitSellPrice = (float) $chosenUnit['sell_price'];
                     $effectiveBasePrice = $convQty > 1 ? round($unitSellPrice / $convQty, 2) : $unitSellPrice;
 
@@ -135,14 +139,14 @@ class PosController extends Controller
                         ]);
                     }
 
-                    // Verify saleable (non-expired) stock against total base quantity needed
+                    // Verify saleable (non-expired) stock against cumulative base quantity needed across all cart lines
                     $saleableStock = (int) $medicine->saleableBatches()->sum('current_stock');
-                    if ($saleableStock < $baseQtyNeeded) {
+                    if ($saleableStock < $totalRequestedForMed) {
                         $expiredCount = (int) $medicine->expiredBatches()->sum('current_stock');
                         if ($expiredCount > 0) {
                             throw new Exception("Stok layak jual untuk '{$medicine->name}' tidak mencukupi (stok layak jual: {$saleableStock} {$medicine->unit}, terdapat {$expiredCount} {$medicine->unit} kadaluarsa).");
                         }
-                        throw new Exception("Stok untuk {$medicine->name} tidak mencukupi (sisa: {$medicine->stock} {$medicine->unit}, diminta: {$unitQty} {$chosenUnit['unit_name']} = {$baseQtyNeeded} {$medicine->unit}).");
+                        throw new Exception("Stok untuk {$medicine->name} tidak mencukupi (sisa: {$medicine->stock} {$medicine->unit}, total diminta: {$totalRequestedForMed} {$medicine->unit}).");
                     }
 
                     $itemSubtotal = $unitSellPrice * $unitQty;

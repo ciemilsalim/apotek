@@ -71,6 +71,21 @@ class Medicine extends Model
         return $this->hasMany(SaleItem::class);
     }
 
+    public function purchaseOrderItems(): HasMany
+    {
+        return $this->hasMany(PurchaseOrderItem::class);
+    }
+
+    public function purchaseReceivingItems(): HasMany
+    {
+        return $this->hasMany(PurchaseReceivingItem::class);
+    }
+
+    public function prescriptionItemMedicines(): HasMany
+    {
+        return $this->hasMany(PrescriptionItemMedicine::class);
+    }
+
     public function batches(): HasMany
     {
         return $this->hasMany(MedicineBatch::class)->orderBy('expiry_date', 'asc');

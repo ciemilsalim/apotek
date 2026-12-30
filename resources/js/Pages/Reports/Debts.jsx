@@ -417,6 +417,31 @@ export default function DebtsReport({ debts, suppliers, summary, filters }) {
                         </tbody>
                     </table>
                 </div>
+                {debts.links && debts.links.length > 3 && (
+                    <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-xs">
+                        <div className="text-slate-500">
+                            Menampilkan {debts.from || 0} - {debts.to || 0} dari {debts.total} faktur hutang
+                        </div>
+                        <div className="flex gap-1">
+                            {debts.links.map((link, idx) => (
+                                <button
+                                    key={idx}
+                                    type="button"
+                                    disabled={!link.url}
+                                    onClick={() => link.url && router.visit(link.url)}
+                                    dangerouslySetInnerHTML={{ __html: link.label }}
+                                    className={`rounded-lg px-2.5 py-1 ${
+                                        link.active
+                                            ? 'bg-red-600 text-white font-bold'
+                                            : link.url
+                                            ? 'text-slate-600 hover:bg-slate-100'
+                                            : 'text-slate-300 cursor-not-allowed'
+                                    }`}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                )}
             </div>
 
             {/* Modal Pembayaran / Pelunasan Hutang */}

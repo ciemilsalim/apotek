@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DebtPayment;
 use App\Models\FinancialTransaction;
+use App\Models\PurchaseReceiving;
 use App\Models\Sale;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -159,8 +161,40 @@ class FinanceController extends Controller
         // Only Admin can delete financial records to prevent misuse
         abort_if($request->user()->role !== 'admin', 403, 'Hanya Administrator yang memiliki akses menghapus catatan transaksi keuangan.');
 
+        // Block direct deletion of settled cash PBF invoice transactions to protect procurement ledger integrity
+        $cashReceiving = PurchaseReceiving::where('financial_transaction_id', $transaction->id)->first();
+        if ($cashReceiving) {
+            return redirect()->back()->with(
+                'error',
+                "Transaksi {$transaction->transaction_number} terhubung langsung dengan Penerimaan Tunai Faktur #{$cashReceiving->invoice_number} sehingga tidak dapat dihapus dari Buku Kas."
+            );
+        }
+
         $trxNumber = $transaction->transaction_number;
-        $transaction->delete();
+
+        DB::transaction(function () use ($transaction) {
+            // If this expense came from a debt repayment, reverse the repayment on PurchaseReceiving atomically
+            $debtPayment = DebtPayment::where('financial_transaction_id', $transaction->id)->first();
+            if ($debtPayment) {
+                $receiving = PurchaseReceiving::lockForUpdate()->find($debtPayment->purchase_receiving_id);
+                if ($receiving) {
+                    $newPaid = max(0, round((float) $receiving->paid_amount - (float) $debtPayment->amount, 2));
+                    $newRemaining = min((float) $receiving->grand_total, round((float) $receiving->grand_total - $newPaid, 2));
+                    $newStatus = $newRemaining <= 0
+                        ? 'paid'
+                        : ($newPaid > 0 ? 'partial' : 'unpaid');
+
+                    $receiving->update([
+                        'paid_amount' => $newPaid,
+                        'remaining_debt' => $newRemaining,
+                        'payment_status' => $newStatus,
+                    ]);
+                }
+                $debtPayment->delete();
+            }
+
+            $transaction->delete();
+        });
 
         return redirect()->back()->with('success', "Transaksi {$trxNumber} berhasil dihapus.");
     }

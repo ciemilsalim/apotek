@@ -375,7 +375,10 @@ export function buildEscPosReceipt(sale, pharmacy, paperSize = '58mm') {
         for (const line of wrapText(item.medicine_name, width)) {
             pushLine(line);
         }
-        const qtyDetail = `${item.quantity} ${item.unit || ''} x ${Number(item.price || 0).toLocaleString('id-ID')}`;
+        const hasMultiUnit = item.sold_quantity && Number(item.conversion_quantity) > 1;
+        const qtyDetail = hasMultiUnit
+            ? `${Number(item.sold_quantity)} ${item.sold_unit || item.unit || ''} x ${Number(item.sold_unit_price || item.price || 0).toLocaleString('id-ID')}`
+            : `${item.quantity} ${item.unit || ''} x ${Number(item.price || 0).toLocaleString('id-ID')}`;
         const subTotal = Number(item.subtotal || 0).toLocaleString('id-ID');
         pushLine(formatLeftRight(qtyDetail, subTotal, width));
     }

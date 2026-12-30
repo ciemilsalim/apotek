@@ -1,5 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     Calendar,
     CircleDollarSign,
@@ -12,6 +12,8 @@ import {
 import { useState } from 'react';
 
 export default function ReportsIndex({ title, sales, filters, summary }) {
+    const { auth } = usePage().props;
+    const isAdmin = auth?.user?.role === 'admin';
     const [period, setPeriod] = useState(filters.period || 'daily');
     const [date, setDate] = useState(filters.date || '');
     const [month, setMonth] = useState(filters.month || '');
@@ -129,6 +131,14 @@ export default function ReportsIndex({ title, sales, filters, summary }) {
                 >
                     Laporan Laba Rugi & HPP
                 </Link>
+                {isAdmin && (
+                    <Link
+                        href={route('debts.index')}
+                        className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+                    >
+                        Laporan Hutang Jatuh Tempo
+                    </Link>
+                )}
                 <Link
                     href={route('finance.index')}
                     className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"

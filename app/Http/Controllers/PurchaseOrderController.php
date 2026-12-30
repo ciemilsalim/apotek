@@ -294,6 +294,18 @@ class PurchaseOrderController extends Controller
                     throw new Exception("Surat Pesanan #{$po->sp_number} sudah dibatalkan dan tidak dapat diproses penerimaannya.");
                 }
 
+                if ($po->status === 'received') {
+                    throw new Exception("Surat Pesanan #{$po->sp_number} sudah selesai diterima seluruhnya.");
+                }
+
+                $cleanInvoice = trim($validated['invoice_number']);
+                $duplicateInvoice = PurchaseReceiving::where('supplier_id', $po->supplier_id)
+                    ->where('invoice_number', $cleanInvoice)
+                    ->exists();
+                if ($duplicateInvoice) {
+                    throw new Exception("Nomor Faktur '{$cleanInvoice}' dari distributor {$po->supplier->name} sudah pernah dicatat sebelumnya.");
+                }
+
                 $receivingNumber = PurchaseReceiving::generateReceivingNumber();
                 $paymentType = $validated['payment_type'];
                 $paymentMethod = $validated['payment_method'] ?? 'transfer';
@@ -449,7 +461,15 @@ class PurchaseOrderController extends Controller
                     ]);
 
                     if ($poItem) {
-                        $poItem->increment('quantity_received', $qtyReceived);
+                        if (mb_strtolower($poItem->unit_name) === mb_strtolower($unitName)) {
+                            $incrementInOrderUnit = $qtyReceived;
+                        } else {
+                            $poConv = max(1, (int) $poItem->conversion_quantity);
+                            $incrementInOrderUnit = intdiv($baseQty, $poConv);
+                        }
+                        if ($incrementInOrderUnit > 0) {
+                            $poItem->increment('quantity_received', $incrementInOrderUnit);
+                        }
                     }
                 }
 

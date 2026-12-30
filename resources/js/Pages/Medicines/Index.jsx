@@ -1698,18 +1698,21 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                     </button>
                                     <button
                                         type="button"
-                                        onClick={() =>
+                                        onClick={() => {
+                                            const nextConv = extraUnits.length === 0 ? 10 : 100;
+                                            const baseBuy = parseFloat(data.buy_price || 0);
+                                            const baseSell = parseFloat(data.sell_price || 0);
                                             setExtraUnits([
                                                 ...extraUnits,
                                                 {
                                                     unit_name: extraUnits.length === 0 ? 'Strip' : 'Box',
-                                                    conversion_quantity: extraUnits.length === 0 ? 10 : 100,
-                                                    buy_price: '',
-                                                    sell_price: '',
+                                                    conversion_quantity: nextConv,
+                                                    buy_price: baseBuy > 0 ? baseBuy * nextConv : '',
+                                                    sell_price: baseSell > 0 ? baseSell * nextConv : '',
                                                     barcode: '',
                                                 },
-                                            ])
-                                        }
+                                            ]);
+                                        }}
                                         className="rounded-xl bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800"
                                     >
                                         + Tambah Satuan
@@ -1786,6 +1789,7 @@ export default function MedicinesIndex({ medicines, categories, filters, units }
                                                         setExtraUnits(next);
                                                     }}
                                                     className="w-full rounded-lg border border-red-300 px-2 py-1.5 font-bold text-red-700"
+                                                    required
                                                 />
                                             </div>
                                             <div className="col-span-1 flex justify-end">

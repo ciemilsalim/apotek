@@ -393,6 +393,31 @@ export default function IncomingMedicinesReport({
                         </tbody>
                     </table>
                 </div>
+                {items.links && items.links.length > 3 && (
+                    <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-xs">
+                        <div className="text-slate-500">
+                            Menampilkan {items.from || 0} - {items.to || 0} dari {items.total} item obat masuk
+                        </div>
+                        <div className="flex gap-1">
+                            {items.links.map((link, idx) => (
+                                <button
+                                    key={idx}
+                                    type="button"
+                                    disabled={!link.url}
+                                    onClick={() => link.url && router.visit(link.url)}
+                                    dangerouslySetInnerHTML={{ __html: link.label }}
+                                    className={`rounded-lg px-2.5 py-1 ${
+                                        link.active
+                                            ? 'bg-red-600 text-white font-bold'
+                                            : link.url
+                                            ? 'text-slate-600 hover:bg-slate-100'
+                                            : 'text-slate-300 cursor-not-allowed'
+                                    }`}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                )}
             </div>
         </AuthenticatedLayout>
     );

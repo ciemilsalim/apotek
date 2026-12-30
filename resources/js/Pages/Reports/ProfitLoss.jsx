@@ -1,5 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     ArrowDownLeft,
     ArrowUpRight,
@@ -21,6 +21,8 @@ import {
 import { useState } from 'react';
 
 export default function ProfitLoss({ title, filters = {}, statement = {} }) {
+    const { auth } = usePage().props;
+    const isAdmin = auth?.user?.role === 'admin';
     const [period, setPeriod] = useState(filters.period || 'monthly');
     const [date, setDate] = useState(filters.date || new Date().toISOString().slice(0, 10));
     const [month, setMonth] = useState(filters.month || new Date().toISOString().slice(0, 7));
@@ -128,22 +130,42 @@ export default function ProfitLoss({ title, filters = {}, statement = {} }) {
 
             <div className="space-y-6">
                 {/* 1. Module Navigation Tabs */}
-                <div className="flex border-b border-slate-200 bg-white px-4 pt-2 rounded-t-xl shadow-sm">
+                <div className="flex overflow-x-auto border-b border-slate-200 bg-white px-4 pt-2 rounded-t-xl shadow-sm no-scrollbar">
                     <Link
                         href={route('reports.index')}
-                        className="border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+                        className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
                     >
                         Laporan Transaksi Penjualan
                     </Link>
                     <Link
+                        href={route('reports.incoming-medicines')}
+                        className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+                    >
+                        Laporan Pemasukan Obat (SP)
+                    </Link>
+                    <Link
+                        href={route('reports.outgoing-medicines')}
+                        className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+                    >
+                        Pengeluaran (Tab/Strip/Box)
+                    </Link>
+                    <Link
                         href={route('reports.profit-loss')}
-                        className="border-b-2 border-red-600 px-4 py-2.5 text-xs font-bold text-red-700 transition"
+                        className="shrink-0 border-b-2 border-red-600 px-4 py-2.5 text-xs font-bold text-red-700 transition"
                     >
                         Laporan Laba Rugi & HPP
                     </Link>
+                    {isAdmin && (
+                        <Link
+                            href={route('debts.index')}
+                            className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+                        >
+                            Laporan Hutang Jatuh Tempo
+                        </Link>
+                    )}
                     <Link
                         href={route('finance.index')}
-                        className="border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+                        className="shrink-0 border-b-2 border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
                     >
                         Buku Kas & Arus Kas
                     </Link>

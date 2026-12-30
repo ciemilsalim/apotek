@@ -594,6 +594,31 @@ export default function ProcurementIndex({
                             </tbody>
                         </table>
                     </div>
+                    {orders.links && orders.links.length > 3 && (
+                        <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-xs">
+                            <div className="text-slate-500">
+                                Menampilkan {orders.from || 0} - {orders.to || 0} dari {orders.total} Surat Pesanan
+                            </div>
+                            <div className="flex gap-1">
+                                {orders.links.map((link, idx) => (
+                                    <button
+                                        key={idx}
+                                        type="button"
+                                        disabled={!link.url}
+                                        onClick={() => link.url && router.visit(link.url)}
+                                        dangerouslySetInnerHTML={{ __html: link.label }}
+                                        className={`rounded-lg px-2.5 py-1 ${
+                                            link.active
+                                                ? 'bg-red-600 text-white font-bold'
+                                                : link.url
+                                                ? 'text-slate-600 hover:bg-slate-100'
+                                                : 'text-slate-300 cursor-not-allowed'
+                                        }`}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             ) : (
                 /* VIEW 2: TAHAP 2 - DATA OBAT MASUK TERPISAH BERDASARKAN SP (OOT, PREKURSOR, BIASA) */
@@ -711,6 +736,31 @@ export default function ProcurementIndex({
                                 </tbody>
                             </table>
                         </div>
+                        {receivings.links && receivings.links.length > 3 && (
+                            <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-xs">
+                                <div className="text-slate-500">
+                                    Menampilkan {receivings.from || 0} - {receivings.to || 0} dari {receivings.total} penerimaan
+                                </div>
+                                <div className="flex gap-1">
+                                    {receivings.links.map((link, idx) => (
+                                        <button
+                                            key={idx}
+                                            type="button"
+                                            disabled={!link.url}
+                                            onClick={() => link.url && router.visit(link.url)}
+                                            dangerouslySetInnerHTML={{ __html: link.label }}
+                                            className={`rounded-lg px-2.5 py-1 ${
+                                                link.active
+                                                    ? 'bg-emerald-600 text-white font-bold'
+                                                    : link.url
+                                                    ? 'text-slate-600 hover:bg-slate-100'
+                                                    : 'text-slate-300 cursor-not-allowed'
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
                 </div>
             )}
@@ -858,7 +908,13 @@ export default function ProcurementIndex({
                                                 className="w-full rounded-xl border border-slate-300 px-2.5 py-2 font-bold bg-white"
                                                 required
                                             >
-                                                {medicines.map((m) => (
+                                                {[...medicines]
+                                                    .sort((a, b) => {
+                                                        const aMatch = (a.sp_category || 'biasa') === orderForm.data.sp_type ? 0 : 1;
+                                                        const bMatch = (b.sp_category || 'biasa') === orderForm.data.sp_type ? 0 : 1;
+                                                        return aMatch - bMatch;
+                                                    })
+                                                    .map((m) => (
                                                     <option key={m.id} value={m.id}>
                                                         {m.name} [{(m.sp_category || 'biasa').toUpperCase()}]
                                                     </option>
@@ -956,7 +1012,11 @@ export default function ProcurementIndex({
                         </button>
                         <button
                             type="submit"
-                            disabled={orderForm.processing}
+                            disabled={
+                                orderForm.processing ||
+                                !orderForm.data.supplier_id ||
+                                orderForm.data.items.length === 0
+                            }
                             className="rounded-xl bg-red-600 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-red-700 disabled:opacity-50"
                         >
                             {orderForm.processing ? 'Menyimpan SP...' : 'Simpan Surat Pesanan'}
@@ -1125,6 +1185,7 @@ export default function ProcurementIndex({
                                             </label>
                                             <input
                                                 type="text"
+                                                list={`rcv-units-${idx}`}
                                                 value={it.unit_name}
                                                 onChange={(e) =>
                                                     updateReceiveItem(idx, 'unit_name', e.target.value)
@@ -1132,6 +1193,17 @@ export default function ProcurementIndex({
                                                 className="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 font-bold"
                                                 required
                                             />
+                                            <datalist id={`rcv-units-${idx}`}>
+                                                {(
+                                                    medicines.find((m) => String(m.id) === String(it.medicine_id))
+                                                        ?.available_units || []
+                                                ).map((u) => (
+                                                    <option key={u.unit_name} value={u.unit_name} />
+                                                ))}
+                                                <option value="Box" />
+                                                <option value="Strip" />
+                                                <option value="Tab" />
+                                            </datalist>
                                         </div>
                                         <div>
                                             <label className="block text-[10px] font-bold text-slate-500">

@@ -23,10 +23,10 @@ class OutgoingMedicineReportController extends Controller
         if (in_array($norm, ['tab', 'tablet', 'kaplet', 'kapsul', 'butir', 'pil'], true)) {
             return 'tab';
         }
-        if ($norm === 'strip') {
+        if (in_array($norm, ['strip', 'strips', 'str'], true)) {
             return 'strip';
         }
-        if (in_array($norm, ['box', 'kotak', 'dus'], true)) {
+        if (in_array($norm, ['box', 'boxes', 'kotak', 'dus', 'dos'], true)) {
             return 'box';
         }
         return 'other';

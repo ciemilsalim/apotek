@@ -167,6 +167,11 @@ export default function AdjustmentsHistory({ adjustments, filters }) {
                                                     {isAdd ? '+' : isSub ? '-' : ''}
                                                     {adj.quantity} {adj.medicine?.unit}
                                                 </span>
+                                                {adj.unit_quantity && Number(adj.conversion_quantity) > 1 && (
+                                                    <div className="text-[10px] font-bold text-slate-500">
+                                                        ({Number(adj.unit_quantity)} {adj.unit_used})
+                                                    </div>
+                                                )}
                                             </td>
                                             <td className="hidden lg:table-cell px-4 py-3 text-center text-slate-500 font-mono">
                                                 {adj.stock_before} &rarr;{' '}

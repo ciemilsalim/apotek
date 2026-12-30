@@ -150,7 +150,14 @@ export default function PosHistory({ sales, filters }) {
                                             </span>
                                         </td>
                                         <td className="px-2 lg:px-3 py-3 text-center font-bold text-slate-700">
-                                            {sale.items?.reduce((s, i) => s + i.quantity, 0) || 0}
+                                            {sale.items?.reduce(
+                                                (s, i) =>
+                                                    s +
+                                                    (i.sold_quantity && Number(i.conversion_quantity) > 1
+                                                        ? Number(i.sold_quantity)
+                                                        : Number(i.quantity || 0)),
+                                                0,
+                                            ) || 0}
                                         </td>
                                         <td className="px-2.5 lg:px-4 py-3 text-right font-black text-sm text-slate-900 whitespace-nowrap">
                                             <div>{formatCurrency(sale.total_amount)}</div>

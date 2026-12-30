@@ -405,4 +405,204 @@ class PharmacyProcurementAndMultiUnitTest extends TestCase
         $this->actingAs($admin)->get('/reports/outgoing-medicines/export/pdf')->assertOk();
         $this->actingAs($admin)->get('/reports/outgoing-medicines/export/excel')->assertOk();
     }
+
+    public function test_bugfix_updating_one_multi_unit_medicine_does_not_corrupt_other_medicines_and_empty_unit_price_falls_back(): void
+    {
+        $operator = User::factory()->create(['role' => 'operator']);
+        $category = Category::create(['name' => 'Umum', 'slug' => 'umum']);
+
+        // Medicine A: Tab (Rp 1.000), Strip (10, empty sell_price -> should fallback to 10.000, NOT 0)
+        $this->actingAs($operator)->post('/medicines', [
+            'code' => 'MED-A',
+            'name' => 'Obat A Multi',
+            'category_id' => $category->id,
+            'unit' => 'Tab',
+            'buy_price' => 500,
+            'sell_price' => 1000,
+            'stock' => 100,
+            'min_stock' => 10,
+            'unit_conversions' => [
+                ['unit_name' => 'Strip', 'conversion_quantity' => 10, 'buy_price' => '', 'sell_price' => ''],
+            ],
+        ])->assertRedirect('/medicines');
+
+        // Medicine B: Kaplet (Rp 2.500), Box (50, Rp 110.000)
+        $this->actingAs($operator)->post('/medicines', [
+            'code' => 'MED-B',
+            'name' => 'Obat B Multi',
+            'category_id' => $category->id,
+            'unit' => 'Kaplet',
+            'buy_price' => 1500,
+            'sell_price' => 2500,
+            'stock' => 100,
+            'min_stock' => 10,
+            'unit_conversions' => [
+                ['unit_name' => 'Box', 'conversion_quantity' => 50, 'buy_price' => 70000, 'sell_price' => 110000],
+            ],
+        ])->assertRedirect('/medicines');
+
+        $medA = Medicine::where('code', 'MED-A')->firstOrFail();
+        $medB = Medicine::where('code', 'MED-B')->firstOrFail();
+
+        // Verify empty string price fell back to 10 * 1000 = 10000 (not 0)
+        $stripUnitA = collect($medA->resolveAvailableUnits())->firstWhere('unit_name', 'Strip');
+        $this->assertEquals(10000.0, $stripUnitA['sell_price']);
+        $this->assertEquals(5000.0, $stripUnitA['buy_price']);
+
+        // Update Medicine A WITHOUT passing unit_conversions -> MUST NOT overwrite Medicine B's base unit!
+        $this->actingAs($operator)->put("/medicines/{$medA->id}", [
+            'code' => 'MED-A',
+            'name' => 'Obat A Updated',
+            'category_id' => $category->id,
+            'unit' => 'Tab',
+            'buy_price' => 600,
+            'sell_price' => 1200,
+            'min_stock' => 10,
+        ])->assertRedirect('/medicines');
+
+        $unitsB = $medB->fresh()->resolveAvailableUnits();
+        $baseUnitB = collect($unitsB)->firstWhere('conversion_quantity', 1);
+        $this->assertEquals('Kaplet', $baseUnitB['unit_name']);
+        $this->assertEquals(2500.0, $baseUnitB['sell_price']);
+    }
+
+    public function test_bugfix_pos_rejects_cumulative_multi_unit_lines_exceeding_stock(): void
+    {
+        $kasir = User::factory()->create(['role' => 'kasir']);
+        $admin = User::factory()->create(['role' => 'admin']);
+        $category = Category::create(['name' => 'Analgesik', 'slug' => 'analgesik']);
+
+        // Medicine has 110 Tab in stock
+        $this->actingAs($admin)->post('/medicines', [
+            'code' => 'MED-CUMUL',
+            'name' => 'Obat Uji Kumulatif',
+            'category_id' => $category->id,
+            'unit' => 'Tab',
+            'buy_price' => 500,
+            'sell_price' => 1000,
+            'stock' => 110,
+            'min_stock' => 10,
+            'expiry_date' => Carbon::today()->addYear()->toDateString(),
+            'unit_conversions' => [
+                ['unit_name' => 'Strip', 'conversion_quantity' => 10, 'buy_price' => 5000, 'sell_price' => 9500],
+                ['unit_name' => 'Box', 'conversion_quantity' => 100, 'buy_price' => 50000, 'sell_price' => 90000],
+            ],
+        ]);
+
+        $med = Medicine::where('code', 'MED-CUMUL')->firstOrFail();
+
+        // Request 1 Box (100 Tab) + 2 Strip (20 Tab) = 120 Tab > 110 Tab -> MUST FAIL & rollback
+        $res = $this->actingAs($kasir)->post('/pos', [
+            'customer_name' => 'Uji Lebih Stok',
+            'payment_method' => 'cash',
+            'cash_paid' => 200000,
+            'items' => [
+                ['medicine_id' => $med->id, 'unit_name' => 'Box', 'quantity' => 1],
+                ['medicine_id' => $med->id, 'unit_name' => 'Strip', 'quantity' => 2],
+            ],
+        ]);
+
+        $res->assertSessionHas('error');
+        $this->assertEquals(110, $med->fresh()->stock);
+    }
+
+    public function test_bugfix_cross_unit_partial_receiving_duplicate_invoice_medicine_delete_guard_and_finance_reconciliation(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $category = Category::create(['name' => 'Vitamin', 'slug' => 'vitamin']);
+        $supplier = Supplier::create(['code' => 'SUP-99', 'name' => 'PT PBF Nusantara']);
+
+        $this->actingAs($admin)->post('/medicines', [
+            'code' => 'VIT-C-100',
+            'name' => 'Vitamin C Multi',
+            'category_id' => $category->id,
+            'unit' => 'Tab',
+            'buy_price' => 500,
+            'sell_price' => 1000,
+            'stock' => 0,
+            'min_stock' => 10,
+            'unit_conversions' => [
+                ['unit_name' => 'Strip', 'conversion_quantity' => 10, 'buy_price' => 5000, 'sell_price' => 9000],
+                ['unit_name' => 'Box', 'conversion_quantity' => 100, 'buy_price' => 50000, 'sell_price' => 85000],
+            ],
+        ]);
+        $med = Medicine::where('code', 'VIT-C-100')->firstOrFail();
+
+        // Create SP ordering 2 Box (= 200 Tab)
+        $this->actingAs($admin)->post('/procurement/orders', [
+            'sp_type' => 'biasa',
+            'sp_date' => Carbon::today()->toDateString(),
+            'supplier_id' => $supplier->id,
+            'items' => [
+                ['medicine_id' => $med->id, 'unit_name' => 'Box', 'quantity_ordered' => 2, 'estimated_buy_price' => 50000],
+            ],
+        ])->assertSessionHas('success');
+
+        $po = PurchaseOrder::firstOrFail();
+        $poItem = $po->items()->first();
+
+        // Medicine linked to SP cannot be deleted (returns friendly error, NOT 500 crash)
+        $this->actingAs($admin)->delete("/medicines/{$med->id}")->assertSessionHas('error');
+        $this->assertDatabaseHas('medicines', ['id' => $med->id]);
+
+        // Receive 15 Strip (= 150 Tab, which is 1.5 Box < 2 Box) -> SP status MUST be 'partial', NOT 'received'
+        $this->actingAs($admin)->post('/procurement/receivings', [
+            'purchase_order_id' => $po->id,
+            'invoice_number' => 'FAK-UNIK-001',
+            'receiving_date' => Carbon::today()->toDateString(),
+            'payment_type' => 'credit',
+            'due_date' => Carbon::today()->addDays(30)->toDateString(),
+            'items' => [
+                [
+                    'purchase_order_item_id' => $poItem->id,
+                    'medicine_id' => $med->id,
+                    'unit_name' => 'Strip',
+                    'quantity_received' => 15,
+                    'buy_price' => 5000,
+                    'batch_number' => 'B-VIT-01',
+                    'expiry_date' => Carbon::today()->addYear()->toDateString(),
+                ],
+            ],
+        ])->assertSessionHas('success');
+
+        $this->assertEquals(150, $med->fresh()->stock);
+        $this->assertEquals('partial', $po->fresh()->status);
+
+        // Duplicate invoice number for same supplier MUST be rejected
+        $this->actingAs($admin)->post('/procurement/receivings', [
+            'purchase_order_id' => $po->id,
+            'invoice_number' => 'FAK-UNIK-001',
+            'receiving_date' => Carbon::today()->toDateString(),
+            'payment_type' => 'credit',
+            'due_date' => Carbon::today()->addDays(30)->toDateString(),
+            'items' => [
+                [
+                    'purchase_order_item_id' => $poItem->id,
+                    'medicine_id' => $med->id,
+                    'unit_name' => 'Strip',
+                    'quantity_received' => 5,
+                    'buy_price' => 5000,
+                    'batch_number' => 'B-VIT-02',
+                    'expiry_date' => Carbon::today()->addYear()->toDateString(),
+                ],
+            ],
+        ])->assertSessionHas('error');
+
+        // Pay debt Rp 75.000 -> creates FinancialTransaction
+        $receiving = PurchaseReceiving::where('invoice_number', 'FAK-UNIK-001')->firstOrFail();
+        $this->actingAs($admin)->post("/debts/{$receiving->id}/pay", [
+            'amount' => 75000,
+            'payment_date' => Carbon::today()->toDateString(),
+            'payment_method' => 'transfer',
+        ])->assertSessionHas('success');
+
+        $this->assertEquals('paid', $receiving->fresh()->payment_status);
+        $finTrx = FinancialTransaction::where('category', 'pembelian_obat')->latest('id')->firstOrFail();
+
+        // Deleting that FinancialTransaction in Buku Kas MUST automatically revert receiving back to 'unpaid' & remaining_debt = 75000
+        $this->actingAs($admin)->delete("/finance/{$finTrx->id}")->assertSessionHas('success');
+        $this->assertEquals('unpaid', $receiving->fresh()->payment_status);
+        $this->assertEquals(75000.0, (float) $receiving->fresh()->remaining_debt);
+        $this->assertEquals(0.0, (float) $receiving->fresh()->paid_amount);
+    }
 }

@@ -137,11 +137,13 @@ class MedicineController extends Controller
     private function syncMedicineUnits(Medicine $medicine, $rawUnits): void
     {
         if ($rawUnits === null) {
-            // If medicine already has configured units, keep base unit price/name aligned
+            // If medicine already has configured units, keep base unit price/name aligned (scoped strictly to this medicine!)
             if ($medicine->medicineUnits()->exists()) {
                 $medicine->medicineUnits()
-                    ->where('is_base', true)
-                    ->orWhere('conversion_quantity', 1)
+                    ->where(function ($q) {
+                        $q->where('is_base', true)
+                            ->orWhere('conversion_quantity', 1);
+                    })
                     ->update([
                         'unit_name' => $medicine->unit,
                         'buy_price' => $medicine->buy_price,
@@ -195,12 +197,21 @@ class MedicineController extends Controller
                 continue;
             }
 
+            $rawBuy = $u['buy_price'] ?? null;
+            $rawSell = $u['sell_price'] ?? null;
+            $resolvedBuy = ($rawBuy !== null && $rawBuy !== '')
+                ? (float) $rawBuy
+                : ((float) $medicine->buy_price * $conv);
+            $resolvedSell = ($rawSell !== null && $rawSell !== '')
+                ? (float) $rawSell
+                : ((float) $medicine->sell_price * $conv);
+
             $seenNames[$key] = true;
             $cleaned[] = [
                 'unit_name' => $uName,
                 'conversion_quantity' => $conv,
-                'buy_price' => max(0, (float) ($u['buy_price'] ?? ($medicine->buy_price * $conv))),
-                'sell_price' => max(0, (float) ($u['sell_price'] ?? ($medicine->sell_price * $conv))),
+                'buy_price' => max(0, $resolvedBuy),
+                'sell_price' => max(0, $resolvedSell),
                 'barcode' => !empty($u['barcode']) ? trim((string) $u['barcode']) : null,
                 'is_base' => false,
                 'sort_order' => $order++,
@@ -642,8 +653,16 @@ class MedicineController extends Controller
 
     public function destroy(Medicine $medicine): RedirectResponse
     {
-        if ($medicine->saleItems()->count() > 0) {
+        if ($medicine->saleItems()->exists()) {
             return redirect()->route('medicines.index')->with('error', 'Obat tidak dapat dihapus karena telah tercatat dalam riwayat transaksi penjualan.');
+        }
+
+        if ($medicine->purchaseOrderItems()->exists() || $medicine->purchaseReceivingItems()->exists()) {
+            return redirect()->route('medicines.index')->with('error', 'Obat tidak dapat dihapus karena telah tercatat dalam riwayat Surat Pesanan atau Penerimaan Distributor.');
+        }
+
+        if ($medicine->prescriptionItemMedicines()->exists()) {
+            return redirect()->route('medicines.index')->with('error', 'Obat tidak dapat dihapus karena telah tercatat dalam riwayat resep dokter.');
         }
 
         if ($medicine->image) {

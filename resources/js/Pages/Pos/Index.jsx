@@ -168,17 +168,27 @@ export default function PosIndex({
         const newCartItems = [];
         rx.items?.forEach((item) => {
             item.ingredients?.forEach((ing) => {
-                const med = ing.medicine || medicines.find((m) => m.id === ing.medicine_id);
+                const catalogMed = medicines.find((m) => m.id === ing.medicine_id);
+                const med = catalogMed || ing.medicine;
                 if (med) {
-                    const existing = newCartItems.find((c) => c.id === med.id);
+                    const unitName = med.unit || 'Pcs';
+                    const cartKey = `${med.id}__${unitName.toLowerCase()}`;
+                    const existing = newCartItems.find((c) => c.cartKey === cartKey);
                     if (existing) {
                         existing.quantity += ing.quantity;
                     } else {
+                        const units = med.available_units && med.available_units.length > 0
+                            ? med.available_units
+                            : [{ unit_name: unitName, conversion_quantity: 1, sell_price: parseFloat(ing.price || med.sell_price) }];
                         newCartItems.push({
+                            cartKey,
                             id: med.id,
                             code: med.code,
                             name: med.name,
-                            unit: med.unit,
+                            base_unit: unitName,
+                            unit: unitName,
+                            conversion_quantity: 1,
+                            available_units: units,
                             price: parseFloat(ing.price || med.sell_price),
                             stock: med.stock,
                             quantity: ing.quantity,
@@ -213,18 +223,47 @@ export default function PosIndex({
         }).format(val || 0);
     };
 
-    // Filter medicines
+    // Filter medicines (including unit-specific barcodes)
     const filteredMedicines = medicines.filter((med) => {
         const matchesCategory =
             !selectedCategory || String(med.category_id) === String(selectedCategory);
+        const q = (search || '').toLowerCase();
+        const matchesUnitBarcode =
+            q &&
+            (med.available_units || []).some(
+                (u) => u.barcode && u.barcode.toLowerCase().includes(q),
+            );
         const matchesSearch =
             !search ||
-            med.name.toLowerCase().includes(search.toLowerCase()) ||
-            med.code.toLowerCase().includes(search.toLowerCase()) ||
-            (med.generic_name &&
-                med.generic_name.toLowerCase().includes(search.toLowerCase()));
+            med.name.toLowerCase().includes(q) ||
+            med.code.toLowerCase().includes(q) ||
+            matchesUnitBarcode ||
+            (med.generic_name && med.generic_name.toLowerCase().includes(q));
         return matchesCategory && matchesSearch;
     });
+
+    // Find medicine and optional unit match by scanned barcode
+    const findMedicineByBarcodeQuery = (rawQuery) => {
+        const q = (rawQuery || '').trim().toLowerCase();
+        if (!q) return null;
+
+        for (const m of medicines) {
+            const matchedUnit = (m.available_units || []).find(
+                (u) => u.barcode && u.barcode.toLowerCase() === q,
+            );
+            if (matchedUnit) {
+                return { medicine: m, unitName: matchedUnit.unit_name };
+            }
+        }
+
+        const exactCode = medicines.find((m) => m.code.toLowerCase() === q);
+        if (exactCode) return { medicine: exactCode, unitName: null };
+
+        const exactName = medicines.find((m) => m.name.toLowerCase() === q);
+        if (exactName) return { medicine: exactName, unitName: null };
+
+        return null;
+    };
 
     // Calculate total base stock already allocated in cart for a medicine
     const getAllocatedBaseStock = (cartList, medId, excludeCartKey = null) => {
@@ -305,24 +344,9 @@ export default function PosIndex({
             const query = search.trim();
             if (!query) return;
 
-            // 1. Check exact match on medicine code (case-insensitive)
-            const exactCodeMatch = medicines.find(
-                (m) => m.code.toLowerCase() === query.toLowerCase()
-            );
-
-            if (exactCodeMatch) {
-                addToCart(exactCodeMatch, true);
-                setSearch('');
-                return;
-            }
-
-            // 2. Check exact match on medicine name
-            const exactNameMatch = medicines.find(
-                (m) => m.name.toLowerCase() === query.toLowerCase()
-            );
-
-            if (exactNameMatch) {
-                addToCart(exactNameMatch, true);
+            const exact = findMedicineByBarcodeQuery(query);
+            if (exact) {
+                addToCart(exact.medicine, true, exact.unitName);
                 setSearch('');
                 return;
             }
@@ -341,27 +365,14 @@ export default function PosIndex({
         if (!scannedCode) return;
         const query = scannedCode.trim().toLowerCase();
 
-        // 1. Exact match code
-        const exactCode = medicines.find(
-            (m) => m.code.toLowerCase() === query
-        );
-        if (exactCode) {
-            addToCart(exactCode, true);
+        const exact = findMedicineByBarcodeQuery(query);
+        if (exact) {
+            addToCart(exact.medicine, true, exact.unitName);
             setSearch('');
             return;
         }
 
-        // 2. Exact match name
-        const exactName = medicines.find(
-            (m) => m.name.toLowerCase() === query
-        );
-        if (exactName) {
-            addToCart(exactName, true);
-            setSearch('');
-            return;
-        }
-
-        // 3. Partial match
+        // Partial match
         const partial = medicines.find(
             (m) => m.code.toLowerCase().includes(query) || m.name.toLowerCase().includes(query)
         );

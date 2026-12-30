@@ -1,0 +1,734 @@
+{
+  "fps": 60,
+  "frame_ms": 16.666666666666668,
+  "dsf": 1.5,
+  "viewport": [
+    800,
+    1280
+  ],
+  "output": [
+    1200,
+    1920
+  ],
+  "mode": "tablet",
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "start_ms": 0,
+      "narration_start_ms": 200,
+      "narration_end_ms": 12076,
+      "action_start_ms": 12383.333,
+      "action_end_ms": 17533.333,
+      "end_ms": 18433.333
+    },
+    {
+      "scene_id": "scene_02_suppliers",
+      "start_ms": 18433.333,
+      "narration_start_ms": 18633.333,
+      "narration_end_ms": 27801.333,
+      "action_start_ms": 28116.667,
+      "action_end_ms": 35183.333,
+      "end_ms": 36083.333
+    },
+    {
+      "scene_id": "scene_03_procurement_sp",
+      "start_ms": 36083.333,
+      "narration_start_ms": 36283.333,
+      "narration_end_ms": 46147.333,
+      "action_start_ms": 46450,
+      "action_end_ms": 53816.667,
+      "end_ms": 54716.667
+    },
+    {
+      "scene_id": "scene_04_multi_unit",
+      "start_ms": 54716.667,
+      "narration_start_ms": 54916.667,
+      "narration_end_ms": 63532.667,
+      "action_start_ms": 63833.333,
+      "action_end_ms": 71200,
+      "end_ms": 72100
+    },
+    {
+      "scene_id": "scene_05_reports_incoming_outgoing",
+      "start_ms": 72100,
+      "narration_start_ms": 72300,
+      "narration_end_ms": 81900,
+      "action_start_ms": 82200,
+      "action_end_ms": 88300,
+      "end_ms": 89200
+    },
+    {
+      "scene_id": "scene_06_debts_outro",
+      "start_ms": 89200,
+      "narration_start_ms": 89400,
+      "narration_end_ms": 98948,
+      "action_start_ms": 99250,
+      "action_end_ms": 102500,
+      "end_ms": 104700
+    }
+  ],
+  "events": [
+    {
+      "type": "scene_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 0,
+      "frame": 0,
+      "scene_id": "scene_01_intro_login",
+      "audio": "D:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261230_151904_dcc4ef\\audio\\scene_01_intro_login.wav",
+      "duration_ms": 11876,
+      "at_ms": 200
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 12083.333,
+      "frame": 725,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 12383.333,
+      "frame": 743,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 12383.333,
+      "frame": 743,
+      "from": [
+        894.99609375,
+        962.625
+      ],
+      "to": [
+        843.99609375,
+        818.625
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 13266.667,
+      "frame": 796,
+      "at": [
+        843.99609375,
+        818.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 13350,
+      "frame": 801,
+      "at": [
+        843.99609375,
+        818.625
+      ],
+      "label": "button:has-text('Admin Apotek')",
+      "bbox": [
+        727.9921875,
+        778.125,
+        232.0078125,
+        81
+      ]
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 13833.333,
+      "frame": 830,
+      "from": [
+        843.99609375,
+        818.625
+      ],
+      "to": [
+        600,
+        1229.625
+      ],
+      "dist_px": 478,
+      "move_ms": 932.9,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 14950,
+      "frame": 897,
+      "at": [
+        600,
+        1229.625
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 15033.333,
+      "frame": 902,
+      "at": [
+        600,
+        1229.625
+      ],
+      "label": "button[type='submit']",
+      "bbox": [
+        217.5,
+        1196.625,
+        765,
+        66
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 15166.667,
+      "frame": 910,
+      "selector": "text=Budi Santoso (Admin)",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 17533.333,
+      "frame": 1052,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 18433.333,
+      "frame": 1106,
+      "scene_id": "scene_01_intro_login"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 18433.333,
+      "frame": 1106,
+      "scene_id": "scene_02_suppliers"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 18433.333,
+      "frame": 1106,
+      "scene_id": "scene_02_suppliers",
+      "audio": "D:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261230_151904_dcc4ef\\audio\\scene_02_suppliers.wav",
+      "duration_ms": 9168,
+      "at_ms": 18633.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 27816.667,
+      "frame": 1669,
+      "scene_id": "scene_02_suppliers"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 28116.667,
+      "frame": 1687,
+      "scene_id": "scene_02_suppliers"
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 28416.667,
+      "frame": 1705,
+      "selector": "button:has-text('Tambah Supplier')",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 29566.667,
+      "frame": 1774,
+      "from": [
+        205.4296875,
+        375
+      ],
+      "to": [
+        154.4296875,
+        231
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 30450,
+      "frame": 1827,
+      "at": [
+        154.4296875,
+        231
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 30533.333,
+      "frame": 1832,
+      "at": [
+        154.4296875,
+        231
+      ],
+      "label": "button:has-text('Tambah Supplier')",
+      "bbox": [
+        36,
+        204,
+        236.859375,
+        54
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 30666.667,
+      "frame": 1840,
+      "selector": "text=Supplier Aktif",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 32616.667,
+      "frame": 1957,
+      "from": [
+        154.4296875,
+        231
+      ],
+      "to": [
+        662.68359375,
+        1368
+      ],
+      "dist_px": 1245.4,
+      "move_ms": 1150,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 33950,
+      "frame": 2037,
+      "at": [
+        662.68359375,
+        1368
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 34033.333,
+      "frame": 2042,
+      "at": [
+        662.68359375,
+        1368
+      ],
+      "label": "button:has-text('Batal')",
+      "bbox": [
+        616.5,
+        1341,
+        92.3671875,
+        54
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 35183.333,
+      "frame": 2111,
+      "scene_id": "scene_02_suppliers"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 36083.333,
+      "frame": 2165,
+      "scene_id": "scene_02_suppliers"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 36083.333,
+      "frame": 2165,
+      "scene_id": "scene_03_procurement_sp"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 36083.333,
+      "frame": 2165,
+      "scene_id": "scene_03_procurement_sp",
+      "audio": "D:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261230_151904_dcc4ef\\audio\\scene_03_procurement_sp.wav",
+      "duration_ms": 9864,
+      "at_ms": 36283.333
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 46150,
+      "frame": 2769,
+      "scene_id": "scene_03_procurement_sp"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 46450,
+      "frame": 2787,
+      "scene_id": "scene_03_procurement_sp"
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 46750,
+      "frame": 2805,
+      "selector": "button:has-text('1. Buat Surat Pesanan (SP)')",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 48000,
+      "frame": 2880,
+      "from": [
+        241.7578125,
+        375
+      ],
+      "to": [
+        190.7578125,
+        231
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 48883.333,
+      "frame": 2933,
+      "at": [
+        190.7578125,
+        231
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 48966.667,
+      "frame": 2938,
+      "at": [
+        190.7578125,
+        231
+      ],
+      "label": "button:has-text('1. Buat Surat Pesanan (SP)')",
+      "bbox": [
+        36,
+        204,
+        309.515625,
+        54
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 49100,
+      "frame": 2946,
+      "selector": "text=Tahap 1: Buat Surat Pesanan (SP) ke Distributor",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 51250,
+      "frame": 3075,
+      "from": [
+        190.7578125,
+        231
+      ],
+      "to": [
+        761.84765625,
+        1443
+      ],
+      "dist_px": 1339.8,
+      "move_ms": 1150,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 52583.333,
+      "frame": 3155,
+      "at": [
+        761.84765625,
+        1443
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 52666.667,
+      "frame": 3160,
+      "at": [
+        761.84765625,
+        1443
+      ],
+      "label": "button:has-text('Batal')",
+      "bbox": [
+        715.6640625,
+        1416,
+        92.3671875,
+        54
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 53816.667,
+      "frame": 3229,
+      "scene_id": "scene_03_procurement_sp"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 54716.667,
+      "frame": 3283,
+      "scene_id": "scene_03_procurement_sp"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 54716.667,
+      "frame": 3283,
+      "scene_id": "scene_04_multi_unit"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 54716.667,
+      "frame": 3283,
+      "scene_id": "scene_04_multi_unit",
+      "audio": "D:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261230_151904_dcc4ef\\audio\\scene_04_multi_unit.wav",
+      "duration_ms": 8616,
+      "at_ms": 54916.667
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 63533.333,
+      "frame": 3812,
+      "scene_id": "scene_04_multi_unit"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 63833.333,
+      "frame": 3830,
+      "scene_id": "scene_04_multi_unit"
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 64133.333,
+      "frame": 3848,
+      "selector": "button:has-text('Tambah Obat')",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 65183.333,
+      "frame": 3911,
+      "from": [
+        989.26171875,
+        373.5
+      ],
+      "to": [
+        938.26171875,
+        229.5
+      ],
+      "dist_px": 152.8,
+      "move_ms": 694.4,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 66066.667,
+      "frame": 3964,
+      "at": [
+        938.26171875,
+        229.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 66150,
+      "frame": 3969,
+      "at": [
+        938.26171875,
+        229.5
+      ],
+      "label": "button:has-text('Tambah Obat')",
+      "bbox": [
+        836.1328125,
+        205.5,
+        204.2578125,
+        48
+      ]
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 66283.333,
+      "frame": 3977,
+      "selector": "text=Golongan Surat Pesanan (SP)",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "move_start",
+      "vt_ms": 68633.333,
+      "frame": 4118,
+      "from": [
+        938.26171875,
+        229.5
+      ],
+      "to": [
+        682.39453125,
+        1630.5
+      ],
+      "dist_px": 1424.2,
+      "move_ms": 1150,
+      "settle_ms": 180
+    },
+    {
+      "type": "move_end",
+      "vt_ms": 69966.667,
+      "frame": 4198,
+      "at": [
+        682.39453125,
+        1630.5
+      ]
+    },
+    {
+      "type": "tap",
+      "vt_ms": 70050,
+      "frame": 4203,
+      "at": [
+        682.39453125,
+        1630.5
+      ],
+      "label": "button:has-text('Batal')",
+      "bbox": [
+        636.2109375,
+        1606.5,
+        92.3671875,
+        48
+      ]
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 71200,
+      "frame": 4272,
+      "scene_id": "scene_04_multi_unit"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 72100,
+      "frame": 4326,
+      "scene_id": "scene_04_multi_unit"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 72100,
+      "frame": 4326,
+      "scene_id": "scene_05_reports_incoming_outgoing"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 72100,
+      "frame": 4326,
+      "scene_id": "scene_05_reports_incoming_outgoing",
+      "audio": "D:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261230_151904_dcc4ef\\audio\\scene_05_reports_incoming_outgoing.wav",
+      "duration_ms": 9600,
+      "at_ms": 72300
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 81900,
+      "frame": 4914,
+      "scene_id": "scene_05_reports_incoming_outgoing"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 82200,
+      "frame": 4932,
+      "scene_id": "scene_05_reports_incoming_outgoing"
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 82500,
+      "frame": 4950,
+      "selector": "text=Laporan Pemasukan Obat",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 85550,
+      "frame": 5133,
+      "selector": "text=Laporan Pengeluaran Obat",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 88300,
+      "frame": 5298,
+      "scene_id": "scene_05_reports_incoming_outgoing"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 89200,
+      "frame": 5352,
+      "scene_id": "scene_05_reports_incoming_outgoing"
+    },
+    {
+      "type": "scene_start",
+      "vt_ms": 89200,
+      "frame": 5352,
+      "scene_id": "scene_06_debts_outro"
+    },
+    {
+      "type": "narration_start",
+      "vt_ms": 89200,
+      "frame": 5352,
+      "scene_id": "scene_06_debts_outro",
+      "audio": "D:\\laragon\\www\\apotek\\.tutorial-video\\projects\\apotek\\runs\\run_20261230_151904_dcc4ef\\audio\\scene_06_debts_outro.wav",
+      "duration_ms": 9548,
+      "at_ms": 89400
+    },
+    {
+      "type": "narration_end",
+      "vt_ms": 98950,
+      "frame": 5937,
+      "scene_id": "scene_06_debts_outro"
+    },
+    {
+      "type": "action_start",
+      "vt_ms": 99250,
+      "frame": 5955,
+      "scene_id": "scene_06_debts_outro"
+    },
+    {
+      "type": "wait_for",
+      "vt_ms": 99550,
+      "frame": 5973,
+      "selector": "text=Total Sisa Hutang Aktif",
+      "budget_ms": 8000,
+      "satisfied": true,
+      "extended_ms": 0,
+      "duration_ms": 550
+    },
+    {
+      "type": "action_end",
+      "vt_ms": 102500,
+      "frame": 6150,
+      "scene_id": "scene_06_debts_outro"
+    },
+    {
+      "type": "scene_end",
+      "vt_ms": 104700,
+      "frame": 6282,
+      "scene_id": "scene_06_debts_outro"
+    }
+  ]
+}

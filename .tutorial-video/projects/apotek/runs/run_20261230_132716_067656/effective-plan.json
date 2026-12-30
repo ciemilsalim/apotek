@@ -1,0 +1,286 @@
+{
+  "version": "4.5.0",
+  "engine": "TRUE_CONTINUOUS_BROWSER_VIDEO_V4",
+  "project_id": "apotek",
+  "title": "Demo Fitur Baru Apotek Sehat — Pengadaan 2-Tahap, Multi-Satuan & Laporan",
+  "mode": "desktop",
+  "fps": 60,
+  "target_resolution": [
+    1920,
+    1080
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "voice": {
+    "name": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "genre": "upbeat_jazz"
+  },
+  "data_safety": {
+    "isolation_method": "ephemeral_test_tracking",
+    "cleanup_policy": "tracked_created_ids_only",
+    "allow_production_mutations": false
+  },
+  "reaction_delay_ms": 300,
+  "color_scheme": "light",
+  "setup": [
+    {
+      "do": "goto",
+      "url": "https://demo-apotek.zahradev.id/login"
+    },
+    {
+      "do": "wait_for",
+      "selector": "#email"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro_login",
+      "title": "Pembaruan Sistem Apotek Sehat",
+      "narration": "Halo Rekan-Rekan Staf Farmasi dan Manajemen, selamat datang di panduan pembaruan aplikasi Apotek Sehat. Hari ini kita bersama-sama akan melihat fitur baru manajemen pengadaan dan laporan stok.",
+      "narration_segments": [
+        {
+          "text": "Halo Rekan-Rekan Staf Farmasi dan Manajemen, selamat datang di panduan pembaruan aplikasi Apotek Sehat.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Hari ini kita bersama-sama akan melihat fitur baru manajemen pengadaan dan laporan stok.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "button:has-text('Admin Apotek')"
+        },
+        {
+          "do": "hold",
+          "ms": 350
+        },
+        {
+          "do": "tap",
+          "target": "button[type='submit']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Budi Santoso (Admin)"
+        },
+        {
+          "do": "hold",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_02_suppliers",
+      "title": "Data Supplier & Distributor PBF",
+      "narration": "Pertama, kini tersedia menu Data Supplier untuk mengelola distributor PBF, lengkap dengan kontak, alamat, dan termin pembayaran kredit.",
+      "narration_segments": [
+        {
+          "text": "Pertama, kini tersedia menu Data Supplier untuk mengelola distributor PBF, lengkap dengan kontak, alamat, dan termin pembayaran kredit.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "aside a[href*='/suppliers']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "button:has-text('Tambah Supplier')"
+        },
+        {
+          "do": "hold",
+          "ms": 600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Tambah Supplier')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Supplier Aktif"
+        },
+        {
+          "do": "hold",
+          "ms": 1400
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Batal')"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_03_procurement_sp",
+      "title": "Pengadaan 2-Tahap: Surat Pesanan (SP)",
+      "narration": "Kedua, alur pengadaan dua tahap hadir melalui Surat Pesanan atau SP, mendukung SP Reguler, Prekursor, hingga OOT sebelum proses penerimaan barang.",
+      "narration_segments": [
+        {
+          "text": "Kedua, alur pengadaan dua tahap hadir melalui Surat Pesanan atau SP, mendukung SP Reguler, Prekursor, hingga OOT sebelum proses penerimaan barang.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "aside a[href*='/procurement']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "button:has-text('1. Buat Surat Pesanan (SP)')"
+        },
+        {
+          "do": "hold",
+          "ms": 700
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('1. Buat Surat Pesanan (SP)')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Tahap 1: Buat Surat Pesanan (SP) ke Distributor"
+        },
+        {
+          "do": "hold",
+          "ms": 1600
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Batal')"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_04_multi_unit",
+      "title": "Multi-Satuan Tab, Strip & Box",
+      "narration": "Ketiga, katalog obat kini mendukung multi-satuan Tab, Strip, dan Box dengan harga beli serta harga jual berbeda untuk setiap satuannya.",
+      "narration_segments": [
+        {
+          "text": "Ketiga, katalog obat kini mendukung multi-satuan Tab, Strip, dan Box dengan harga beli serta harga jual berbeda untuk setiap satuannya.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "aside a[href*='/medicines']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "button:has-text('Tambah Obat')"
+        },
+        {
+          "do": "hold",
+          "ms": 500
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Tambah Obat')"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Golongan Surat Pesanan (SP)"
+        },
+        {
+          "do": "hold",
+          "ms": 1800
+        },
+        {
+          "do": "tap",
+          "target": "button:has-text('Batal')"
+        },
+        {
+          "do": "hold",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_05_reports_incoming_outgoing",
+      "title": "Laporan Pemasukan & Pengeluaran Obat",
+      "narration": "Keempat, pantau arus barang lebih akurat lewat Laporan Pemasukan Obat per golongan SP, serta Laporan Pengeluaran Obat per satuan Tab, Strip, dan Box.",
+      "narration_segments": [
+        {
+          "text": "Keempat, pantau arus barang lebih akurat lewat Laporan Pemasukan Obat per golongan SP, serta Laporan Pengeluaran Obat per satuan Tab, Strip, dan Box.",
+          "pause_after_ms": 220
+        }
+      ],
+      "steps": [
+        {
+          "do": "move",
+          "target": "aside a[href*='/settings/pharmacy']"
+        },
+        {
+          "do": "tap",
+          "target": "aside a[href*='/reports/incoming-medicines']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Laporan Pemasukan Obat"
+        },
+        {
+          "do": "hold",
+          "ms": 2200
+        },
+        {
+          "do": "tap",
+          "target": "aside a[href*='/reports/outgoing-medicines']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Laporan Pengeluaran Obat"
+        },
+        {
+          "do": "hold",
+          "ms": 2200
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_06_debts_outro",
+      "title": "Laporan Hutang Jatuh Tempo",
+      "narration": "Terakhir, Laporan Hutang Jatuh Tempo memudahkan kontrol tagihan distributor dan pelunasan kas. Terima kasih telah menggunakan Apotek Sehat.",
+      "narration_segments": [
+        {
+          "text": "Terakhir, Laporan Hutang Jatuh Tempo memudahkan kontrol tagihan distributor dan pelunasan kas.",
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Terima kasih telah menggunakan Apotek Sehat.",
+          "pause_after_ms": 300
+        }
+      ],
+      "steps": [
+        {
+          "do": "tap",
+          "target": "aside a[href*='/debts']"
+        },
+        {
+          "do": "wait_for",
+          "selector": "text=Laporan Hutang Jatuh Tempo"
+        },
+        {
+          "do": "hold",
+          "ms": 2400
+        }
+      ]
+    }
+  ]
+}

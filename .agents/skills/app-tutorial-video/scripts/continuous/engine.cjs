@@ -640,6 +640,7 @@ async function runStep(rawS) {
   const s = resolveStepForMode(rawS, MODE);
   if (s.do === 'skip' || s.skip === true) return;
   switch (s.do) {
+    case 'goto': await page.goto(s.url, { waitUntil: 'domcontentloaded' }); return hold(300);
     case 'tap': return stepTap(s);
     case 'click': return stepTap(s);
     case 'clear': return stepClear(s);
